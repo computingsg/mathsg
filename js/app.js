@@ -477,7 +477,7 @@ function renderAbout() {
   <p>Many topics go <b>beyond</b> the MOE syllabus for the level on purpose, for example comparing speeds and counting games in P1, perimeter and area on grids in P2, decimals and areas in P3, recurring decimals in P4, the "whole part" and "decimal part" of a number in P5, or negative numbers and cylinders in P6, which are Secondary 1 and 2 ideas. They are enrichment ideas for curious pupils. Each topic has a short note showing how it links to school work.</p>
   <h3>Typing answers</h3>
   <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>) and mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. Units such as <code>cm</code> or <code>$</code> are ignored.</p>
-  <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="https://github.com/gisc/sgctmath/issues" rel="noopener">GitHub project page</a>.</p>
+  <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="https://github.com/computingsg/mathsg/issues" rel="noopener">GitHub project page</a>.</p>
   </div>`;
 }
 

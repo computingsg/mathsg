@@ -1,7 +1,7 @@
 # SG Maths Thinkers · Primary 1 to Secondary 1
 
 Free, interactive maths-thinking practice for pupils from Primary 1 to Secondary 1 in Singapore.
-**Live site:** https://gisc.github.io/sgctmath/ (the home page lists every level; pick any level and jump straight to any topic)
+**Live site:** https://computingsg.github.io/mathsg/ (the home page lists every level; pick any level and jump straight to any topic)
 
 - 🔍 **Let's Explore**: worked examples revealed one step at a time
 - 💡 **Remember**: the key ideas in a few sentences
