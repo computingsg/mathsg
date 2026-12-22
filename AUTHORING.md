@@ -195,3 +195,12 @@ Each country site has its own look. This one is **a street of Singapore shophous
 - **Type:** Jost for headings and diagram labels, Figtree for reading. Both are in `fonts/` (OFL). Avoid fonts with a slashed zero: children read it as a symbol.
 - **Details:** Peranakan tile border (`img/tile.svg`), pictures in arched windows, flat shapes, no thick drop shadows. White text needs 4.5:1 contrast.
 - **Pictures (Canva `generate-image`):** use the P4 level picture as the image reference and start the prompt with: "Use exactly the same illustration style and palette as the reference: crisp modern flat screen-printed poster look, no outlines, jade green, rose pink, butter yellow, peacock teal, soft white. 16:9. Absolutely no text, letters, numbers, signs or flags." Redrawn so far: the seven level pictures and the banners of p1L5, p2L6, p3L5, L3, p5L4 and p6L5. The other pictures are still in the older storybook style.
+
+## 18. The ASEAN overview page (`asean.html`, December 2026)
+A page on its own that links to the home pages of all 11 country sites. It does not use `app.js` or `style.css`: its styles are in `css/asean.css` and its pictures in `img/asean/`.
+- **Idea:** the page is one sea. The page colour (`--sea`) matches the water in `fleet.webp`, so the picture melts into the page. Each country has one traditional boat, drawn in that country site's own picture style.
+- **Order:** alphabetical, which is how ASEAN lists its members.
+- **Links** are relative (`../mathmy/`), so they work wherever the sites are hosted together. Each country is linked from the map shape, the map label and its card.
+- **Map:** drawn from Natural Earth 1:50m data (public domain).
+- **Changing a picture:** keep the file name and raise its `?v=` number. Canva source: design DAHedYftqlQ (page 1 is the fleet, then the countries in page order).
+- The `name-*.woff2` fonts hold only the letters of each language's own name. New words in those scripts need a new subset.

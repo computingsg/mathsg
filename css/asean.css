@@ -1,0 +1,89 @@
+/* asean.html: the overview page for the 11 country sites. The whole page is one sea. */
+@font-face{font-family:Sansita;src:url(../fonts/sansita-800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+/* Small subsets: only the letters in each language's own name. */
+@font-face{font-family:Names;src:url(../fonts/name-km.woff2) format('woff2');unicode-range:U+1780-17FF}
+@font-face{font-family:Names;src:url(../fonts/name-lo.woff2) format('woff2');unicode-range:U+0E80-0EFF}
+@font-face{font-family:Names;src:url(../fonts/name-my.woff2) format('woff2');unicode-range:U+1000-109F}
+@font-face{font-family:Names;src:url(../fonts/name-th.woff2) format('woff2');unicode-range:U+0E00-0E7F}
+@font-face{font-family:Names;src:url(../fonts/name-vi.woff2) format('woff2');unicode-range:U+1EA0-1EF9}
+:root{
+  --sea:#004a67; --deep:#003850; --shoal:#0f6883; --foam:#eefaf8; --mist:#b9dbe0; --sun:#ffcf4d;
+  --font-h:Sansita,Georgia,serif; --font:Figtree,Names,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --gutter:clamp(16px,4vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sea);color:var(--foam);font:400 18px/1.55 var(--font)}
+h1,h2,h3{font-family:var(--font-h);font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--sun)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--deep);padding:10px 14px}
+
+/* The picture fades into the page colour, so the painted sea and the page are the same water. */
+.hero{position:relative;min-height:min(37.1vw,630px);display:flex;align-items:center}
+.hero>img{position:absolute;right:0;top:0;width:min(66%,1120px);height:auto;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 8%),linear-gradient(#000 82%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 8%),linear-gradient(#000 82%,transparent);mask-composite:intersect}
+.hello{position:relative;margin-left:max(var(--gutter),calc(50vw - 592px));width:min(27vw,430px);padding:32px 0}
+.hello h1{font-size:clamp(38px,4.8vw,78px);letter-spacing:-.01em}
+.hello p{margin-top:.9em;font-size:clamp(16px,1.3vw,19px)}
+
+main{max-width:1280px;margin:0 auto;padding:0 var(--gutter)}
+h2{font-size:clamp(32px,4vw,52px)}
+.chart{display:grid;grid-template-columns:minmax(260px,5fr) 8fr;gap:clamp(24px,4vw,56px);align-items:center;padding:24px 0 88px}
+.side p{margin-top:14px;max-width:32ch}
+#peek{margin:28px 0 0}
+#peek img{border-radius:10px;width:100%;aspect-ratio:3/2;object-fit:cover}
+#peek figcaption{font:800 24px/1.2 var(--font-h);margin-top:10px}
+.map{display:block;width:100%;height:auto}
+.map .rest{fill:var(--shoal);opacity:.55}
+.map a path,.map a circle{fill:var(--c);stroke:var(--sea);stroke-width:1.6;stroke-linejoin:round;transition:fill .15s}
+.map a .hit{fill:transparent;stroke:none}
+.map a:is(:hover,:focus-visible) :not(.hit){fill:#fff}
+.map a:focus-visible{outline:none}
+.map a:focus-visible path{stroke:#fff;stroke-width:5}
+.labels{font:700 25px var(--font);fill:#fff;stroke:var(--deep);stroke-width:5.5px;stroke-linejoin:round;paint-order:stroke}
+
+.labels a:hover{fill:var(--sun)}
+
+.lead{max-width:62ch;margin-top:14px;color:var(--mist)}
+.cards{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:64px clamp(20px,2.6vw,36px)}
+.card{grid-column:span 2;display:flex;flex-direction:column;scroll-margin-top:20px}
+.card:nth-child(-n+2){grid-column:span 3}
+.pic{display:block;overflow:hidden;border-radius:10px;background:var(--deep)}
+.pic img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .pic img{transform:scale(1.03)}
+.card h3{font-size:34px;margin:18px 0 6px}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--sun)}
+.meta{color:var(--mist);font-size:16px;margin-bottom:12px}
+.try{margin:16px 0 20px;padding-top:14px;border-top:1px solid #2f7388}
+summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--mist)}
+summary:hover{color:#fff}
+.go{margin-top:auto;align-self:flex-start;background:var(--sun);color:#17323a;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:8px}
+.go:hover{background:#fff}
+
+footer{margin-top:88px;background:var(--deep);padding:36px var(--gutter) 44px;font-size:15px;color:var(--mist);text-align:center}
+footer p+p{margin-top:6px}
+
+@media (max-width:899px){
+  .hello{width:auto;margin:0;padding:32px var(--gutter) 12px;max-width:640px}
+  .hello h1{font-size:clamp(42px,11vw,64px)}
+  .hello p{font-size:18px}
+  .hero{min-height:0;flex-direction:column-reverse;align-items:stretch}
+  .hero>img{position:static;width:100%;height:auto;aspect-ratio:3/2;object-position:40% 50%;-webkit-mask:linear-gradient(transparent,#000 14%,#000 84%,transparent);mask:linear-gradient(transparent,#000 14%,#000 84%,transparent)}
+  .chart{display:block;padding:20px 0 64px}
+  #peek{display:none}
+  .map{margin:20px calc(var(--gutter)*-1) 0;width:calc(100% + var(--gutter)*2)}
+  .cards{grid-template-columns:1fr 1fr}
+  .card,.card:nth-child(-n+2){grid-column:auto}
+  .card:first-child{grid-column:1/-1}
+}
+@media (max-width:599px){
+  .labels{font-size:35px;stroke-width:8px}
+  .cards{grid-template-columns:1fr;gap:56px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

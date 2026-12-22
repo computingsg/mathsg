@@ -95,3 +95,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 Figtree:
 Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 
+
+
+Sansita:
+Copyright 2016 The Sansita Project Authors (omnibus.type@gmail.com)
+
+Noto Sans Khmer, Lao, Myanmar, Thai and Noto Sans (the small name-*.woff2 files, cut down to a few letters):
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts)
