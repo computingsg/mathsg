@@ -188,3 +188,10 @@ Pages: `p1L5` (congkak), `p2L6` (festive packets), `p2L7` (five stones), `L4` (c
 - **Everyday questions:** when a P1 to P3 question gets a local setting, keep the numbers so the checks still apply, gloss a word pupils may not know, and update the hint, solution and picture label too.
 - **After changing `css/style.css` or `js/app.js`:** bump the `?v=` date in `index.html`, so returning visitors do not get a new page with old styles (files are cached for 4 hours). For the same reason, put a new shared helper in a **new file**: a new page that imports it from an old cached file would stop the whole site from loading.
 - **Make it findable:** add the page to a theme in `js/content/around.js` with a few words on the maths. That file feeds the home page section (`FEATURED`, keep it to 6) and the theme page (`#/sg`). `tests.mjs` checks it.
+
+## 17. The look of this site (December 2026)
+Each country site has its own look. This one is **a street of Singapore shophouses**. Do not copy it to the other sites, or theirs here.
+- **Colours:** jade, rose and butter pastels with deep green ink, all as variables at the top of `css/style.css`. Each level has a house colour (`HOUSE` in `js/shophouse.js`); `repaint()` turns the older unit colours in the catalogues into this palette, so catalogues need no change.
+- **Type:** Jost for headings and diagram labels, Figtree for reading. Both are in `fonts/` (OFL). Avoid fonts with a slashed zero: children read it as a symbol.
+- **Details:** Peranakan tile border (`img/tile.svg`), pictures in arched windows, flat shapes, no thick drop shadows. White text needs 4.5:1 contrast.
+- **Pictures (Canva `generate-image`):** use the P4 level picture as the image reference and start the prompt with: "Use exactly the same illustration style and palette as the reference: crisp modern flat screen-printed poster look, no outlines, jade green, rose pink, butter yellow, peacock teal, soft white. 16:9. Absolutely no text, letters, numbers, signs or flags." Redrawn so far: the seven level pictures and the banners of p1L5, p2L6, p3L5, L3, p5L4 and p6L5. The other pictures are still in the older storybook style.

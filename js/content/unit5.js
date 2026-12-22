@@ -125,7 +125,7 @@ function flowDiag(b, c, dir = 'down', { kind = 'kayak', unit = 'km/h' } = {}) {
 }
 // bar model: downstream and upstream bars
 function sdBars(down, up) {
-  const boatS = (down + up) / 2, cur = (down - up) / 2, k = 16, x0 = 90, W = 340, H = 134;
+  const boatS = (down + up) / 2, cur = (down - up) / 2, k = 16, x0 = 90, W = 356, H = 134;
   const bw = boatS * k, cw = cur * k;
   const g = tx(84, 40, 'Down', { anchor: 'end', size: 15 }) +
     `<rect x="${x0}" y="20" width="${bw}" height="30" fill="#ffb3ab" ${S} stroke-width="2.4"/><rect x="${x0 + bw}" y="20" width="${cw}" height="30" fill="#9fe3dc" ${S} stroke-width="2.4"/>` +

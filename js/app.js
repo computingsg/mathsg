@@ -12,6 +12,7 @@ import { renderQuestion, renderTemplate, checkBlank } from './engine.js';
 import { mountExplorer } from './explorer.js';
 import { topicScore, resetTopic, resetAll } from './store.js';
 import * as A from './art.js';
+import { HOUSE, repaint, shophouse } from './shophouse.js';
 
 const main = document.getElementById('main');
 document.getElementById('brandLogo').innerHTML = A.leoFace('happy');
@@ -26,6 +27,7 @@ const LEVELS = {
   p6: { key: 'p6', label: 'Primary 6', home: '#/p6', parts: P6_PARTS, units: P6_UNITS },
   s1: { key: 's1', label: 'Secondary 1', home: '#/s1', parts: S1_PARTS, units: S1_UNITS, sec: true },
 };
+for (const L of Object.values(LEVELS)) [...L.units, ...L.parts].forEach(x => { x.color = repaint(x.color); });
 const allTopics = Object.values(LEVELS).flatMap(L => L.units.flatMap(u => u.topics.map(t => ({ ...t, unit: u, level: L.key }))));
 let current = LEVELS.p4;
 function setLevel(L) {
@@ -80,7 +82,7 @@ const sgReady = id => TOPICS[id] && allTopics.some(t => t.id === id);
 const FOCUS = Object.fromEntries(THEMES.flatMap(th => th.topics));
 function sgCard(id, h) {
   const t = TOPICS[id], L = LEVELS[allTopics.find(x => x.id === id).level], sc = topicScore(t);
-  return `<li><a class="sg-card" href="#/t/${id}">
+  return `<li><a class="sg-card" style="--deep:${HOUSE[L.key].deep}" href="#/t/${id}">
     <img src="${t.img.src}" alt="" width="1200" height="675" loading="lazy" decoding="async">
     <div><span class="sg-level">${L.label}</span><${h}>${bareTitle(t.title)}</${h}><p>${FOCUS[id]}</p><span class="stars" aria-label="${sc.stars} of 3 stars">${starStr(sc.stars)}</span></div></a></li>`;
 }
@@ -90,7 +92,7 @@ function renderAround() {
   main.innerHTML = `
   <div class="crumbs"><a href="#/">All levels</a> › Maths around Singapore</div>
   <div class="sg-intro"><h1>Maths around Singapore</h1><p>${n} pages from Primary 1 to Secondary 1 about food, festivals, games and places you may know. Pick something you like. It is fine to try a page from another level.</p></div>
-  ${THEMES.map(th => `<section class="sg-theme"><h2 style="color:${th.color}"><span aria-hidden="true">${th.icon}</span> ${th.title}</h2>
+  ${THEMES.map(th => `<section class="sg-theme"><h2 style="color:${repaint(th.color)}"><span aria-hidden="true">${th.icon}</span> ${th.title}</h2>
     <ul class="sg-grid">${th.topics.filter(([id]) => sgReady(id)).map(([id]) => sgCard(id, 'h3')).join('')}</ul></section>`).join('')}
   <div class="navrow"><a class="btn alt" href="#/">← All levels</a><span></span></div>`;
 }
@@ -99,19 +101,26 @@ function renderIndex() {
   document.title = 'SG Maths Thinkers · Primary 1 to Secondary 1';
   const ready = Object.values(LEVELS).map(L => ({ L, topics: allTopics.filter(t => t.level === L.key && TOPICS[t.id]) }));
   const opts = L => ready.find(r => r.L === L).topics.map(t => `<option value="${t.id}">${(t.unit.kicker || 'Unit ' + t.unit.id) + ' · ' + topicLabel(t)}</option>`).join('');
+  const doors = ready.map(({ L, topics }, i) => {
+    const got = topics.reduce((n, t) => n + topicScore(TOPICS[t.id]).stars, 0);
+    return `<li><a href="${L.home}">${shophouse(L.key, L.sec ? 'Sec 1' : L.key.toUpperCase(), [0, 2, 1][i % 3])}<b>${L.label}</b><span>${got ? `${got} of ${topics.length * 3} ★` : `${topics.length} pages`}</span></a></li>`;
+  }).join('');
   main.innerHTML = `
-  <section class="hero hero-index">
-    <div>
-      <h1>Choose where to <span>start.</span></h1>
-      <p>Maths-thinking practice from <b>Primary 1</b> to <b>Secondary 1</b>, set around Singapore. Pick any level, then jump straight to any topic: you do not have to begin at Topic 1.</p>
-      <form class="picker" id="picker">
-        <label>Level <select id="pkLevel">${Object.values(LEVELS).map(L => `<option value="${L.key}">${L.label}</option>`).join('')}</select></label>
-        <label>Topic <select id="pkTopic">${opts(LEVELS.p1)}</select></label>
-        <button class="btn coral" type="submit">Start here →</button>
-      </form>
-      <a class="btn alt" href="#/about">For parents &amp; teachers</a>
+  <section class="street-hero">
+    <div class="street-in">
+      <div class="street-top">
+        <div>
+          <h1>Which shophouse will you visit today?</h1>
+          <p>Every house on Leo's street is full of maths puzzles set around Singapore, from <b>Primary 1</b> to <b>Secondary 1</b>. Knock on any door, or go straight to a topic.</p>
+        </div>
+        <form class="picker" id="picker">
+          <label>Level <select id="pkLevel">${Object.values(LEVELS).map(L => `<option value="${L.key}">${L.label}</option>`).join('')}</select></label>
+          <label>Topic <select id="pkTopic">${opts(LEVELS.p1)}</select></label>
+          <button class="btn coral" type="submit">Start here →</button>
+        </form>
+      </div>
+      <ul class="street">${doors}<li><a href="#/sg">${shophouse('sg', 'Leo', 1, `<svg x="34" y="180" width="82" height="62" viewBox="-60 -62 120 92">${A.leo({ pose: 'wave', mood: 'happy' })}</svg>`)}<b>Leo's house</b><span>Maths by theme</span></a></li></ul>
     </div>
-    <div class="hero-art">${A.heroScene()}</div>
   </section>
   <section class="sg-home" aria-labelledby="sgHead">
     <div class="sg-head"><div><h2 id="sgHead">Maths around Singapore</h2><p>Find the maths in our food, festivals, games and shopping.</p></div><a class="btn small" href="#/sg">See all by theme →</a></div>
@@ -121,7 +130,7 @@ function renderIndex() {
   <div class="level-grid">${ready.map(({ L, topics }) => {
     const stars = topics.reduce((s, t) => s + topicScore(TOPICS[t.id]).stars, 0);
     return `<details class="level-card" data-level="${L.key}">
-      <summary><span class="lc-name">${L.label}</span><span class="lc-meta">${topics.length} pages · ${stars}/${topics.length * 3} ★</span><a class="btn small" href="${L.home}">Open</a></summary>
+      <summary><span class="lc-door" style="background:${HOUSE[L.key].wall};border-color:${HOUSE[L.key].deep}"></span><span class="lc-name">${L.label}</span><span class="lc-meta">${topics.length} pages · ${stars}/${topics.length * 3} ★</span><a class="btn small" href="${L.home}">Open</a></summary>
       ${L.units.map(u => `<section class="unit">
         <div class="unit-top" style="background:${u.color}">${A.UNIT_ICONS[u.icon] ? A.UNIT_ICONS[u.icon]() : ''}<div><small>${u.kicker || 'Unit ' + u.id}</small><h3>${u.title}</h3></div></div>
         <ol>${u.topics.map(t => topicLink({ ...t, unit: u })).join('')}</ol></section>`).join('')}
@@ -143,7 +152,7 @@ function renderHome() {
       ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
       <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
     </div>
-    <div class="hero-art hero-photo">${S1_HERO ? `<img src="img/s1/hero.webp" width="1200" height="675" alt="${S1_HERO}">` : ''}<div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+    <div class="hero-art hero-photo">${S1_HERO ? `<img src="img/s1/hero.webp?v=2" width="1200" height="675" alt="${S1_HERO}">` : ''}<div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
   </section>` : L.key === 'p1' ? `
   <section class="hero hero-p1">
     <div>
@@ -152,7 +161,7 @@ function renderHome() {
       ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
       <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
     </div>
-    <div class="hero-art hero-photo"><img src="img/p1/hero.webp" width="1200" height="674" alt="${HERO1_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+    <div class="hero-art hero-photo"><img src="img/p1/hero.webp?v=2" width="1200" height="675" alt="${HERO1_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
   </section>` : L.key === 'p2' ? `
   <section class="hero hero-p2">
     <div>
@@ -161,7 +170,7 @@ function renderHome() {
       ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
       <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
     </div>
-    <div class="hero-art hero-photo"><img src="img/p2/hero.webp" width="1200" height="676" alt="${HERO2_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+    <div class="hero-art hero-photo"><img src="img/p2/hero.webp?v=2" width="1200" height="675" alt="${HERO2_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
   </section>` : L.key === 'p3' ? `
   <section class="hero hero-p3">
     <div>
@@ -170,7 +179,7 @@ function renderHome() {
       ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
       <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
     </div>
-    <div class="hero-art hero-photo"><img src="img/p3/hero.webp" width="1200" height="676" alt="${HERO3_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+    <div class="hero-art hero-photo"><img src="img/p3/hero.webp?v=2" width="1200" height="675" alt="${HERO3_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
   </section>` : L.key === 'p6' ? `
   <section class="hero hero-p6">
     <div>
@@ -179,7 +188,7 @@ function renderHome() {
       ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
       <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
     </div>
-    <div class="hero-art hero-photo"><img src="img/p6/hero.webp" width="1200" height="676" alt="${HERO6_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+    <div class="hero-art hero-photo"><img src="img/p6/hero.webp?v=2" width="1200" height="675" alt="${HERO6_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
   </section>` : L.key === 'p5' ? `
   <section class="hero hero-p5">
     <div>
@@ -188,7 +197,7 @@ function renderHome() {
       ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
       <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
     </div>
-    <div class="hero-art hero-photo"><img src="img/p5/hero.webp" width="1200" height="676" alt="Four pupils in school uniform solving number puzzles at a round stone table in an HDB void deck"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+    <div class="hero-art hero-photo"><img src="img/p5/hero.webp?v=2" width="1200" height="675" alt="Wei Ming, Aisyah, Arjun and Chloe play a board game on a round stone table at an HDB void deck"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
   </section>` : `
   <section class="hero hero-p4">
     <div>
@@ -197,9 +206,9 @@ function renderHome() {
       <a class="btn coral" href="#/t/${first.id}">Start with Topic 1 →</a>
       <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
     </div>
-    <div class="hero-art hero-photo"><img src="img/p4/hero.webp" width="1200" height="675" alt="${HERO4_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+    <div class="hero-art hero-photo"><img src="img/p4/hero.webp?v=2" width="1200" height="675" alt="${HERO4_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
   </section>`;
-  main.innerHTML = `${levelSwitch()}${hero}
+  main.innerHTML = `${levelSwitch()}${hero.replace('<section class="hero ', `<section style="--wall:${HOUSE[L.key].wall};--deep:${HOUSE[L.key].deep}" class="hero `)}
   ${L.parts.map(p => `
     <div class="part-head"><span class="tag" style="background:${p.color}">${p.tag || 'Part ' + p.id}</span><div><h2>${p.title}</h2><p>${p.blurb}</p></div></div>
     <div class="units">${L.units.filter(u => u.part === p.id).map(u => `
@@ -229,7 +238,7 @@ function renderTopic(id) {
 
   main.innerHTML = `
   <div class="crumbs"><a href="${LEVELS[meta.level].home}">${LEVELS[meta.level].label}</a> › Unit ${u.id}: ${u.title}</div>
-  <section class="topic-hero" style="background:linear-gradient(135deg, ${u.color}, ${shade(u.color)})">
+  <section class="topic-hero" style="background:${u.color}">
     <div>
       <div class="kicker">${label}</div>
       <h1>${bareTitle(t.title || meta.title)}</h1>
@@ -250,7 +259,7 @@ function renderTopic(id) {
 
   <section class="section" id="keys">
     <div class="section-title"><div class="ico" style="background:var(--grape-l)">💡</div><h2>Remember</h2></div>
-    <div class="keys">${t.keys.map((k, j) => { const c = ['#0f9d94', '#ff6b5b', '#7b61ff', '#f2a516'][j % 4]; return `<div class="key" style="border-color:${c};background:${c}10"><h4 style="color:${c}">${k.title}</h4><p>${fmt(k.text)}</p></div>`; }).join('')}</div>
+    <div class="keys">${t.keys.map((k, j) => { const c = ['#0b6f61', '#b8385c', '#1f5f8c', '#8f5b00'][j % 4]; return `<div class="key" style="border-color:${c}"><h4 style="color:${c}">${k.title}</h4><p>${fmt(k.text)}</p></div>`; }).join('')}</div>
   </section>
 
   <section class="section" id="practice">
@@ -303,7 +312,7 @@ function renderTypesPage(t, meta, label, prev, next) {
   const beyond = t.beyond ? `<span class="beyond" title="This goes further than the MOE Secondary 1 syllabus">${t.beyond}</span>` : '';
   main.innerHTML = `
   <div class="crumbs"><a href="${L.home}">${L.label}</a> › ${u.chapter ? u.chapter + ' › ' : ''}${u.title}</div>
-  <section class="topic-hero sec" style="background:linear-gradient(135deg, ${u.color}, ${shade(u.color)})">
+  <section class="topic-hero sec" style="background:${u.color}">
     <div>
       <div class="kicker">${label} ${beyond}</div>
       <h1>${bareTitle(t.title || meta.title)}</h1>
@@ -454,21 +463,15 @@ function mountHook(t, update) {
   main.querySelector('#buildShow').onclick = () => { ins.forEach((inp, i) => { inp.value = h.build.rows[i].show || h.build.rows[i].answer; }); check(); };
   if (h.decide) main.querySelector('#hookQ').append(renderQuestion(h.decide, '★', t.id, update));
 }
-const S1_HERO = 'Wei Ming, Aisyah, Arjun and Chloe sit round a library table with paper cubes, a cut-out net, set squares and open sketchbooks, HDB blocks outside the window';
+const S1_HERO = 'Four secondary school students study shapes, a paper cube and its net at a library table, with shophouse roofs and city towers outside the window';
 
 // AI illustration: { src, alt, w, h }
-const HERO4_ALT = 'Wei Ming, Aisyah, Arjun and Chloe solving maths puzzles together at a picnic table under a tree near HDB blocks';
-const HERO1_ALT = 'Leo the lion cub sits on a picnic mat in a park near HDB blocks with Wei Ming, Aisyah, Chloe and Arjun, among towers of coloured blocks, shapes and a toy balance.';
-const HERO2_ALT = 'Leo the lion cub builds a tower of coloured blocks with Wei Ming, Aisyah, Arjun and Chloe in a school courtyard beside a dragon playground.';
-const HERO3_ALT = 'Four pupils in school uniform playing hopscotch on a grid of coloured shapes in a park beside HDB flats';
-const HERO6_ALT = 'Four pupils in school uniform solving shape puzzles at a round table in a sunny rooftop garden among HDB blocks';
+const HERO4_ALT = 'Wei Ming, Aisyah, Arjun and Chloe solve shape puzzles with paper triangles on the five-foot way of a row of Peranakan shophouses';
+const HERO1_ALT = 'Wei Ming, Aisyah, Arjun and Chloe build towers of coloured blocks on the sand in front of a mosaic dragon playground, with HDB blocks behind';
+const HERO2_ALT = 'Wei Ming, Aisyah, Arjun and Chloe plant a row of young trees and flowers in a community garden between HDB blocks';
+const HERO3_ALT = 'Wei Ming, Aisyah, Arjun and Chloe fly kites on a rooftop lawn by Marina Bay, with the Supertrees behind them';
+const HERO6_ALT = 'Wei Ming, Aisyah, Arjun and Chloe build a model bridge and 3D shapes from sticks and paper on a rooftop garden at sunset';
 const pic = p => `<img src="${p.src}" alt="${p.alt}" width="${p.w || 1200}" height="${p.h || 676}" loading="lazy" decoding="async">`;
-
-function shade(hex) {
-  const n = parseInt(hex.slice(1), 16);
-  const f = c => Math.max(0, Math.round(c * 0.72)).toString(16).padStart(2, '0');
-  return '#' + f(n >> 16) + f((n >> 8) & 255) + f(n & 255);
-}
 
 function renderProgress() {
   document.title = 'My Stars · SG Maths Thinkers';
