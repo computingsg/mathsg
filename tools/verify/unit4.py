@@ -1,11 +1,13 @@
 # Independent verification for Unit 4 part 1 (t09, t10, t11).
 # Recomputes every answer by brute force / exhaustive search and compares with the stored keys
 # (stored keys are read from js/content/unit4.js through node).
+import os
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 import json, subprocess, heapq
 from itertools import permutations, product
 
 js = "import u from './js/content/unit4.js'; const o={}; for (const [k,t] of Object.entries(u)) o[k]=Object.fromEntries(t.practice.map(q=>[q.id, q.type==='blanks'? q.blanks.map(b=>[].concat(b.answer)[0]) : q.type==='mcq' ? q.answer : q.pairs.map(p=>p[2])])); console.log(JSON.stringify(o));"
-stored = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', js], cwd='/home/claude/sgctmath'))
+stored = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', js], cwd=ROOT))
 bad = 0
 def check(tid, qid, computed, note=''):
     global bad

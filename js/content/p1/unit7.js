@@ -99,7 +99,7 @@ const t20 = {
   skills: ['Start at each point', 'Count in order', 'Spot the pattern 1 + 2 + 3 …'],
   img: { src: 'img/p1/t20-banner.webp', alt: 'A yellow minibus full of waving children drives along a road past bus shelters and HDB blocks.' },
   explore: {
-    setup: 'A shuttle bus runs along a straight road with <b>4</b> stops: A, B, C and D. The driver needs one fare card for every trip <b>between two stops</b> (A to B is the same as B to A). How many different trips are there?',
+    setup: 'A shuttle bus runs along a straight road with <b>4</b> stops: A, B, C and D. Arjun and Chloe list every trip <b>between two stops</b> (A to B is the same as B to A). How many different trips are there?',
     img: { src: 'img/p1/t20-explore.webp', alt: 'Arjun and Chloe wait at a bus shelter beside a long, straight road lined with trees.' },
     art: () => pointsLine(4, { label: '4 bus stops A, B, C, D on a straight road' }),
     steps: [
@@ -127,7 +127,7 @@ const t20 = {
       template: '{0} segments', blanks: [{ answer: 10 }], hint: '4 + 3 + 2 + 1.', solution: ['From A: 4, B: 3, C: 2, D: 1.', '4 + 3 + 2 + 1 = <b>10</b>.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'A straight road has <b>6</b> lamp posts. How many line segments join two lamp posts?',
       template: '{0} segments', blanks: [{ answer: 15 }], hint: '5 + 4 + 3 + 2 + 1.', solution: ['5 + 4 + 3 + 2 + 1 = <b>15</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'A train line has <b>4</b> stations. A ticket from A to B is <b>different</b> from a ticket from B to A. How many kinds of tickets are needed?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'The children build a <b>toy train</b> line with <b>4</b> stations and make paper tickets. A ticket from A to B is <b>different</b> from a ticket from B to A. How many kinds of tickets are needed?',
       template: '{0} tickets', blanks: [{ answer: 12 }], hint: 'There are 6 trips. Each trip goes two ways.', solution: ['4 stations make 3 + 2 + 1 = 6 trips.', 'Each trip has 2 directions: 6 + 6 = <b>12</b> tickets.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'AB is 2 cm, BC is 3 cm and CD is 4 cm. Add up the lengths of <b>all</b> the line segments.', art: pointsLine(4, { gaps: [2, 3, 4], label: 'Points A, B, C, D: AB 2 cm, BC 3 cm, CD 4 cm' }),
       template: '{0} cm', blanks: [{ answer: 30 }], hint: 'List all 6: AB, AC, AD, BC, BD, CD.', solution: ['AB 2, AC 5, AD 9, BC 3, BD 7, CD 4.', '2 + 5 + 9 + 3 + 7 + 4 = <b>30</b> cm.'] },

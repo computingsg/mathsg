@@ -35,7 +35,7 @@ chk('t08 h', 6*8 + circ(8), '73.12')
 chk('t08 i', circ(20) * Fr(3, 4), '47.1')
 # t09
 chk('t09 explore', 2*area(10)/4 - 100, 57)
-chk('t09 a', area(6), '113.04'); chk('t09 b', area(10)/2, 157); chk('t09 c', area(14, Q)/4, 154)
+chk('t09 a', area(60), 11304); chk('t09 b', area(10)/2, 157); chk('t09 c', area(14, Q)/4, 154)
 chk('t09 d', area(10) - area(6), '200.96'); chk('t09 e', 64 - area(8)/4, '13.76')
 chk('t09 f', 400 - area(10), 86); chk('t09 g', 2*area(6)/4 - 36, '20.52')
 chk('t09 h', area(3)/2, '14.13'); chk('t09 i', 4*area(2)/2 - 16, '9.12')

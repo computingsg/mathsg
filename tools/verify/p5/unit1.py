@@ -23,9 +23,9 @@ chk('d', (W(Fr('2.6') * 3), 3 * W(Fr('2.6'))), (7, 6))
 need = ceil(Fr(230, 45))
 opts = [W(Fr(230, 45)), W(Fr(230, 45)) + 1, round(230 / 45), D(Fr(230, 45)) * 45]
 chk('e', [i for i, v in enumerate(opts) if v == need], [1])
-# f: car park 9:40 -> 11:50, $0.60 per 30 min or part
+# f: bicycle rental 9:40 -> 11:50, $4 per 30 min or part
 mins = (11 * 60 + 50) - (9 * 60 + 40)
-chk('f', Fr(ceil(Fr(mins, 30))) * Fr('0.60'), Fr(3))
+chk('f', Fr(ceil(Fr(mins, 30))) * Fr(4), Fr(20))
 # g: [x]=2,[y]=5 -> possible [x+y], brute force over hundredths
 vals = {W(Fr(2) + Fr(i, 100) + Fr(5) + Fr(j, 100)) for i in range(100) for j in range(100)}
 chk('g', (min(vals), max(vals)), (7, 8))

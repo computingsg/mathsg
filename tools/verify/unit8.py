@@ -1,13 +1,15 @@
 # Independent verification for Unit 8 (t21, t22, S3).
 # Recomputes every answer by brute force / exact fractions / simulation and compares with the stored keys
 # (stored keys are read from js/content/unit8.js through node).
+import os
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 import json, subprocess
 from fractions import Fraction as F
 
 js = "import u from './js/content/unit8.js'; const o={}; for (const [k,t] of Object.entries(u)) o[k]=Object.fromEntries(t.practice.map(q=>[q.id, q.type==='blanks'? q.blanks.map(b=>[].concat(b.answer)[0]) : q.type==='mcq' ? q.answer : q.pairs.map(p=>p[2])])); console.log(JSON.stringify(o));"
-stored = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', js], cwd='/home/claude/sgctmath'))
+stored = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', js], cwd=ROOT))
 opts_js = "import u from './js/content/unit8.js'; const o={}; for (const [k,t] of Object.entries(u)) o[k]=Object.fromEntries(t.practice.filter(q=>q.type==='mcq').map(q=>[q.id,q.options])); console.log(JSON.stringify(o));"
-options = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', opts_js], cwd='/home/claude/sgctmath'))
+options = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', opts_js], cwd=ROOT))
 bad = 0
 def check(tid, qid, computed, note=''):
     global bad

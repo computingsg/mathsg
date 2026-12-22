@@ -34,10 +34,17 @@ export function unreducedPair(q, resp) {
 }
 // What a blank's answer looks like when we print it (and what the tests type in).
 export function answerText(b) {
-  if (b.kind === 'set') return [].concat(b.answer).map(String).join(' or ');
+  if (b.reveal) return b.reveal;
+  if (b.kind === 'set') return [].concat(b.answer).map(a => String(niceNumber(a))).join(' or ');
   if (b.kind === 'pair') return `(${b.answer[0]}, ${b.answer[1]})`;
   if (b.kind === 'ineq' || b.kind === 'expr') return [].concat(b.answer)[0];
-  return [].concat(b.answer)[0];
+  return niceNumber([].concat(b.answer)[0]);
+}
+// A stored value such as -4/3 is a long decimal in JavaScript. Print it as the fraction it came from.
+export function niceNumber(a) {
+  if (typeof a !== 'number' || !isFinite(a) || !/\.\d{7,}|e-/.test(String(a))) return a;
+  for (let d = 2; d <= 5000; d++) { const n = Math.round(a * d); if (Math.abs(a * d - n) < 1e-10) return `${n}/${d}`; }
+  return a;
 }
 export function answerShow(b) {
   const t = String(answerText(b));
@@ -143,7 +150,7 @@ export function renderQuestion(q, n, topicId, onChange) {
       body.append(row);
     });
   } else if (q.type === 'proof') {
-    body.append(h('textarea', { class: 'proof-box', rows: '5', 'aria-label': 'Write your working or proof here', placeholder: 'Write your argument here first. Then reveal the model answer and tick off what you covered.' }));
+    body.append(h('textarea', { class: 'proof-box', rows: '5', 'aria-label': 'Write your working or proof here', placeholder: q.placeholder || 'Write your argument here first. Then reveal the model answer and tick off what you covered.' }));
   } else if (q.type === 'blanks') {
     body.append(h('div', { class: 'blanks' }, renderTemplate(q.template, q.blanks)));
     const HELP = { set: 'For more than one answer, type them all, e.g. <code>3 or -5</code>.', pair: 'Type a pair like <code>(2, -1)</code>.', ineq: 'Type an inequality like <code>m &lt; 2</code> or <code>-1 &lt;= x &lt; 3</code> (use &lt;= for ≤).', expr: 'Type an expression like <code>3x - 4</code> or <code>a^2 + 2ab</code>.' };

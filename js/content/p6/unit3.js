@@ -377,10 +377,10 @@ const t09 = {
     { title: 'Corner pieces add up', text: 'Sectors with the same radius at the three corners of a triangle make half a circle, because the angles add up to 180°.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'A round table at a kopitiam has a radius of <b>6 dm</b>. Find the area of its top. (π = 3.14)',
-      template: '{0} dm²', blanks: [{ answer: 113.04 }],
+    { id: 'a', level: 1, type: 'blanks', prompt: 'A round table at a kopitiam has a radius of <b>60 cm</b>. Find the area of its top. (π = 3.14)',
+      template: '{0} cm²', blanks: [{ answer: 11304 }],
       hint: 'Area = π × r × r.',
-      solution: ['3.14 × 6 × 6 = <b>113.04 dm²</b>'] },
+      solution: ['3.14 × 60 × 60 = 3.14 × 3600 = <b>11 304 cm²</b>'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'Find the area of this semicircle. (π = 3.14)', art: semiFig(20),
       template: '{0} cm²', blanks: [{ answer: 157 }],
       hint: 'The diameter is 20 cm, so the radius is 10 cm.',

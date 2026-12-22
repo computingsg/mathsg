@@ -19,6 +19,7 @@ export const UNITS = [
       { id: 'p6t05', n: 5, title: 'Simple Inequalities' },
       { id: 'p6t06', n: 6, title: 'Powers' },
       { id: 'p6S2', n: 'Story', title: 'Maths Story: The Knotted Rope at the Community Garden', feature: true },
+      { id: 'p6L5', n: 'Life', title: 'Maths in Life: Teh Tarik and Bandung for a Crowd', feature: true },
     ] },
   { id: 3, part: 'A', title: 'Seeing Shapes', icon: 'geometry', color: '#7b61ff',
     topics: [

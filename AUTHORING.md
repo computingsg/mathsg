@@ -175,3 +175,13 @@ Gi asked that Sec 1–3 build in MOE's 21st Century Competencies framework (http
 - **Age 13–15.** Contexts teenagers live: NAPFA, CCAs (Robotics, Infocomm, Art, Enterprise Club), phone data plans, screen time, games, class funds, learning journeys, partner schools, family trips across the Causeway. No adult-only settings.
 - **Teachers' notes.** End `adult` with `<b>21st Century Competencies.</b>` and one sentence naming the strands the page's tasks build.
 - **Sec 1** retrofits them from `js/content/s1/think.js` (merged in `s1/index.js`; checks in `tools/verify/s1/think21.py`). **Sec 2 and Sec 3** write them inline in each topic's `practice` and `adult`, together with the §14 features (opening puzzle, try-first, explorers), which already practise the same competencies.
+
+## 16. "Maths around Singapore" pages (added 2026-12-22)
+Pilot pages: `p3L5` (bar graphs), `L3` (symmetry), `p5L4` (percentage and GST), `p6L5` (ratio). Here Singapore is the **subject** of the maths, not the backdrop: the answer should tell the pupil something true about life here.
+- **Where they live:** `js/content/p3/life.js`, `life4.js`, `p5/life.js`, `p6/life.js`. Graph helpers (`barGraph`, `pieChart`, `unitBar`) are in `js/content/charts.js`. Check: `python3 tools/verify/life.py`.
+- **Real or made up?** Say so in `adult`. Give the source and date for real figures (GST rate, water use), and put the year in the question.
+- **Last question:** an ungraded `proof` task (survey, design, receipt or family recipe) with a `placeholder`, a model answer and a 3-point checklist.
+- **Balance:** draw on more than one community, name each tradition correctly, and do not claim that every example has the property being taught.
+- **Decimals that do not end:** store them as `-4 / 3`; the engine prints the fraction. Use `reveal: '2.70'` when the revealed answer should look different from the stored number.
+- **Commas:** `1,200` is accepted, but `2,5` is not read as 25.
+- **Canva downloads:** `curl` from `export-download.canva.com` works in the cloud workspace since 2026-12-22. Still check every picture for flags, words and the corner sparkle.
