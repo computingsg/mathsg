@@ -319,6 +319,35 @@ input.blank.wide{width:12em}
 .picker select{width:100%;min-width:0;text-overflow:ellipsis}
 @media (max-width:600px){.picker label{flex-basis:100%}}
 
+/* Maths around Singapore: home page section and theme page */
+.sg-home{margin:26px 0 8px}
+.sg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sg-head h2,.level-head{margin:0;font-size:26px}
+.level-head{margin:28px 0 12px}
+.sg-head p,.sg-intro p{margin:2px 0 0;color:var(--ink-soft)}
+.sg-intro{margin:8px 0 4px;max-width:760px}
+.sg-theme{margin:26px 0}
+.sg-theme h2{margin:0 0 12px;font-size:23px}
+.sg-grid{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sg-grid li{display:flex}
+.sg-card{display:flex;flex-direction:column;width:100%;background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 0 var(--line);color:var(--ink);text-decoration:none;transition:transform .15s}
+.sg-card:hover{transform:translateY(-3px)}
+.sg-card:focus-visible{outline:4px solid var(--grape);outline-offset:2px}
+.sg-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.sg-card>div{padding:12px 14px 14px;min-width:0}
+.sg-card h3{margin:6px 0 2px;font-size:18px;line-height:1.25}
+.sg-card p{margin:0 0 4px;font-size:15px;color:var(--ink-soft)}
+.sg-card .stars{color:var(--star);letter-spacing:1px}.sg-card .stars .off{color:#d5dce8}
+.sg-level{display:inline-block;background:var(--teal-l);color:var(--teal-d);font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px}
+@media (max-width:900px){.sg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+  .sg-grid{grid-template-columns:1fr;gap:12px}
+  .sg-card{flex-direction:row;align-items:stretch}
+  .sg-card img{width:38%;aspect-ratio:auto;flex:none}
+  .sg-card>div{padding:10px 12px;flex:1}
+  .sg-card h3{font-size:16px}.sg-card p{font-size:14px}
+}
+
 /* ---------- Pilot: opening puzzle, try it first, explorers (Sec 1 Topic 13) ---------- */
 .hook-card{border-left:6px solid var(--sun)}
 .hook-story{font-size:18px}

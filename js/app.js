@@ -6,6 +6,7 @@ import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { PARTS as S1_PARTS, UNITS as S1_UNITS } from './content/s1/catalog.js';
 import { TOPICS } from './content/index.js';
+import { FEATURED, THEMES } from './content/around.js';
 import { fmt } from './format.js';
 import { renderQuestion, renderTemplate, checkBlank } from './engine.js';
 import { mountExplorer } from './explorer.js';
@@ -50,6 +51,7 @@ function route() {
   else if (page === 'p6') { setLevel(LEVELS.p6); renderHome(); }
   else if (page === 's1') { setLevel(LEVELS.s1); renderHome(); }
   else if (page === 'p4') { setLevel(LEVELS.p4); renderHome(); }
+  else if (page === 'sg') { setLevel(null); renderAround(); }
   else { setLevel(null); renderIndex(); }
   const here = page === 'progress' || page === 'about' ? '#/' + page : (page === 't' ? null : '#/');
   document.querySelectorAll('.topnav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === here));
@@ -72,6 +74,25 @@ function topicLink(t) {
 // A feature page shows its kind in the kicker, so the heading drops a repeated "Maths Story:" / "Method:" prefix.
 const bareTitle = s => String(s).replace(/^(Maths Story|Maths in Life|Method|Investigation): /, '');
 const topicLabel = t => (t.feature ? (FEAT_LABEL[t.n] || t.n) + ': ' : 'Topic ' + t.n + ': ') + bareTitle(t.title);
+// "Maths around Singapore": picture cards for the home page section and the theme page (#/sg).
+const FOCUS = Object.fromEntries(THEMES.flatMap(th => th.topics));
+function sgCard(id, h) {
+  const t = TOPICS[id], L = LEVELS[allTopics.find(x => x.id === id).level], sc = topicScore(t);
+  return `<li><a class="sg-card" href="#/t/${id}">
+    <img src="${t.img.src}" alt="" width="1200" height="675" loading="lazy" decoding="async">
+    <div><span class="sg-level">${L.label}</span><${h}>${bareTitle(t.title)}</${h}><p>${FOCUS[id]}</p><span class="stars" aria-label="${sc.stars} of 3 stars">${starStr(sc.stars)}</span></div></a></li>`;
+}
+function renderAround() {
+  document.title = 'Maths around Singapore · SG Maths Thinkers';
+  const n = THEMES.reduce((s, th) => s + th.topics.length, 0);
+  main.innerHTML = `
+  <div class="crumbs"><a href="#/">All levels</a> › Maths around Singapore</div>
+  <div class="sg-intro"><h1>Maths around Singapore</h1><p>${n} pages from Primary 1 to Secondary 1 about food, festivals, games and places you may know. Pick something you like. It is fine to try a page from another level.</p></div>
+  ${THEMES.map(th => `<section class="sg-theme"><h2 style="color:${th.color}"><span aria-hidden="true">${th.icon}</span> ${th.title}</h2>
+    <ul class="sg-grid">${th.topics.map(([id]) => sgCard(id, 'h3')).join('')}</ul></section>`).join('')}
+  <div class="navrow"><a class="btn alt" href="#/">← All levels</a><span></span></div>`;
+}
+
 function renderIndex() {
   document.title = 'SG Maths Thinkers · Primary 1 to Secondary 1';
   const ready = Object.values(LEVELS).map(L => ({ L, topics: allTopics.filter(t => t.level === L.key && TOPICS[t.id]) }));
@@ -90,6 +111,11 @@ function renderIndex() {
     </div>
     <div class="hero-art">${A.heroScene()}</div>
   </section>
+  <section class="sg-home" aria-labelledby="sgHead">
+    <div class="sg-head"><div><h2 id="sgHead">Maths around Singapore</h2><p>Find the maths in our food, festivals, games and shopping.</p></div><a class="btn small" href="#/sg">See all by theme →</a></div>
+    <ul class="sg-grid">${FEATURED.map(id => sgCard(id, 'h3')).join('')}</ul>
+  </section>
+  <h2 class="level-head">All levels</h2>
   <div class="level-grid">${ready.map(({ L, topics }) => {
     const stars = topics.reduce((s, t) => s + topicScore(TOPICS[t.id]).stars, 0);
     return `<details class="level-card" data-level="${L.key}">

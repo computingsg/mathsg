@@ -186,3 +186,5 @@ Pages: `p1L5` (congkak), `p2L6` (festive packets), `p3L5` (bar graphs), `L3` (sy
 - **Commas:** `1,200` is accepted, but `2,5` is not read as 25.
 - **Canva downloads:** `curl` from `export-download.canva.com` works in the cloud workspace since 2026-12-22. Still check every picture for flags, words and the corner sparkle.
 - **Everyday questions:** when a P1 to P3 question gets a local setting, keep the numbers so the checks still apply, gloss a word pupils may not know, and update the hint, solution and picture label too.
+- **After changing `css/style.css` or `js/app.js`:** bump the `?v=` date in `index.html`, so returning visitors do not get a new page with old styles (files are cached for 4 hours).
+- **Make it findable:** add the page to a theme in `js/content/around.js` with a few words on the maths. That file feeds the home page section (`FEATURED`, keep it to 6) and the theme page (`#/sg`). `tests.mjs` checks it.
