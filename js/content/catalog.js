@@ -45,6 +45,7 @@ export const UNITS = [
       { id: 't17', n: 17, title: 'Excess and Shortage' },
       { id: 't18', n: 18, title: 'Matching Quantities' },
       { id: 't19', n: 19, title: 'Number Patterns with a Common Difference' },
+      { id: 'L4', n: 'Life', title: 'Maths in Life: Capteh: Am I Getting Better?', feature: true },
       { id: 'S2', n: 'Story', title: 'Maths Story: Counting the NDP Contingent', feature: true },
     ] },
   { id: 7, part: 'B', title: 'Work Backwards', icon: 'back', color: '#4aa8ff',

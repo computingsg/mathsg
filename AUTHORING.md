@@ -177,8 +177,8 @@ Gi asked that Sec 1–3 build in MOE's 21st Century Competencies framework (http
 - **Sec 1** retrofits them from `js/content/s1/think.js` (merged in `s1/index.js`; checks in `tools/verify/s1/think21.py`). **Sec 2 and Sec 3** write them inline in each topic's `practice` and `adult`, together with the §14 features (opening puzzle, try-first, explorers), which already practise the same competencies.
 
 ## 16. "Maths around Singapore" pages (added 2026-12-22)
-Pages: `p1L5` (congkak), `p2L6` (festive packets), `p3L5` (bar graphs), `L3` (symmetry), `p5L4` (percentage and GST), `p6L5` (ratio). Here Singapore is the **subject** of the maths, not the backdrop: the answer should tell the pupil something true about life here.
-- **Where they live:** `js/content/p1/life.js`, `p2/life.js`, `p3/life.js`, `life4.js`, `p5/life.js`, `p6/life.js`. Graph helpers (`barGraph`, `pieChart`, `unitBar`) are in `js/content/charts.js`. Check: `python3 tools/verify/life.py`.
+Pages: `p1L5` (congkak), `p2L6` (festive packets), `p2L7` (five stones), `L4` (capteh, line graphs), `p3L5` (bar graphs), `L3` (symmetry), `p5L4` (percentage and GST), `p6L5` (ratio). Here Singapore is the **subject** of the maths, not the backdrop: the answer should tell the pupil something true about life here.
+- **Where they live:** `js/content/p1/life.js`, `p2/life.js`, `p3/life.js`, `life4.js`, `capteh.js`, `p2/stones.js`, `p5/life.js`, `p6/life.js`. Graph helpers (`barGraph`, `pieChart`, `unitBar`) are in `js/content/charts.js`; `lineGraph` and `pictureGraph` are in `js/content/graphs.js`. Check: `python3 tools/verify/life.py`.
 - **Real or made up?** Say so in `adult`. Give the source and date for real figures (GST rate, water use), and put the year in the question.
 - **Last question:** an ungraded `proof` task (survey, design, receipt or family recipe) with a `placeholder`, a model answer and a 3-point checklist.
 - **Balance:** draw on more than one community, name each tradition correctly, and do not claim that every example has the property being taught.
@@ -186,5 +186,5 @@ Pages: `p1L5` (congkak), `p2L6` (festive packets), `p3L5` (bar graphs), `L3` (sy
 - **Commas:** `1,200` is accepted, but `2,5` is not read as 25.
 - **Canva downloads:** `curl` from `export-download.canva.com` works in the cloud workspace since 2026-12-22. Still check every picture for flags, words and the corner sparkle.
 - **Everyday questions:** when a P1 to P3 question gets a local setting, keep the numbers so the checks still apply, gloss a word pupils may not know, and update the hint, solution and picture label too.
-- **After changing `css/style.css` or `js/app.js`:** bump the `?v=` date in `index.html`, so returning visitors do not get a new page with old styles (files are cached for 4 hours).
+- **After changing `css/style.css` or `js/app.js`:** bump the `?v=` date in `index.html`, so returning visitors do not get a new page with old styles (files are cached for 4 hours). For the same reason, put a new shared helper in a **new file**: a new page that imports it from an old cached file would stop the whole site from loading.
 - **Make it findable:** add the page to a theme in `js/content/around.js` with a few words on the maths. That file feeds the home page section (`FEATURED`, keep it to 6) and the theme page (`#/sg`). `tests.mjs` checks it.

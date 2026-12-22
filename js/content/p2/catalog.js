@@ -17,6 +17,7 @@ export const UNITS = [
     topics: [
       { id: 'p2t04', n: 4, title: 'What × and ÷ Mean' },
       { id: 'p2t05', n: 5, title: 'Brackets Go First' },
+      { id: 'p2L7', n: 'Life', title: 'Maths in Life: Five Stones: Pick Up 4', feature: true },
     ] },
   { id: 4, part: 'A', title: 'Calculation Power', icon: 'calc', color: '#ff6b5b',
     topics: [

@@ -221,7 +221,7 @@ const L4 = {
       template: '{0} handshakes', blanks: [{ answer: 6 }], hint: 'It is the same as a round robin of 4.', solution: ['3 + 2 + 1 = <b>6</b> handshakes.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: '<b>4</b> friends send each other a Hari Raya card. Each friend sends one card to <b>every</b> other friend. How many cards are sent?',
       template: '{0} cards', blanks: [{ answer: 12 }], hint: 'This time A to B and B to A are two different cards.', solution: ['Each friend sends 3 cards.', '3 + 3 + 3 + 3 = <b>12</b> cards.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'A chapteh round robin has <b>10</b> games. How many players are there?',
+    { id: 'g', level: 3, type: 'blanks', prompt: 'A capteh round robin has <b>10</b> games. How many players are there?',
       template: '{0} players', blanks: [{ answer: 5 }], hint: 'Try 4 players, then 5 players.', solution: ['4 players: 6 games. 5 players: 4 + 3 + 2 + 1 = 10 games.', 'So there are <b>5</b> players.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'In a <b>knock-out</b> badminton competition at the community club, the loser of each game goes out. <b>8</b> players start. How many games until there is one winner?',
       template: '{0} games', blanks: [{ answer: 7 }], hint: 'Each game knocks out exactly 1 player.', solution: ['7 players must be knocked out, and each game knocks out 1.', 'So <b>7</b> games. (4 + 2 + 1 = 7 ✓)'] },

@@ -20,18 +20,18 @@ export function barGraph(data, { step = 2, max, title = '', yLabel = '', label =
   return svg(`0 0 ${w} ${base + 14 + 16 * lines}`, g, label || `Bar graph${title ? ': ' + title : ''}. ${data.map(([n, v]) => `${String(n).replace('|', ' ')} ${v ?? 'unknown'}`).join(', ')}. The scale goes up in steps of ${step}.`, `style="max-width:${w}px"`);
 }
 
-// data: [[label, percent], …] adding up to 100
+// data: [[label, percent, text?], …] adding up to 100; text (such as a fraction) replaces the percentage
 export function pieChart(data, { title = '', label = '' } = {}) {
   const cx = 180, cy = 138, r = 100; let a = -Math.PI / 2, g = title ? T(cx, 22, title, { size: 16 }) : '';
-  data.forEach(([name, p], i) => {
+  data.forEach(([name, p, text], i) => {
     const b = a + p / 100 * 2 * Math.PI, m = (a + b) / 2, k = p < 12 ? .74 : .6;
     const P = (t, q = r) => `${(cx + q * Math.cos(t)).toFixed(1)} ${(cy + q * Math.sin(t)).toFixed(1)}`;
-    g += `<path d="M${cx} ${cy} L${P(a)} A${r} ${r} 0 ${p > 50 ? 1 : 0} 1 ${P(b)} Z" fill="${PAL[i % PAL.length]}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>` + T(cx + r * k * Math.cos(m), cy + r * k * Math.sin(m) + 5, p + '%', { size: 15 });
+    g += `<path d="M${cx} ${cy} L${P(a)} A${r} ${r} 0 ${p > 50 ? 1 : 0} 1 ${P(b)} Z" fill="${PAL[i % PAL.length]}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>` + T(cx + r * k * Math.cos(m), cy + r * k * Math.sin(m) + 5, text || p + '%', { size: 15 });
     const lx = 24 + (i % 2) * 172, ly = 268 + Math.floor(i / 2) * 24;
     g += `<rect x="${lx}" y="${ly - 12}" width="15" height="15" rx="3" fill="${PAL[i % PAL.length]}" stroke="${INK}" stroke-width="1.5"/>` + T(lx + 22, ly + 1, name, { size: 14, anchor: 'start' });
     a = b;
   });
-  return svg(`0 0 360 ${262 + 24 * Math.ceil(data.length / 2)}`, g, label || `Pie chart${title ? ': ' + title : ''}. ${data.map(d => d.join(' ')).join('%, ')}%`, 'style="max-width:360px"');
+  return svg(`0 0 360 ${262 + 24 * Math.ceil(data.length / 2)}`, g, label || `Pie chart${title ? ': ' + title : ''}. ${data.map(d => `${d[0]} ${d[2] || d[1] + '%'}`).join(', ')}`, 'style="max-width:360px"');
 }
 
 // one bar cut into equal or weighted units: parts [{ n, label, sub, color }]

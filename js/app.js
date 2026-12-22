@@ -75,6 +75,8 @@ function topicLink(t) {
 const bareTitle = s => String(s).replace(/^(Maths Story|Maths in Life|Method|Investigation): /, '');
 const topicLabel = t => (t.feature ? (FEAT_LABEL[t.n] || t.n) + ': ' : 'Topic ' + t.n + ': ') + bareTitle(t.title);
 // "Maths around Singapore": picture cards for the home page section and the theme page (#/sg).
+// skips a page whose files are not here yet (an older file may still be cached just after an update)
+const sgReady = id => TOPICS[id] && allTopics.some(t => t.id === id);
 const FOCUS = Object.fromEntries(THEMES.flatMap(th => th.topics));
 function sgCard(id, h) {
   const t = TOPICS[id], L = LEVELS[allTopics.find(x => x.id === id).level], sc = topicScore(t);
@@ -84,12 +86,12 @@ function sgCard(id, h) {
 }
 function renderAround() {
   document.title = 'Maths around Singapore · SG Maths Thinkers';
-  const n = THEMES.reduce((s, th) => s + th.topics.length, 0);
+  const n = THEMES.reduce((s, th) => s + th.topics.filter(([id]) => sgReady(id)).length, 0);
   main.innerHTML = `
   <div class="crumbs"><a href="#/">All levels</a> › Maths around Singapore</div>
   <div class="sg-intro"><h1>Maths around Singapore</h1><p>${n} pages from Primary 1 to Secondary 1 about food, festivals, games and places you may know. Pick something you like. It is fine to try a page from another level.</p></div>
   ${THEMES.map(th => `<section class="sg-theme"><h2 style="color:${th.color}"><span aria-hidden="true">${th.icon}</span> ${th.title}</h2>
-    <ul class="sg-grid">${th.topics.map(([id]) => sgCard(id, 'h3')).join('')}</ul></section>`).join('')}
+    <ul class="sg-grid">${th.topics.filter(([id]) => sgReady(id)).map(([id]) => sgCard(id, 'h3')).join('')}</ul></section>`).join('')}
   <div class="navrow"><a class="btn alt" href="#/">← All levels</a><span></span></div>`;
 }
 
@@ -113,7 +115,7 @@ function renderIndex() {
   </section>
   <section class="sg-home" aria-labelledby="sgHead">
     <div class="sg-head"><div><h2 id="sgHead">Maths around Singapore</h2><p>Find the maths in our food, festivals, games and shopping.</p></div><a class="btn small" href="#/sg">See all by theme →</a></div>
-    <ul class="sg-grid">${FEATURED.map(id => sgCard(id, 'h3')).join('')}</ul>
+    <ul class="sg-grid">${FEATURED.filter(sgReady).map(id => sgCard(id, 'h3')).join('')}</ul>
   </section>
   <h2 class="level-head">All levels</h2>
   <div class="level-grid">${ready.map(({ L, topics }) => {

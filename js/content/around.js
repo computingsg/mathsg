@@ -21,6 +21,8 @@ export const THEMES = [
   { title: 'Games we play', icon: '🎲', color: '#0b7a73', topics: [
     ['p1L5', 'Counting on and planning ahead'],
     ['p1L4', 'Counting pairs of players'],
+    ['p2L7', 'Equal groups and a picture graph'],
+    ['L4', 'Line graphs, tables and pie charts'],
   ] },
   { title: 'Home and neighbourhood', icon: '🏢', color: '#1f66b3', topics: [
     ['p2t18', 'Flights of stairs and time'],
