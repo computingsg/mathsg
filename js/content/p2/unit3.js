@@ -78,7 +78,7 @@ const t04 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'Write it as <b>one</b> multiplication: 8 + 8 + 8 + 8 + 8 − 8',
       template: '{0} × 8', blanks: [{ answer: 4 }],
       hint: 'Five 8s, then take one 8 away.', solution: ['Five 8s take away one 8 leaves four 8s: <b>4</b> × 8 = 32.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'The school hall has <b>30</b> chairs in rows of <b>6</b>. The caretaker takes away <b>2</b> rows. How many chairs are left?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'For a getai show (songs on an open-air stage), <b>30</b> chairs are set out in rows of <b>6</b>. A helper takes away <b>2</b> rows. How many chairs are left?',
       template: '{0} chairs', blanks: [{ answer: 18 }],
       hint: 'First find the number of rows: 30 ÷ 6.', solution: ['30 ÷ 6 = 5 rows.', '5 − 2 = 3 rows are left: 3 × 6 = <b>18</b> chairs.'] },
   ],

@@ -115,7 +115,7 @@ const t25 = {
     { id: 'a', level: 1, type: 'blanks', prompt: 'With cards 2, 5 and 8, how many different 2-digit numbers can you make (each card at most once)?',
       art: cards([2, 5, 8]), template: '{0}', blanks: [{ answer: 6 }],
       hint: 'Tens: 3 choices, ones: 2.', solution: ['3 × 2 = <b>6</b>'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Chloe has <b>3</b> T-shirts, <b>2</b> pairs of shorts and <b>2</b> caps. How many different outfits of one of each can she wear?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'For a kopitiam breakfast set, Chloe picks 1 of <b>3</b> drinks (kopi, teh or Milo), 1 of <b>2</b> toasts (kaya or peanut) and 1 of <b>2</b> ways to cook her eggs (soft-boiled or fried). How many different sets can she order?',
       template: '{0}', blanks: [{ answer: 12 }],
       hint: 'Multiply the choices.', solution: ['3 × 2 × 2 = <b>12</b>'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'How many 3-digit numbers can be made from the cards 1, 2 and 3 (each used once)?',

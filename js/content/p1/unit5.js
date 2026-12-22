@@ -347,7 +347,7 @@ const L2 = {
       options: ['square', 'triangle', 'circle'], answer: 2, hint: 'Which one has no corners?', solution: ['A <b>circle</b> has no corners, so it rolls smoothly.'] },
     { id: 'b', level: 1, type: 'mcq', prompt: 'A bicycle wheel has spokes from the centre to the edge. Are the spokes the <b>same length</b>?', options: ['Yes, all the same', 'No, they are all different'], answer: 0,
       hint: 'The edge of a circle is the same distance from the centre all round.', solution: ['Every point on the rim is the same distance from the centre.', 'So all the spokes are <b>the same length</b>.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'A bicycle has <b>2</b> wheels. A tricycle has <b>3</b>. How many wheels do <b>2</b> bicycles and <b>1</b> tricycle have?',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'At East Coast Park, Chloe\'s family rents <b>2</b> bicycles and <b>1</b> tricycle. A bicycle has <b>2</b> wheels and a tricycle has <b>3</b>. How many wheels is that altogether?',
       template: '{0} wheels', blanks: [{ answer: 7 }], hint: '2 + 2 + 3.', solution: ['2 + 2 + 3 = <b>7</b> wheels.'] },
     { id: 'd', level: 2, type: 'mcq', prompt: 'Why is the <b>axle</b> fixed at the <b>centre</b> of a wheel, not near the edge?', options: ['So the ride is smooth', 'So the wheel looks bigger', 'So the wheel is lighter'], answer: 0,
       hint: 'Imagine the axle near the edge: would the bike go up and down?', solution: ['Only the centre stays at the same height as the wheel rolls.', 'An axle at the centre gives <b>a smooth ride</b>.'] },

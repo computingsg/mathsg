@@ -141,7 +141,7 @@ const L4 = {
       art: graph({ S: [1, 0, 'station', 0, -14], A: [3, 0], B: [3.6, 1.2], C: [2.2, 2.4], D: [0, 3] }, [['S', 'A', 3], ['A', 'B', 2], ['B', 'C', 3], ['C', 'S', 3], ['C', 'D', 4], ['D', 'S', 5]], { start: 'S', odd: true, label: 'A delivery map: station to A 3, A to B 2, B to C 3, C to the station 3, C to D 4, D to the station 5' }),
       template: '{0} km', blanks: [{ answer: 23 }],
       hint: 'Find the two odd corners, then the shortest way between them.', solution: ['Odd corners: the station and C (3 roads each).', 'All roads: 3 + 2 + 3 + 3 + 4 + 5 = 20.', 'Shortest station–C: the direct road, 3. Total: <b>23 km</b>'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'A caretaker checks every path in this estate and returns to the gate. Shortest total distance?',
+    { id: 'g', level: 3, type: 'blanks', prompt: 'A caretaker checks every path in this HDB estate and returns to the gate. Shortest total distance?',
       art: graph({ g: [0, 1, 'gate', 0, 22], m: [1, 1], r: [2, 1], R: [2, 0], M: [1, 0], G: [0, 0] }, [['g', 'm', 4], ['m', 'r', 4], ['r', 'R', 3], ['R', 'M', 4], ['M', 'G', 4], ['G', 'g', 3], ['m', 'M', 3]], { start: 'g', odd: true, label: 'Two squares side by side: outer paths of 4 along the top and bottom, 3 on the ends, and a middle path of 3' }),
       template: '{0}', blanks: [{ answer: 28 }],
       hint: 'The odd corners are the two ends of the middle path.', solution: ['All paths: 4 × 4 + 3 × 3 = 25.', 'Odd corners are joined by the middle path, 3.', '25 + 3 = <b>28</b>'] },

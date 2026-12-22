@@ -63,7 +63,7 @@ const t26 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'In a class of <b>40</b>, <b>28</b> pupils passed Maths and <b>30</b> passed English. What is the <b>smallest</b> number who could have passed both?',
       template: '{0}', blanks: [{ answer: 18 }],
       hint: 'At most 40 pupils can be in at least one group.', solution: ['Both = 28 + 30 − (at least one), and at least one is at most 40.', 'So both is at least 58 − 40 = <b>18</b>'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'In a class of <b>36</b>, <b>22</b> like football and <b>18</b> like badminton. The number who like <b>both</b> is <b>twice</b> the number who like <b>neither</b>. How many like both?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'In a class of <b>36</b>, <b>22</b> like sepak takraw and <b>18</b> like badminton. The number who like <b>both</b> is <b>twice</b> the number who like <b>neither</b>. How many like both?',
       template: '{0}', blanks: [{ answer: 8 }],
       hint: '22 + 18 − both + neither = 36.', solution: ['40 − both + neither = 36, so both − neither = 4.', 'Both is twice neither, so neither = 4 and both = <b>8</b>.', 'Check: 14 + 8 + 10 + 4 = 36 ✓'] },
   ],
