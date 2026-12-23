@@ -201,7 +201,7 @@ const t11 = {
   skills: ['Surface area', 'Three views', 'Hidden faces'],
   img: { src: 'img/p5/t11-banner.webp', alt: 'Children walking around a giant cube sculpture in a park' },
   explore: {
-    img: { src: 'img/p5/t11-explore.webp', alt: 'Pupils building towers from wooden cubes and painting the outside faces' },
+    img: { src: 'img/p5/t11-explore.webp', alt: 'Aisyah and Arjun paint the outside of a small staircase made of six wooden cubes' },
     setup: 'For the school art corner, Aisyah glues <b>6 cubes</b> (each 1 cm) into a staircase standing on the table. She wants to paint <b>every outside face</b>, including the bottom. How many square centimetres must she paint?',
     steps: [
       { who: 'aisyah', mood: 'think', text: '6 cubes have 6 × 6 = 36 faces, but where cubes touch, the faces are hidden. Counting them one by one is confusing!', art: () => isoCubes(stair3, { label: 'Staircase of 6 cubes' }) },

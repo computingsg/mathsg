@@ -359,7 +359,7 @@ const t09 = {
   img: { src: 'img/p6/t09-banner.webp', alt: 'Four batik cloths with circle, petal, ring and leaf patterns hang on a line in a school art room' },
   explore: {
     setup: 'For Racial Harmony Day, Chloe is designing a batik tile. It is a <b>10 cm</b> square with two quarter circles, centred at opposite corners. Where they overlap is a leaf shape, which she will paint green. What is the area of the leaf? (π = 3.14)',
-    img: { src: 'img/p6/t09-explore.webp', alt: 'Chloe paints a green leaf shape on a square tile at a Racial Harmony Day art lesson while classmates work behind her' },
+    img: { src: 'img/p6/t09-explore.webp', alt: 'Chloe paints a green leaf shape on a square tile at a Racial Harmony Day art lesson while Aisyah and Arjun paint behind her' },
     art: () => leaf(10),
     steps: [
       { who: 'chloe', mood: 'think', text: 'The leaf is curvy on both sides. There is no formula for a leaf!' },
@@ -494,7 +494,7 @@ const t11 = {
   img: { src: 'img/p6/t11-banner.webp', alt: 'A drum, pillars, tins and a party hat on a table, with one tin\'s label unrolled flat into a rectangle' },
   explore: {
     setup: 'At the provision shop, Aisyah peels the paper label off a Milo tin. The tin has a diameter of <b>10 cm</b> and a height of <b>12 cm</b>. How big is the label, and how much metal is the whole tin made of? (π = 3.14)',
-    img: { src: 'img/p6/t11-explore.webp', alt: 'Aisyah peels a blue label off a tin at a provision shop counter while the smiling shopkeeper watches' },
+    img: { src: 'img/p6/t11-explore.webp', alt: 'Aisyah peels a teal label off a tin at a provision shop counter while the smiling shopkeeper watches' },
     art: () => cylFig(10, 12, { show: 'd' }),
     steps: [
       { who: 'aisyah', text: 'Unrolled, the label is a rectangle! Its height is the tin\'s height, 12 cm.' },
@@ -561,7 +561,7 @@ const t12 = {
   img: { src: 'img/p6/t12-banner.webp', alt: 'A bubble tea counter with a row of cylindrical cups of tea with pearls beside cone-shaped cups of popcorn' },
   explore: {
     setup: 'At a bubble tea shop, Chloe\'s cup is a cylinder of radius <b>4 cm</b> and height <b>15 cm</b>. The shop also sells snacks in a cone-shaped cup with the same base and the same height. How much does each hold? (π = 3.14, 1 cm³ = 1 ml)',
-    img: { src: 'img/p6/t12-explore.webp', alt: 'Chloe holds a cone of popcorn in one hand and a cup of bubble tea in the other, comparing them, while Arjun thinks' },
+    img: { src: 'img/p6/t12-explore.webp', alt: 'Chloe holds a cone of popcorn and Arjun holds a cup of bubble tea as they compare the two shapes' },
     art: () => cylFig(4, 15),
     steps: [
       { who: 'chloe', mood: 'think', text: 'For a cuboid, volume = base area × height. Does that work for a round cup?' },

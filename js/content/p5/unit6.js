@@ -42,7 +42,7 @@ const t17 = {
   skills: ['Area models', 'Halving a square', 'Number patterns'],
   img: { src: 'img/p5/t17-banner.webp', alt: 'Two pupils laying coloured tiles in L-shaped rows on the classroom floor' },
   explore: {
-    img: { src: 'img/p5/t17-explore.webp', alt: 'Pupils cutting a square of paper into halves, quarters and eighths, with a lion plush on the table' },
+    img: { src: 'img/p5/t17-explore.webp', alt: 'Aisyah, Arjun and Chloe look at a square of paper cut into a half, a quarter, an eighth and a sixteenth, with a lion plush on the table' },
     setup: 'Leo challenges the class: "Work out ' + frac(1, 2) + ' + ' + frac(1, 4) + ' + ' + frac(1, 8) + ' + ' + frac(1, 16) + ' + ' + frac(1, 32) + ' without finding a common denominator!"',
     steps: [
       { who: 'chloe', mood: 'think', text: 'Adding five fractions with different denominators… that will take forever!' },

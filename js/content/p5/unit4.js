@@ -84,7 +84,7 @@ const t12 = {
   title: 'Spreading the News Fastest',
   intro: 'When everyone who hears the news passes it on, the number who know <b>doubles</b> every round! Find out how fast news can spread, and how to work out the shortest time.',
   skills: ['Doubling', 'Rounds', 'Patterns in tables'],
-  img: { src: 'img/p5/t12-banner.webp', alt: 'Football CCA pupils passing on a message to each other by phone' },
+  img: { src: 'img/p5/t12-banner.webp', alt: 'Five football CCA teammates in round panels, passing on a message by phone' },
   explore: {
     img: { src: 'img/p5/t12-explore.webp', alt: 'A teacher making a phone call in the staff room with a branching phone-tree chart on the wall' },
     setup: 'The school\'s Sports Day has moved because of rain! Mrs Pillai must tell <b>30 pupils</b> in her class. Each phone call takes <b>1 minute</b>, and nobody can make two calls at once. What is the <b>shortest</b> time needed for everyone to know?',
@@ -152,7 +152,7 @@ const t13 = {
   skills: ['Working backwards', 'Remainders', 'Key positions'],
   img: { src: 'img/p5/t13-banner.webp', alt: 'A grandfather and grandson playing a board game with stones at a void deck table' },
   explore: {
-    img: { src: 'img/p5/t13-explore.webp', alt: 'Two children playing a take-away game with a pile of sweets at a school carnival booth' },
+    img: { src: 'img/p5/t13-explore.webp', alt: 'Hafiz and Chloe take turns to remove ice-cream sticks from a row at a school carnival stall' },
     setup: 'At the school carnival, Hafiz runs a game stall to raise money for a children\'s charity. There are <b>30 ice-cream sticks</b>. Two players take turns removing <b>1, 2 or 3</b> sticks. Whoever takes the <b>last stick</b> wins a prize. Hafiz always seems to win… what is his secret?',
     steps: [
       { who: 'aisyah', mood: 'think', text: 'Let\'s work backwards. If it is my turn and there are 1, 2 or 3 sticks left, I take them all and win. But if <b>4</b> are left, whatever I take (1, 2 or 3), my opponent takes the rest. 4 is a <b>losing</b> number for whoever must move!' },
@@ -217,7 +217,7 @@ const t14 = {
   skills: ['Patterns', 'Rules with n', 'Working backwards'],
   img: { src: 'img/p5/t14-banner.webp', alt: 'Pupils building growing patterns of squares with ice-cream sticks' },
   explore: {
-    img: { src: 'img/p5/t14-explore.webp', alt: 'A long row of tables at a Hari Raya open house with families seated along both sides' },
+    img: { src: 'img/p5/t14-explore.webp', alt: 'A long row of tables at a Hari Raya open house with guests seated along both sides and at the ends' },
     setup: 'For a Hari Raya open house at the community centre, square tables are joined in a row. Each side of a table seats <b>2</b> people. How many guests can sit at <b>15</b> tables joined in a row?',
     steps: [
       { who: 'chloe', text: 'Let me draw 1, 2 and 3 tables and count the seats.', art: () => `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">${tables(1)}${tables(2)}${tables(3)}</div>` },
@@ -289,7 +289,7 @@ const L2 = {
   skills: ['Logical reasoning', 'Splitting into three', 'Fewest steps'],
   img: { src: 'img/p5/l2-banner.webp', alt: 'A shopkeeper and two children checking packets of rice with a two-pan balance' },
   explore: {
-    img: { src: 'img/p5/l2-explore.webp', alt: 'A girl weighing coins on a two-pan balance while a classmate takes notes' },
+    img: { src: 'img/p5/l2-explore.webp', alt: 'Aisyah and Wei Ming weigh coins on a level two-pan balance and take notes' },
     setup: 'Uncle Tan at the provision shop has <b>9</b> identical-looking packets of rice. One was not filled properly and is <b>lighter</b>. Using a two-pan balance (no weights), what is the fewest number of weighings that is <b>sure</b> to find it?',
     steps: [
       { who: 'arjun', mood: 'think', text: 'Put 4 on each side? If one side goes up, the light packet is among those 4… then I need more weighings. Hmm.' },

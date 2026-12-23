@@ -52,7 +52,7 @@ const t13 = {
   img: { src: 'img/p6/t13-banner.webp', alt: 'A teacher sets up a camera on a tripod while five pupils in school uniform line up in a row for a class photo in the school courtyard.' },
   explore: {
     setup: 'For the Book Week display at the school library, Chloe must arrange <b>5 different books</b> on a shelf in a row. <b>2</b> of them are Singapore picture books, and the librarian wants those two <b>next to each other</b>.',
-    img: { src: 'img/p6/t13-explore.webp', alt: 'A girl arranges a row of picture books on a low shelf in the school library while her teacher watches; two of the books are tied together with a red ribbon.' },
+    img: { src: 'img/p6/t13-explore.webp', alt: 'Chloe arranges five picture books in a row on a low shelf in the school library while her teacher watches; two of the books are tied together with a pink ribbon' },
     steps: [
       { who: 'chloe', mood: 'think', text: 'First, with no rule at all: how many ways can 5 books stand in a row?' },
       { who: 'leo', mood: 'teach', text: 'Fill the places from left to right. The 1st place has <b>5</b> choices. Then 4 books are left for the 2nd place, 3 for the 3rd, 2 for the 4th and 1 for the last. Multiply: 5 × 4 × 3 × 2 × 1 = <b>120</b> ways.',

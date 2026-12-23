@@ -150,7 +150,7 @@ const t03 = {
     <g transform="translate(196 78)"><rect width="128" height="62" rx="12" fill="#7b61ff" stroke="${INK}" stroke-width="2.5"/><rect x="10" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="42" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="74" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="104" y="10" width="18" height="34" rx="4" fill="#cfefff"/><circle cx="28" cy="64" r="10" fill="${INK}"/><circle cx="100" cy="64" r="10" fill="${INK}"/>${T(56, 52, 0, '63', { size: 16, fill: '#fff' })}</g>
     ${T(180, 188, 0, 'Together again in … minutes?', { size: 16, font: 'Baloo 2, sans-serif' })}`, 'Two buses at an interchange with different departure intervals'),
   explore: {
-    img: { src: 'img/p5/t03-explore.webp', alt: 'A teacher holding up a batik cloth with a grid of square patterns while two children paint at a community centre class' },
+    img: { src: 'img/p5/t03-explore.webp', alt: 'Aunty Salmah holds up a batik cloth with a grid of square flower patterns while Chloe and Wei Ming paint at a community centre class' },
     setup: 'At the community centre\'s batik class, Aunty Salmah has a piece of cloth <b>42 cm</b> long and <b>30 cm</b> wide. She wants to cut it into <b>squares that are as big as possible</b>, all the same size, with no cloth wasted.',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0f5"/>
       <g transform="translate(44 44)">${(() => { let g = ''; const k = 6; g += `<rect width="${42 * k}" height="${30 * k}" fill="#ffc94a" stroke="${INK}" stroke-width="3"/>`; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) if ((i + j) % 2 === 0) g += `<rect x="${i * 36}" y="${j * 36}" width="36" height="36" fill="#ff8a7a" opacity=".55"/>`; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) g += `<circle cx="${i * 36 + 18}" cy="${j * 36 + 18}" r="7" fill="none" stroke="#7b61ff" stroke-width="2"/>`; return g; })()}</g>
@@ -556,7 +556,7 @@ const t08 = {
   skills: ['Following rules', 'Order of operations', 'Working backwards'],
   img: { src: 'img/p5/t08-banner.webp', alt: 'Four pupils inventing their own symbols on a whiteboard' },
   explore: {
-    img: { src: 'img/p5/t08-explore.webp', alt: 'Children pressing buttons on a colourful code machine exhibit at the Science Centre' },
+    img: { src: 'img/p5/t08-explore.webp', alt: 'Arjun and Chloe press buttons on a colourful code machine at the Science Centre' },
     setup: 'At the Science Centre, a "code machine" takes in two numbers a and b and follows a secret rule: <b>a ' + STAR + ' b = 2 × a − b + 5</b>.',
     steps: [
       { who: 'aisyah', text: 'Let me try 6 ' + STAR + ' 4. Put a = 6 and b = 4 into the rule: 2 × 6 − 4 + 5 = <b>13</b>.', art: () => machine(6, 4, '2a − b + 5', 13) },

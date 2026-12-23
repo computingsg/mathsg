@@ -21,7 +21,7 @@ const cz = {
   skills: ['Choosing a strategy', 'Build up from small cases', 'Checking'],
   img: { src: 'img/p6/cz-banner.webp', alt: 'Five pupils and Leo the lion cub climb a giant staircase of coloured puzzle blocks towards a shining golden star.' },
   explore: {
-    img: { src: 'img/p6/cz-explore.webp', alt: 'Two workers lay a long, narrow path of small white tiles and longer red and blue tiles at a void deck while two pupils point at the pattern.' },
+    img: { src: 'img/p6/cz-explore.webp', alt: 'Two workers lay a long, narrow path of one small white tile and longer red and blue tiles at a void deck while two pupils look at the pattern' },
     title: 'Build Up from Small Cases',
     setup: 'The town council is tiling a path <b>5 squares long</b> at the void deck. It has <b>white</b> 1 × 1 tiles, and 1 × 2 tiles in <b>two colours</b>: blue and red. In how many different ways can the path be tiled?',
     art: () => tilePath([1, 2, { n: 2, c: '#ff6b5b' }], { label: 'One way to tile a path 5 squares long: a white 1 by 1 tile, a blue 1 by 2 tile, then a red 1 by 2 tile' }),

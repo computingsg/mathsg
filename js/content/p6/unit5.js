@@ -143,7 +143,7 @@ const t16 = {
   img: { src: 'img/p6/t16-banner.webp', alt: 'Residents of all ages paint a colourful mural of trees, birds and the city skyline on the wall of an HDB void deck, with paint trays, rollers and a ladder.' },
   explore: {
     setup: 'Two teams of volunteers paint a big mural at the void deck. <b>Working together</b>, they would finish in <b>12 days</b>. Instead, Team Blue paints alone for <b>8 days</b>, then Team Red takes over and finishes alone in <b>18 days</b>. How long would Team Red take on its own?',
-    img: { src: 'img/p6/t16-explore.webp', alt: 'Volunteers in blue T-shirts have finished painting the left half of a void-deck mural, while volunteers in red T-shirts are still painting the right half.' },
+    img: { src: 'img/p6/t16-explore.webp', alt: 'Three volunteers in blue T-shirts stand by the finished left half of a void-deck mural; three in red T-shirts stand by the right half, which is still mostly white' },
     steps: [
       { who: 'weiming', mood: 'think', text: 'We don\'t know either team\'s speed on its own. Where do we start?' },
       { who: 'leo', mood: 'teach', text: 'Call the whole mural <b>1</b>. Together they do 1/12 of it each day. Now split Red\'s 18 days into 8 + 10, and imagine Blue\'s 8 days and Red\'s first 8 days happened <b>at the same time</b>.',
