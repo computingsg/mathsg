@@ -29,7 +29,7 @@ const t09 = {
   skills: ['Cutting', 'Filling up', 'Composite figures'],
   img: { src: 'img/p5/t09-banner.webp', alt: 'Children flying colourful patterned kites by Marina Bay' },
   explore: {
-    img: { src: 'img/p5/t09-explore.webp', alt: 'A grandfather and two children building a rectangular planter in a triangular corner of a community garden' },
+    img: { src: 'img/p5/t09-explore.webp', alt: 'Uncle Lim and two children look at a garden plot shaped like a right-angled triangle, with a planter in its square corner touching the slanted fence' },
     setup: 'At the community garden, Uncle Lim has a plot shaped like a <b>right-angled triangle</b>. He builds a rectangular planter in the right-angled corner so that its far corner just touches the slanted fence. The fence leaves a gap of <b>3 m</b> above the planter and <b>5 m</b> beside it. What is the area of the planter?',
     steps: [
       { who: 'arjun', mood: 'think', text: 'We don\'t know the length or the width of the planter at all! How can we find its area?', art: () => triRect(3, 5) },
@@ -123,7 +123,7 @@ const t10 = {
   skills: ['Same base, same height', 'Parallel lines', 'Half of a rectangle'],
   img: { src: 'img/p5/t10-banner.webp', alt: 'An HDB void deck decorated with strings of colourful triangular bunting' },
   explore: {
-    img: { src: 'img/p5/t10-explore.webp', alt: 'Two pupils holding up triangular flags they made for Deepavali in a classroom' },
+    img: { src: 'img/p5/t10-explore.webp', alt: 'Priya and Wei Ming hold up a string of five triangular flags that lean in different directions' },
     setup: 'For Deepavali, Priya\'s class is making triangular bunting. Every flag must be sewn onto the same string, so every flag\'s base lies along the bottom line, and every tip just touches the same <b>dotted line</b>, which is parallel to it.',
     steps: [
       { who: 'arjun', mood: 'think', text: 'Flag A is a fat triangle and flag B leans over a lot. Surely B uses more cloth?', art: () => parallelFlags() },
@@ -271,7 +271,7 @@ const L1 = {
   skills: ['Surface area', 'Comparing arrangements', 'Real-life saving'],
   img: { src: 'img/p5/l1-banner.webp', alt: 'A delivery rider stacking parcels on a trolley at an HDB lift lobby with two children helping' },
   explore: {
-    img: { src: 'img/p5/l1-explore.webp', alt: 'A boy and his mother wrapping three stacked gift boxes in brown paper' },
+    img: { src: 'img/p5/l1-explore.webp', alt: 'Ravi and his mother look at three gift boxes stacked on a table' },
     setup: 'Ravi is sending three identical gift boxes to his cousins in Johor. Each box is <b>8 cm × 5 cm × 2 cm</b>. He will stack them into one block and wrap it in brown paper. Which way uses the <b>least</b> paper?',
     steps: [
       { who: 'arjun', text: 'There are three ways to stack them: on the 8 × 5 faces, on the 8 × 2 faces, or on the 5 × 2 faces.', art: () => `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:end">${box(8, 5, 6, { s: 9, label: '8 by 5 by 6 block', maxw: 200 })}${box(8, 15, 2, { s: 9, label: '8 by 15 by 2 block', maxw: 230 })}${box(24, 5, 2, { s: 7, label: '24 by 5 by 2 block', maxw: 260 })}</div>` },

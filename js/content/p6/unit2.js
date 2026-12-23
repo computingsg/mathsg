@@ -394,7 +394,7 @@ const S2 = {
   img: { src: 'img/p6/s2-banner.webp', alt: 'Residents of all ages tend chilli, vegetables and climbing gourds in raised planter beds at the foot of an HDB block' },
   explore: {
     setup: 'Uncle Ravi is building a new rectangular planter bed at the HDB community garden. Its corners must be perfect right angles, but no set square is big enough. Leo hands Aisyah and Wei Ming a rope with knots tied at <b>12 equal gaps</b>.',
-    img: { src: 'img/p6/s2-explore.webp', alt: 'Uncle Ravi, Aisyah and Wei Ming stretch a knotted rope into a right-angled triangle on the grass beside an unfinished planter frame' },
+    img: { src: 'img/p6/s2-explore.webp', alt: 'Uncle Ravi, Aisyah and Wei Ming kneel round a knotted rope laid out as a right-angled triangle on the grass, with a planter box behind' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'How can a rope make a right angle?' },
       { who: 'leo', mood: 'teach', text: 'Stretch it tight into a triangle with sides of <b>3 gaps, 4 gaps and 5 gaps</b> (3 + 4 + 5 = 12). The corner between the 3-side and the 4-side is exactly a right angle!',

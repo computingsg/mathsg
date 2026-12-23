@@ -343,7 +343,7 @@ const S3 = {
   title: 'The Golden Rectangle Poster',
   intro: 'Why do some rectangles just look "right"? Chloe is designing a poster for the school art exhibition and finds a special shape, connected to a famous number pattern, that artists and architects have used for centuries.',
   skills: ['Fibonacci numbers', 'Ratios close to 1.618', 'Cut off a square'],
-  img: { src: 'img/p6/s3-banner.webp', alt: 'Pupils and parents look at colourful posters and paintings on display boards at a school art exhibition in the hall.' },
+  img: { src: 'img/p6/s3-banner.webp', alt: 'Aisyah, Wei Ming and two grown-ups stand below six posters that go from long and thin to nearly square' },
   explore: {
     setup: 'Chloe has some sheets of card for her art-exhibition poster. Some look too long and thin, some too square. She asks Leo which shape looks best.',
     img: { src: 'img/p6/s3-explore.webp', alt: 'Chloe sits at an art-room table with a ruler, sheets of coloured card and coloured squares laid out together to make a rectangle.' },

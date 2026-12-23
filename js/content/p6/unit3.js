@@ -427,7 +427,7 @@ const t10 = {
   img: { src: 'img/p6/t10-banner.webp', alt: 'A curved lawn with two trees beside a rectangular flower bed in an HDB estate garden, with residents walking on the path' },
   explore: {
     setup: 'Arjun is planning the community garden. A quarter-circle lawn of radius <b>20 m</b> and a rectangular flower bed <b>20 m</b> long share one corner. The part of the lawn outside the bed has the <b>same area</b> as the part of the bed outside the lawn. How wide is the bed? (π = 3.14)',
-    img: { src: 'img/p6/t10-explore.webp', alt: 'Arjun kneels with a clipboard plan beside a curved lawn and a roped-off rectangular flower bed while a resident waters plants' },
+    img: { src: 'img/p6/t10-explore.webp', alt: 'Arjun kneels with a clipboard beside a quarter-circle lawn and a rectangular flower bed that share a corner and overlap, while a resident waters plants' },
     art: () => quarterRect(20, 15.7),
     steps: [
       { who: 'arjun', mood: 'think', text: 'Neither of those two odd-shaped parts has a formula. How can I compare them?' },

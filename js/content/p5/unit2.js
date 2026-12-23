@@ -44,7 +44,7 @@ const t02 = {
     ${kid('arjun', { x: 70, y: 96, s: .8, pose: 'wave' })}`, 'Arjun beside 12 potted plants arranged in 3 rows of 4 at a rooftop garden'),
   explore: {
     setup: 'It\'s Racial Harmony Day! Mrs Lim needs <b>36 chairs</b> in the school hall for the parents watching the dances. She wants <b>equal rows</b>, with no chair left over.',
-    img: { src: 'img/p5/t02-explore.webp', alt: 'Pupils helping a teacher arrange chairs into equal rows in a school hall, with children in traditional costumes in the background' },
+    img: { src: 'img/p5/t02-explore.webp', alt: 'Wei Ming and his teacher set out chairs in equal rows in a school hall, with three dancers in traditional costumes on the stage' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
       ${[0, 1, 2, 3].map(r => [0, 1, 2, 3, 4, 5, 6, 7, 8].map(c => chair(60 + c * 30, 40 + r * 34, ['#ff6b5b', '#4aa8ff', '#ffc94a', '#3dbb6b'][r])).join('')).join('')}
       ${kid('chloe', { x: 90, y: 190, s: .7, pose: 'think', mood: 'think' })}${leo({ x: 240, y: 196, s: .66, pose: 'point' })}`, 'Chloe and Leo with 36 chairs in 4 rows of 9'),
