@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- guard: written by tools/secure.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<!-- /guard -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maths Thinkers around ASEAN · 11 country sites</title>
 <meta name="description" content="Free primary maths practice set in all 11 ASEAN countries. Pick a country on the map and start.">
@@ -148,19 +151,6 @@
   <p>Made by <a href="https://computing.sg" rel="noopener">ComputingSG</a>. This is an independent project, not an official ASEAN website.</p>
   <p>The boat pictures were made with AI in Canva. The map is simplified from Natural Earth data and does not show exact borders.</p>
 </footer>
-<script>
-// Pointing at a country on the map shows its boat beside the map (wide screens only).
-const peek = document.getElementById('peek'), pic = peek.querySelector('img'), cap = peek.querySelector('figcaption');
-const show = k => {
-  const card = document.getElementById(k);
-  pic.src = card.querySelector('.pic img').src;
-  cap.textContent = card.querySelector('h3').textContent;
-  peek.hidden = false;
-};
-for (const a of document.querySelectorAll('.map a')) {
-  for (const ev of ['pointerenter', 'focus']) a.addEventListener(ev, () => show(a.dataset.k));
-}
-if (matchMedia('(min-width: 900px)').matches) show('vn');
-</script>
+<script src="js/asean.js?v=1"></script>
 </body>
 </html>
