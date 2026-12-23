@@ -94,7 +94,7 @@ const S3 = {
   title: 'The Monkeys and the Rambutans',
   intro: 'A famous old puzzle about monkeys sharing fruit has puzzled grown-ups for a hundred years. Here is a smaller, Singapore version. Working backwards gets very messy — but a clever trick of <b>borrowing</b> some fruit makes it easy.',
   skills: ['Work backwards', 'Borrow and give back', 'Spot the pattern'],
-  img: { src: 'img/p3/s3-banner.webp', alt: 'Three macaques sit on the grass under a full moon around a big pile of rambutans on a leaf, with smaller piles nearby' },
+  img: { src: 'img/p3/s3-banner.webp', alt: 'Three macaques sit on the grass under a full moon around a big pile of rambutans on a leaf' },
   explore: {
     setup: 'Wei Ming and Leo hide behind a tree at MacRitchie and watch three long-tailed macaques with a pile of rambutans. The <b>first</b> monkey splits the pile into <b>3 equal piles</b> with <b>1 left over</b>. It eats the extra one, hides one pile, and pushes the other two piles back together. Then the <b>second</b> monkey comes along and does exactly the same, and then the <b>third</b>. What is the <b>smallest</b> number of rambutans the pile could have had?',
     img: { src: 'img/p3/s3-explore.webp', alt: 'A macaque sits beside three small piles of three rambutans and one extra rambutan, while Wei Ming and Leo the lion cub peek out from behind a tree' },

@@ -57,7 +57,7 @@ const t14 = {
   title: 'Meeting Problems',
   intro: 'When two people walk <b>towards each other</b>, the gap between them shrinks by <b>both</b> their distances every minute. So: time to meet = distance apart ÷ (what they cover together each minute).',
   skills: ['Add the two distances per minute', 'Time to meet', 'How far each one walks'],
-  img: { src: 'img/p3/t14-banner.webp', alt: 'A park connector beside a canal, with two schoolchildren waving to each other from opposite sides while joggers and cyclists pass' },
+  img: { src: 'img/p3/t14-banner.webp', alt: 'A park connector beside a canal, with two schoolchildren waving to each other from opposite ends of the path while joggers and cyclists pass' },
   explore: {
     setup: 'Aisyah and Arjun stand at opposite ends of an <b>800 m</b> park connector. They start walking towards each other at the same time. Aisyah walks <b>45 m</b> each minute and Arjun walks <b>55 m</b> each minute. When do they meet?',
     img: { src: 'img/p3/t14-explore.webp', alt: 'Aisyah and Arjun meeting on a park path with a high five, while Leo the lion cub cheers holding a stopwatch' },

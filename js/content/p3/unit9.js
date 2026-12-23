@@ -98,7 +98,7 @@ const L4 = {
   title: 'The Postman\'s Route',
   intro: 'A postman must walk along <b>every</b> street at least once and come back to the post office. Can he do it without walking any street twice? Count the streets meeting at each corner. If every corner has an <b>even</b> number, yes! Each <b>odd</b> corner needs to be joined to another odd corner by walking a street again — choose the <b>shortest</b> way.',
   skills: ['Odd and even corners', 'One-stroke drawings', 'Repeat the shortest streets'],
-  img: { src: 'img/p3/l4-banner.webp', alt: 'A postman in a blue uniform posts a letter into a row of letterboxes outside colourful shophouses, with a red postbox by the road' },
+  img: { src: 'img/p3/l4-banner.webp', alt: 'A postman in a blue uniform posts a letter into a row of letterboxes outside colourful shophouses, with a red bicycle by the road' },
   explore: {
     setup: 'Postman Encik Rahman starts at the post office. He must walk along all five streets on the map (lengths in hundreds of metres) and return to the post office. What is the shortest total distance?',
     img: { src: 'img/p3/l4-explore.webp', alt: 'A postman kneels to show Arjun a street map with coloured routes, while Leo the lion cub points at it; a red bicycle with a basket of letters stands nearby' },

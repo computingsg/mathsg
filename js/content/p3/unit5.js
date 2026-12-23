@@ -161,7 +161,7 @@ const t11 = {
   img: { src: 'img/p3/t11-banner.webp', alt: 'A busy school canteen at recess, with pupils queueing at a drinks stall for chocolate malt, pink rose milk and soya milk' },
   explore: {
     setup: 'At recess, Arjun, Chloe and Wei Ming each buy a different drink: <b>Milo</b>, <b>bandung</b> or <b>soya milk</b>.<br>• Chloe\'s drink is not soya milk.<br>• Arjun sits with the bandung drinker.<br>• Wei Ming walked to the canteen with the bandung drinker.<br>• Arjun doesn\'t like soya milk.<br>Who bought which drink?',
-    img: { src: 'img/p3/t11-explore.webp', alt: 'Arjun with a chocolate malt drink, Chloe with a pink rose milk drink and Wei Ming with a soya milk drink at a canteen table, while Leo the lion cub holds a clipboard with a blank grid' },
+    img: { src: 'img/p3/t11-explore.webp', alt: 'Arjun, Chloe and Wei Ming at a canteen table with a chocolate malt drink, a pink rose milk drink and a soya milk drink in the middle, while Leo the lion cub holds a clipboard with a blank grid' },
     art: () => tickTable(['Arjun', 'Chloe', 'Wei Ming'], ['Milo', 'bandung', 'soya'], [['y', 'n', 'n'], ['n', 'y', 'n'], ['n', 'n', 'y']], { label: 'A reasoning table with Arjun, Chloe and Wei Ming down the side and Milo, bandung and soya across the top. Arjun: Milo ticked. Chloe: bandung ticked. Wei Ming: soya ticked. All other boxes crossed' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Four clues, three drinks… my head is spinning.' },
