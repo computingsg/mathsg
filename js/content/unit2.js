@@ -93,7 +93,7 @@ const t05 = {
   title: 'Smart Multiplication with the Distributive Law',
   intro: 'Can you work out 15 × 104 in your head? Break a tricky number into friendly parts, and big multiplications become easy!',
   skills: ['Multiplication', 'Mental maths', 'Number sense'],
-  img: { src: 'img/p4/t05-banner.webp', alt: 'Pupils in house T-shirts cheering at the stands of a running track on Sports Day' },
+  img: { src: 'img/p4/t05-banner.webp', alt: 'Four friends in house T-shirts racing on a running track on Sports Day while classmates cheer from the stands' },
   art: t05art,
   explore: {
     setup: 'For Sports Day, the school orders house T-shirts for the P4 pupils. Each T-shirt costs <b>$15</b>. Wei Ming is helping Mrs Pillai check the bills, but nobody has a calculator!',
