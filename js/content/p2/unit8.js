@@ -115,7 +115,7 @@ const t21 = {
   img: { src: 'img/p2/t21-banner.webp', alt: 'Four pupils crowd round a classroom table covered in sticker sheets and an open sticker album, pointing and peeling off stickers.' },
   explore: {
     setup: 'Arjun and Aisyah have <b>24</b> stickers altogether. Arjun has <b>3 times</b> as many as Aisyah. How many stickers does each of them have?',
-    img: { src: 'img/p2/t21-explore.webp', alt: 'Arjun and Aisyah sit on a school bench comparing stickers: Arjun holds a big sticker book and Aisyah holds a small sticker sheet.' },
+    img: { src: 'img/p2/t21-explore.webp', alt: 'Arjun and Aisyah sit at a small table comparing stickers: Arjun holds a big sticker book and Aisyah holds a small sticker sheet.' },
     art: () => bars([{ name: 'Aisyah', segs: units(1) }, { name: 'Arjun', segs: units(3) }], { braces: [{ row: 1, from: 0, to: 9, text: '24 altogether' }], label: 'Bar model: Aisyah has 1 unit, Arjun has 3 units; together they have 24' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'Arjun has more, but how much more?' },

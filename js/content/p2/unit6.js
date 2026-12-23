@@ -329,7 +329,7 @@ const L3 = {
   img: { src: 'img/p2/l3-banner.webp', alt: 'Three young detectives with magnifying glasses study a trail of paw prints in the sand on a beach, with a bucket of shells and a hermit crab nearby.' },
   explore: {
     setup: 'On a class trip to the beach at East Coast Park, Aisyah\'s group plays a detective game. A trail of footprints in the sand leads to a hidden treasure box. Each footprint is <b>23 cm</b> long. About how tall is the person who hid the box?',
-    img: { src: 'img/p2/l3-explore.webp', alt: 'On a sandy beach, Aisyah points ahead as she and two boys follow a trail of shoe prints towards an old treasure chest under the coconut palms.' },
+    img: { src: 'img/p2/l3-explore.webp', alt: 'On a sandy beach, Aisyah points ahead as she and two boys follow a trail of footprints towards an old treasure chest under the coconut palms.' },
     art: () => footprint(23, { label: 'A footprint marked 23 cm long' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'How can a footprint tell us someone\'s height?' },

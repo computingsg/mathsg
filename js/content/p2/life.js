@@ -17,7 +17,7 @@ const L6 = {
   img: { src: 'img/p2/l6-banner.webp', alt: 'A Chinese grandmother gives a red packet to Wei Ming with both hands in a flat decorated for Chinese New Year, with mandarin oranges on the table' },
   explore: {
     setup: 'Wei Ming helps Grandma to get <b>6</b> red packets (<b>ang bao</b>) ready for her grandchildren. She wants to put <b>$8</b> in each one, using only <b>$2</b> notes. How many $2 notes does she need, and how much money is that?',
-    img: { src: 'img/p2/l6-explore.webp', alt: 'Wei Ming and Grandma sit at a table and fill plain red packets together' },
+    img: { src: 'img/p2/l6-explore.webp', alt: 'Wei Ming and Grandma fold notes at a round table with six plain red packets laid out in front of them' },
     art: () => packets(6, { text: '$8', label: '6 red packets with 8 dollars in each' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'One packet first. $2, $4, $6, $8. That is <b>4 notes</b> in each packet.' },
