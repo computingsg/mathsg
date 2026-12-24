@@ -434,12 +434,13 @@ input.blank.wide{width:12em}
 .lesson-nav button:hover{background:var(--teal-l)}
 .lesson-nav button[aria-current]{background:var(--teal-l);color:var(--teal-d);border-color:var(--teal)}
 .lesson-nav .now{position:sticky;right:0;box-shadow:12px 0 0 #fff,-6px 0 0 #fff;margin-left:auto;background:var(--teal);color:#fff}
+.lesson-nav .now[aria-current]{background:var(--teal-d);color:#fff;border-color:#ffd56b}
 .lesson-nav .now:hover{background:var(--teal-d)}
 .in-lesson .q,.in-lesson .section{scroll-margin-top:76px}
 .q:focus,.section-title h2:focus{outline:3px solid var(--grape);outline-offset:4px;border-radius:12px}
 .stop-here{margin:0;font-weight:700;color:var(--ink-soft)}
 .data-table{margin-top:8px;font-size:16px}
-.data-table summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:var(--teal-d)}
+.data-table summary{cursor:pointer;font-weight:800;padding:10px 0;color:var(--teal-d)}
 
 /* Very narrow screens: one answer option per row, and wide tables scroll inside their own box */
 .opt>span:last-child{min-width:0;overflow-wrap:break-word}
