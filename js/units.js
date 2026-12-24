@@ -44,7 +44,8 @@ export function boxContext(q) {
   toks.forEach((t, k) => {
     const prevEnd = k ? toks[k - 1].index + toks[k - 1][0].length : 0;
     const before = plain(tpl.slice(prevEnd, t.index)), after = plain(tpl.slice(t.index + t[0].length, toks[k + 1]?.index ?? tpl.length));
-    const w = tidy(after.split('\n')[0]).match(/^\s*([a-z°¢²³/%]+)/);
+    // Only a word right beside the box can be its unit: after a wide gap comes the next box's label ("g = "), and "five {0}s" is a plural.
+    const w = /^s(?![\w/])/.test(after) ? null : tidy(after.split('\n')[0]).match(/^\s?([a-z°¢²³/%]+)/);
     const unit = /\$\s*$/.test(before) ? '$' : (w && ALIAS.get(w[1])) || '';
     for (const i of t[1].split(',')) out[+i] = { before, after, unit: q.blanks?.[i]?.unit ?? unit };
   });
