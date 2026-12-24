@@ -29,6 +29,7 @@ a{color:var(--sun)}
   mask:linear-gradient(90deg,transparent,#000 8%),linear-gradient(#000 82%,transparent);mask-composite:intersect}
 .hello{position:relative;margin-left:max(var(--gutter),calc(50vw - 592px));width:min(27vw,430px);padding:32px 0}
 .hello h1{font-size:clamp(38px,4.8vw,78px);letter-spacing:-.01em}
+.start{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 .hello p{margin-top:.9em;font-size:clamp(16px,1.3vw,19px)}
 
 main{max-width:1280px;margin:0 auto;padding:0 var(--gutter)}
@@ -37,7 +38,7 @@ h2{font-size:clamp(32px,4vw,52px)}
 .side p{margin-top:14px;max-width:32ch}
 #peek{margin:28px 0 0}
 #peek img{border-radius:10px;width:100%;aspect-ratio:3/2;object-fit:cover}
-#peek figcaption{font:800 24px/1.2 var(--font-h);margin-top:10px}
+#peek figcaption{margin-top:10px}
 .map{display:block;width:100%;height:auto}
 .map .rest{fill:var(--shoal);opacity:.55}
 .map a path,.map a circle{fill:var(--c);stroke:var(--sea);stroke-width:1.6;stroke-linejoin:round;transition:fill .15s}
@@ -59,11 +60,33 @@ h2{font-size:clamp(32px,4vw,52px)}
 .card h3{font-size:34px;margin:18px 0 6px}
 .card h3 a{color:inherit;text-decoration:none}
 .card h3 a:hover{color:var(--sun)}
-.meta{color:var(--mist);font-size:16px;margin-bottom:12px}
-.try{margin:16px 0 20px;padding-top:14px;border-top:1px solid #2f7388}
-summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--mist)}
+.card:focus{outline:none}
+.try{margin:16px 0 4px;padding-top:16px;border-top:1px solid #2f7388}
+.try>p+p{margin-top:10px}
+.skill{color:var(--mist);font-size:16px}
+.skill b{color:var(--foam);font-size:18px}
+.ask{font-weight:700;font-size:20px;line-height:1.4}
+summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--sun)}
 summary:hover{color:#fff}
-.go{margin-top:auto;align-self:flex-start;background:var(--sun);color:#17323a;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:8px}
+details p+p{margin-top:10px}
+.ask+details{margin-top:6px}
+details[open]{padding-bottom:10px}
+.ans{font:800 24px/1.2 var(--font-h)}
+.dia{display:block;width:100%;max-width:440px;height:auto;margin:14px 0;font-family:var(--font)}
+.more{padding-top:14px;border-top:1px solid #2f7388}
+.meta{color:var(--mist);font-size:16px;margin:8px 0 18px}
+.end{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.back{padding:10px 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the list of puzzles, from easier to harder */
+.index{margin-top:32px;display:grid;grid-template-columns:4fr 5fr 2fr;gap:24px clamp(20px,2.6vw,36px);scroll-margin-top:20px}
+.index h3{font-size:22px;margin-bottom:12px}
+.index ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.index a{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 14px;border-radius:8px;background:var(--deep);color:#fff;font-weight:700;line-height:1.25;text-decoration:none}
+.index a:hover{background:var(--shoal)}
+.index small{font-size:14px;font-weight:400;color:var(--mist)}
+.go{background:var(--sun);color:#17323a;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:8px}
 .go:hover{background:#fff}
 
 footer{margin-top:88px;background:var(--deep);padding:36px var(--gutter) 44px;font-size:15px;color:var(--mist);text-align:center}
@@ -78,6 +101,7 @@ footer p+p{margin-top:6px}
   .chart{display:block;padding:20px 0 64px}
   #peek{display:none}
   .map{margin:20px calc(var(--gutter)*-1) 0;width:calc(100% + var(--gutter)*2)}
+  .index{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr 1fr}
   .card,.card:nth-child(-n+2){grid-column:auto}
   .card:first-child{grid-column:1/-1}
