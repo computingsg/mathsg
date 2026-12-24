@@ -9,10 +9,11 @@ import { TOPICS } from './content/index.js';
 import { FEATURED, THEMES } from './content/around.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it whenever engine.js or store.js changes.
-import { renderQuestion, renderTemplate, checkBlank } from './engine.js?v=20261224';
+import { renderQuestion, renderTemplate, checkBlank } from './engine.js?v=20261224b';
 import { boxContext } from './units.js';
 import { mountExplorer } from './explorer.js';
-import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224b';
+import { sectionNav, clearSectionNav } from './lesson.js';
 import * as A from './art.js';
 import { HOUSE, repaint, shophouse } from './shophouse.js';
 
@@ -43,6 +44,7 @@ const levelSwitch = () => `<nav class="level-switch" aria-label="Choose a level"
 const starStr = n => `${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span>`;
 
 function route() {
+  clearSectionNav();
   const hash = location.hash || '#/';
   const [, page, arg] = hash.split('/');
   if (page === 't' && arg) { const m = allTopics.find(x => x.id === arg); if (m) setLevel(LEVELS[m.level]); renderTopic(arg); }
@@ -305,8 +307,14 @@ function renderTopic(id) {
   };
   t.practice.forEach((q, k) => ql.append(renderQuestion(q, k + 1, t.id, update)));
   update();
+  sectionNav(main, [
+    { label: 'Example', el: main.querySelector('#explore') },
+    { label: 'Key idea', el: main.querySelector('#keys') },
+  ], stillOpen(t.id));
 }
 
+// for the section links: does this question on the page still need an answer?
+const stillOpen = id => el => !['first', 'later', 'proof'].includes(getQ(id, el.id.slice(2))?.status);
 // ---------- Secondary pages: question-type cards ----------
 function renderTypesPage(t, meta, label, prev, next) {
   const u = meta.unit, L = LEVELS[meta.level];
@@ -335,7 +343,7 @@ function renderTypesPage(t, meta, label, prev, next) {
       ${ty.master.art ? `<div class="q-art">${ty.master.art()}</div>` : ''}
       ${ty.master.try ? `<div class="try-first" data-try="${k}"></div>` : ''}
       <div class="reveal" data-reveal="${k}"${ty.master.try ? ' hidden' : ''}>
-      ${ty.explorer ? `<div data-ex="${k}"></div>` : ''}
+      ${ty.explorer && !ty.explorer.after ? `<div data-ex="${k}"></div>` : ''}
       <div class="wsteps" data-k="${k}"></div>
       <div class="step-controls"><button class="btn sun small" data-next="${k}">Next step ▶</button><button class="btn alt small" data-all="${k}">Show all</button><span class="step-count" data-count="${k}"></span></div>
       ${ty.master.tip ? `<div class="tip" data-tip="${k}" hidden><div class="who">${A.leoFace('teach')}</div><div><b>Leo's tip.</b> ${fmt(ty.master.tip)}</div></div>` : ''}
@@ -380,7 +388,20 @@ function renderTypesPage(t, meta, label, prev, next) {
     main.querySelector('#resetT').onclick = () => { if (confirm('Clear your answers for this page?')) { resetTopic(t.id); renderTopic(t.id); } };
   };
   if (t.hook) mountHook(t, update);
-  t.types.forEach((ty, k) => { const ql = main.querySelector(`.qlist[data-q="${k}"]`); if (ql) ty.practice.forEach((q, j) => ql.append(renderQuestion(q, (k + 1) + '.' + (j + 1), t.id, update))); });
+  t.types.forEach((ty, k) => { const ql = main.querySelector(`.qlist[data-q="${k}"]`); if (ql) ty.practice.forEach((q, j) => {
+    if (q.exit) ql.insertAdjacentHTML('beforeend', `<div class="exam-band"><span>Exit question</span> One short check before you stop or carry on.</div>`);
+    // An explorer with `after` waits until that question has been tried, so it checks a prediction instead of giving the answer.
+    const waits = ty.explorer?.after === q.id;
+    const card = renderQuestion(q, (k + 1) + '.' + (j + 1), t.id, () => { update(); if (waits) openExplorer(); });
+    ql.append(card);
+    let box = null;
+    function openExplorer() {
+      if (box || !getQ(t.id, q.id)) return;
+      box = document.createElement('div'); card.after(box); mountExplorer(box, ty.explorer);
+    }
+    if (waits) openExplorer();
+    if (q.exit) ql.insertAdjacentHTML('beforeend', `<p class="stop-here">This is a good place to stop. Your work is saved on this device.</p>`);
+  }); });
   const ql = main.querySelector('#qlist');
   if (ql) {
     let examShown = false;
@@ -390,6 +411,10 @@ function renderTypesPage(t, meta, label, prev, next) {
     });
   }
   update();
+  sectionNav(main, [
+    ...t.types.map((ty, k) => ({ label: ty.label || 'Type ' + (k + 1), name: `${ty.label || 'Type ' + (k + 1)}: ${ty.title}, worked example`, el: main.querySelector(`#type-${k + 1}`) })),
+    ...(ql ? [{ label: 'Practice', el: main.querySelector('#practice') }] : []),
+  ], stillOpen(t.id));
 }
 
 // ---------- Try it first (productive struggle) ----------

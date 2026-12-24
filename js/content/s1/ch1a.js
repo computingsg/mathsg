@@ -1,17 +1,18 @@
 // S1 Chapter 1 · Real Numbers — topics 1 and 2. Original content, Singapore context.
 import { frac } from '../../format.js';
 import { numberLine, segLine, table } from './draw.js';
+import { slideSegment } from './segment.js';
 
 const F = (a, b) => frac(a, b);
 
 const s1t01 = {
   id: 's1t01',
   title: 'The Number Line',
-  intro: 'A number line turns numbers into places. In Sec 1 we use it to count points, measure distances, and even fold and cut it like a paper strip.',
-  skills: ['Integer points', 'Distance and midpoint', 'Folding a number line'],
+  intro: 'Three short sessions, each ending with an exit question. Do one at a time if you like: your work is saved on this device. A number line turns numbers into places. In Sec 1 we use it to count points, measure distances, and even fold and cut it like a paper strip.',
+  skills: ['3 sessions', 'Integer points', 'Distance and midpoint', 'Folding a number line'],
   types: [
     {
-      title: 'Counting integer points', idea: 'Numbers and shapes together',
+      label: 'Session 1', title: 'Counting integer points', explorer: { ...slideSegment, after: '1a' }, idea: 'Numbers and shapes together',
       master: {
         prompt: 'On a number line where 1 unit is 1 cm, Aisyah draws a line segment <b>AB</b> that is <b>12.5 cm</b> long. How many <b>integer points</b> could AB cover? (A point exactly on an end of AB counts as covered.)',
         steps: [
@@ -29,6 +30,34 @@ const s1t01 = {
           template: 'It covers {0} integer points.', blanks: [{ kind: 'set', answer: [9, 10] }],
           hint: 'What happens when both ends sit on integers? And when neither does?',
           solution: ['If both ends sit on integers, e.g. from 0 to 9, it covers 0, 1, …, 9: 10 points.', 'If neither end is on an integer, e.g. from 0.5 to 9.5, it covers 1, …, 9: 9 points.', 'An end cannot sit on an integer while the other does not, because the length is a whole number.', 'Answer: <b>9 or 10</b>'] },
+        { id: '1d', level: 2, type: 'proof', prompt: 'Draw <b>both</b> placements of the 9-unit segment on paper: one with each count you found. Then explain why no other count is possible.',
+          placeholder: 'Placement 1: … Placement 2: … No other count is possible because …',
+          hint: 'Slide A from one integer to the next. Points can be lost at one end and gained at the other. When does each happen?',
+          solution: ['<b>Claim.</b> A segment 9 units long covers 9 or 10 integer points, and no other number.', '<b>Placements.</b> From 0 to 9 it covers 0, 1, …, 9: 10 points. From 0.5 to 9.5 it covers 1, 2, …, 9: 9 points.', '<b>Why there are only two cases.</b> A and B are a whole number of units apart, so either both sit on integers or neither does.', 'If both do, A = <i>n</i> and B = <i>n</i> + 9, so it covers <i>n</i>, …, <i>n</i> + 9: always 10 points.', 'If neither does, let <i>n</i> be the first integer to the right of A. Then A is between <i>n</i> − 1 and <i>n</i>, so B is between <i>n</i> + 8 and <i>n</i> + 9. It covers <i>n</i>, …, <i>n</i> + 8: always 9 points.'],
+          checklist: ['Claim: I stated both counts and said there are no others.', 'Justification: I drew one placement for each count, and gave a reason that covers every position of A, not only my two drawings.', 'Conclusion: I said how the two cases together answer the question.'] },
+        { id: 'b', level: 1, type: 'blanks', prompt: 'How many integers are there between −3.5 and 2.25?',
+          template: '{0} integers', blanks: [{ answer: 6 }],
+          hint: 'List them: start from the first integer to the right of −3.5.',
+          solution: ['The integers are −3, −2, −1, 0, 1, 2.', 'Answer: <b>6</b>'] },
+        { id: 'd', exit: true, level: 2, type: 'blanks', prompt: 'A segment <b>2026 units</b> long is placed on a number line. How many integer points could it cover?',
+          template: '{0}', blanks: [{ kind: 'set', answer: [2026, 2027] }],
+          hint: 'The length is a whole number. Do both ends sit on integers or not?',
+          solution: ['Both ends on integers: 2027 points.', 'Neither end on an integer: 2026 points.', 'Answer: <b>2026 or 2027</b>'] },
+      ],
+    },
+    {
+      label: 'Session 2', title: 'Distance on the number line', idea: 'Check every case',
+      master: {
+        prompt: 'A straight park connector is marked like a number line, with 0 at the bridge. Priya is at marker −2. The nearest water cooler is <b>5 units</b> away along the path. Where could it be?',
+        steps: [
+          { why: 'Distance has no direction.', text: '"5 units away" does not say left or right, so there are two cases to check.' },
+          { why: 'Go left, then go right.', text: 'Left: −2 − 5 = <b>−7</b>. Right: −2 + 5 = <b>3</b>.',
+            art: () => numberLine(-8, 4, { points: [{ v: -2, label: 'Priya' }, { v: -7, label: '', color: '#ffc94a' }, { v: 3, label: '', color: '#ffc94a' }], arrows: [{ from: -2, to: -7, text: '5 left' }, { from: -2, to: 3, text: '5 right' }], maxw: 520, width: 520, label: 'Number line from −8 to 4. Jumps of 5 units from −2 land on −7 and on 3' }) },
+          { why: 'Check with right minus left.', text: '−2 − (−7) = 5 and 3 − (−2) = 5. The water cooler is at <b>−7 or 3</b>.' },
+        ],
+        tip: 'The distance between two points is the right number minus the left number. If you know only the distance, look on both sides.',
+      },
+      practice: [
         { id: '1b', level: 1, type: 'mcq', prompt: 'A point P starts at −3. It moves 7 units to the right, then 11 units to the left. Which number does P stand for now?',
           options: ['−7', '1', '−14', '15'], answer: 0,
           hint: 'Right means add, left means subtract: −3 + 7 − 11.',
@@ -37,10 +66,14 @@ const s1t01 = {
           template: 'B = {0}', blanks: [{ kind: 'set', answer: [-5, 3] }],
           hint: 'B could be 4 units to the left of A or 4 units to the right.',
           solution: ['Left: −1 − 4 = −5.', 'Right: −1 + 4 = 3.', 'Answer: <b>−5 or 3</b>'] },
+        { id: 'c', exit: true, level: 1, type: 'blanks', prompt: 'Point A is at 1.5. Point B is <b>4 units</b> from A. Which number could B be?',
+          template: 'B = {0}', blanks: [{ kind: 'set', answer: [-2.5, 5.5] }],
+          hint: 'Go 4 units left, and 4 units right.',
+          solution: ['1.5 − 4 = −2.5 and 1.5 + 4 = 5.5.', 'Answer: <b>−2.5 or 5.5</b>'] },
       ],
     },
     {
-      title: 'Folding the number line', idea: 'Numbers and shapes together',
+      label: 'Session 3', title: 'Folding the number line', idea: 'Numbers and shapes together',
       master: {
         prompt: 'Wei Ming draws a number line on a long paper strip. Point A is at −5 and point B is at 3.<br>(1) How far apart are A and B? Which point is exactly halfway between them?<br>(2) He folds the strip so that A lands exactly on the point 7. Which point does B land on?<br>(3) With the same fold, two points P and Q that are <b>20 units</b> apart land on each other, with P to the left of Q. Which numbers are P and Q?',
         art: () => numberLine(-10, 12, { step: 2, minor: 1, points: [{ v: -5, label: 'A' }, { v: 3, label: 'B' }], maxw: 520, width: 520, label: 'Number line with A at −5 and B at 3' }),
@@ -69,31 +102,20 @@ const s1t01 = {
           solution: ['The strip is 12 units long, so the three pieces are 2, 4 and 6 units.', 'The folded middle piece has length 2<i>d</i>, so it can be 2, 4 or 6, and the two end pieces are the other two lengths.',
             'Middle 2 (<i>d</i> = 1): left end 4 gives <i>c</i> = 3; left end 6 gives <i>c</i> = 5.', 'Middle 4 (<i>d</i> = 2): left end 2 gives <i>c</i> = 2; left end 6 gives <i>c</i> = 6.', 'Middle 6 (<i>d</i> = 3): left end 2 gives <i>c</i> = 3; left end 4 gives <i>c</i> = 5.',
             'In every case the cut is inside the overlap. Answer: the crease is at <b>2, 3, 5 or 6</b>.'] },
+        { id: 'e', exit: true, level: 2, type: 'blanks', prompt: 'A number line is folded so that −3 lands on 5. Which number lands on 2026?',
+          template: '{0}', blanks: [{ answer: -2024, signed: true }],
+          hint: 'Crease = (−3 + 5) ÷ 2.',
+          solution: ['The crease is at 1.', '2026 is 2025 units right of 1, so it lands at 1 − 2025 = <b>−2024</b>.'] },
       ],
     },
   ],
+  practiceTitle: 'Mixed practice',
   practice: [
     { id: 'a', level: 1, type: 'mcq', prompt: 'Which statements are true? Choose all that apply.',
       options: ['Every integer can be shown as a point on a number line.', '0 is the smallest rational number.', 'Two numbers that are opposites are the same distance from 0.', 'The point halfway between −7 and 3 is −2.', 'A point 3 units from −1 must be at 2.'],
       answer: [0, 2, 3],
       hint: 'Is there a rational number smaller than 0? A point 3 units from −1 can be on either side.',
       solution: ['True: every integer has its own point.', 'False: −1, −5 and −0.3 are all smaller than 0.', 'True: for example 4 and −4 are both 4 units from 0.', 'True: (−7 + 3) ÷ 2 = −2.', 'False: it could be at 2 or at −4.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'How many integers are there between −3.5 and 2.25?',
-      template: '{0} integers', blanks: [{ answer: 6 }],
-      hint: 'List them: start from the first integer to the right of −3.5.',
-      solution: ['The integers are −3, −2, −1, 0, 1, 2.', 'Answer: <b>6</b>'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Point A is at 1.5. Point B is <b>4 units</b> from A. Which number could B be?',
-      template: 'B = {0}', blanks: [{ kind: 'set', answer: [-2.5, 5.5] }],
-      hint: 'Go 4 units left, and 4 units right.',
-      solution: ['1.5 − 4 = −2.5 and 1.5 + 4 = 5.5.', 'Answer: <b>−2.5 or 5.5</b>'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'A segment <b>2026 units</b> long is placed on a number line. How many integer points could it cover?',
-      template: '{0}', blanks: [{ kind: 'set', answer: [2026, 2027] }],
-      hint: 'The length is a whole number. Do both ends sit on integers or not?',
-      solution: ['Both ends on integers: 2027 points.', 'Neither end on an integer: 2026 points.', 'Answer: <b>2026 or 2027</b>'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'A number line is folded so that −3 lands on 5. Which number lands on 2026?',
-      template: '{0}', blanks: [{ answer: -2024, signed: true }],
-      hint: 'Crease = (−3 + 5) ÷ 2.',
-      solution: ['The crease is at 1.', '2026 is 2025 units right of 1, so it lands at 1 − 2025 = <b>−2024</b>.'] },
     { id: 'f', level: 3, type: 'blanks', prompt: 'A marble sits on a number line at point P<sub>0</sub>. It hops 1 unit left to P<sub>1</sub>, then 2 units right to P<sub>2</sub>, then 3 units left to P<sub>3</sub>, then 4 units right to P<sub>4</sub>, and so on. After <b>100</b> hops it lands at <b>30</b>. Where did it start?',
       template: 'P<sub>0</sub> = {0}', blanks: [{ answer: -20, signed: true }],
       hint: 'Pair the hops: (−1 + 2), (−3 + 4), … Each pair moves the marble 1 unit right.',
@@ -108,7 +130,7 @@ const s1t01 = {
       hint: 'If P is between A and B, then PA + PB = AB = 10, which is too small. So P is outside. Try each side.',
       solution: ['Between A and B, PA + PB = 10, never 14.', 'P left of A: (−6 − <i>p</i>) + (4 − <i>p</i>) = 14, so −2 − 2<i>p</i> = 14 and <i>p</i> = −8.', 'P right of B: (<i>p</i> + 6) + (<i>p</i> − 4) = 14, so 2<i>p</i> + 2 = 14 and <i>p</i> = 6.', 'Answer: <b>−8 or 6</b>'] },
   ],
-  adult: '<b>Syllabus link.</b> MOE G3 Secondary 1, Numbers and their Operations: negative numbers, integers and rational numbers on the number line. Folding and cutting a number line is not in the syllabus; it is a good way to practise the idea that a midpoint is the average of its two ends, and to get used to answers with more than one value ("check every case"). <b>Earlier levels:</b> negative numbers on a number line first appear in P6 Topic 1, Numbers Below Zero.',
+  adult: '<b>Syllabus link.</b> MOE G3 Secondary 1, Numbers and their Operations: negative numbers, integers and rational numbers on the number line. Folding and cutting a number line is not in the syllabus; it is a good way to practise the idea that a midpoint is the average of its two ends, and to get used to answers with more than one value ("check every case"). <b>Sessions.</b> Stop after any exit question. The sliding segment opens after a first try at question 1.1, so ask for a prediction before it is used. Question 1.3 is a written argument: talk it through with the claim, justification and conclusion list. It does not count towards the stars. <b>Earlier levels:</b> negative numbers on a number line first appear in P6 Topic 1, Numbers Below Zero.',
 };
 
 

@@ -1,4 +1,5 @@
 // Data drawings shared by the "Maths in Life" pages. Everything is computed from the data, so a graph always matches its numbers.
+import { dataTable } from '../datatable.js';
 import { svg, T, INK } from './p5/draw.js';
 const PAL = ['#ff8a7a', '#ffc94a', '#5cc88a', '#6db8ff', '#a994ff', '#f7a35c'];
 
@@ -17,7 +18,8 @@ export function barGraph(data, { step = 2, max, title = '', yLabel = '', label =
     String(name).split('|').forEach((s, k) => { g += T(cx, base + 19 + 16 * k, s, { size: 13 }); });
   });
   const lines = Math.max(...data.map(d => String(d[0]).split('|').length));
-  return svg(`0 0 ${w} ${base + 14 + 16 * lines}`, g, label || `Bar graph${title ? ': ' + title : ''}. ${data.map(([n, v]) => `${String(n).replace('|', ' ')} ${v ?? 'unknown'}`).join(', ')}. The scale goes up in steps of ${step}.`, `style="max-width:${w}px"`);
+  return svg(`0 0 ${w} ${base + 14 + 16 * lines}`, g, label || `Bar graph${title ? ': ' + title : ''}. ${data.map(([n, v]) => `${String(n).replace('|', ' ')} ${v ?? 'unknown'}`).join(', ')}. The scale goes up in steps of ${step}.`, `style="max-width:${w}px"`)
+    + dataTable(['', yLabel || title || 'Value'], data);
 }
 
 // data: [[label, percent, text?], …] adding up to 100; text (such as a fraction) replaces the percentage
@@ -31,7 +33,8 @@ export function pieChart(data, { title = '', label = '' } = {}) {
     g += `<rect x="${lx}" y="${ly - 12}" width="15" height="15" rx="3" fill="${PAL[i % PAL.length]}" stroke="${INK}" stroke-width="1.5"/>` + T(lx + 22, ly + 1, name, { size: 14, anchor: 'start' });
     a = b;
   });
-  return svg(`0 0 360 ${262 + 24 * Math.ceil(data.length / 2)}`, g, label || `Pie chart${title ? ': ' + title : ''}. ${data.map(d => `${d[0]} ${d[2] || d[1] + '%'}`).join(', ')}`, 'style="max-width:360px"');
+  return svg(`0 0 360 ${262 + 24 * Math.ceil(data.length / 2)}`, g, label || `Pie chart${title ? ': ' + title : ''}. ${data.map(d => `${d[0]} ${d[2] || d[1] + '%'}`).join(', ')}`, 'style="max-width:360px"')
+    + dataTable(['', title || 'Share'], data.map(([n, p, t]) => [n, t || p + '%']));
 }
 
 // one bar cut into equal or weighted units: parts [{ n, label, sub, color }]

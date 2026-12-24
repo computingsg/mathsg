@@ -33,6 +33,7 @@ chk('g', (min(vals), max(vals)), (7, 8))
 chk('h', sum(W(Fr(4 * k, 7)) for k in range(1, 7)), 9)
 # i: [x] + 2{x} = 7.4, search x = n + f with f in steps of 0.001 (exact fractions)
 sols = [Fr(n) + Fr(f, 1000) for n in range(0, 20) for f in range(1000) if n + 2 * Fr(f, 1000) == Fr('7.4')]
+chk('j', [50 // 6, -(-50 // 6)], [8, 9])
 chk('i', sols, [Fr('6.7'), Fr('7.2')])
 # explore: 50 ondeh-ondeh, boxes of 6
 chk('explore', (W(Fr(50, 6)), 50 - 6 * W(Fr(50, 6)), ceil(Fr(50, 6))), (8, 2, 9))

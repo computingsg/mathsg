@@ -50,8 +50,8 @@ for (const [id, { qs, cc }] of Object.entries(THINK)) {
   t.adult = (t.adult || '') + ' <b>21st Century Competencies.</b> ' + cc;
 }
 
-// Keep each list in rising difficulty (stable), with the exam-style band last.
-const byLevel = list => list.map((q, i) => [q, i]).sort((a, b) => (!!a[0].exam - !!b[0].exam) || (a[0].level - b[0].level) || (a[1] - b[1])).map(x => x[0]);
+// Keep each list in rising difficulty (stable), with the exam-style band last. An exit question closes its session.
+const byLevel = list => list.map((q, i) => [q, i]).sort((a, b) => (!!a[0].exit - !!b[0].exit) || (!!a[0].exam - !!b[0].exam) || (a[0].level - b[0].level) || (a[1] - b[1])).map(x => x[0]);
 for (const t of Object.values(RAW)) {
   (t.types || []).forEach(ty => { ty.practice = byLevel(ty.practice || []); });
   t.practice = byLevel(t.practice || []);

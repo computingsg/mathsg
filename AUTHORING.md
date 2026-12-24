@@ -206,6 +206,15 @@ Each country site has its own look. This one is **a street of Singapore shophous
 - **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
 - **After changing `engine.js` or `store.js`:** change the `?v=` date in the imports at the top of `app.js` and `engine.js` and in `index.html`, or returning visitors may get a mix of old and new files.
 
+## 17b. Lesson pages: section links, sessions and data tables (December 2026)
+
+- **Section links:** `js/lesson.js` draws the strip that stays in view (example, key idea, current question). They are buttons, not `#` links, because the router uses the part after `#`.
+- **Sessions:** on a Sec 1 page, give a type `label: 'Session 1'` and mark its last question `exit: true`. The page adds the "Exit question" band and a place to stop. See `s1t01`.
+- **Explorer after a try:** `explorer: { ...spec, after: '1a' }` opens the slider only once question `1a` has been tried, so it tests a prediction.
+- **Graphs:** the helpers in `charts.js` and `graphs.js` add "Read this graph as a table". Put in it only what the graph shows, never the answer.
+- **Picture descriptions:** say what is drawn, with its numbers, and leave the reasoning to the pupil.
+- **Narrow phones:** check 320, 360 and 390 px. Nothing should be wider than the screen.
+
 ## 18. The ASEAN overview page (`asean.html`, December 2026)
 A page on its own that links to the home pages of all 11 country sites. It does not use `app.js` or `style.css`: its styles are in `css/asean.css` and its pictures in `img/asean/`.
 - **Idea:** the page is one sea. The page colour (`--sea`) matches the water in `fleet.webp`, so the picture melts into the page. Each country has one traditional boat, drawn in that country site's own picture style.

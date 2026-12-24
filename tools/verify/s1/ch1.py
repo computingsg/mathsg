@@ -24,6 +24,7 @@ for c2 in [Fr(k, 4) for k in range(-8, 41)]:
         if L == [2, 4, 6]: cre.add(c2)
 chk('s1t01/2c', [cre])
 chk('s1t01/a', [0, 2, 3]); chk('s1t01/b', [len([n for n in range(-10, 10) if -3.5 < n < 2.25])])
+assert int_points(9) == [9, 10]; seen.add('s1t01/1d')  # written argument: the claim is checked here
 chk('s1t01/c', [{1.5 - 4, 1.5 + 4}]); chk('s1t01/d', [set(int_points(2026))])
 chk('s1t01/e', [2 * 1 - 2026])
 p = 0

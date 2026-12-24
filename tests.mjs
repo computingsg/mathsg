@@ -107,6 +107,11 @@ for (const [tid, t] of Object.entries(TOPICS)) for (const q of [...(t.types || [
     if (checkBlank(b, `${a} ${wrong}`, ctx[i])) fail(tid, q, `${a} ${wrong} accepted`);
   });
 }
+// words on the next line are not the unit of the box above them
+for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br>m = {1}', ['', '']], ['Cost:<br>${0}', ['$']]]) {
+  const got = boxContext({ template: tpl, blanks: [{}, {}] }).map(c => c.unit);
+  if (got.join() !== want.join()) { bad++; console.log(`FAIL unit beside the box: ${tpl} gave ${got}`); }
+}
 // ----- saved progress: opening a solution is not solving, and a reload changes nothing -----
 {
   const topic = { id: 'T', practice: 'abcdefghi'.split('').map(id => ({ id, type: 'blanks' })) };
