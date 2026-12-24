@@ -3,6 +3,7 @@
 import { TOPICS } from './js/content/index.js';
 import { FEATURED, THEMES } from './js/content/around.js';
 import { checkQuestion, checkBlank, answerText, THINK } from './js/engine.js';
+import { TAGS, BUILDS } from './js/content/competencies.js';
 import { diagnose, feedback } from './js/marking.js';
 import { boxContext } from './js/units.js';
 import { getQ, setQ, noteMiss, noteShown, noteSolved, topicScore, scoreLine, resetAll } from './js/store.js';
@@ -34,6 +35,12 @@ for (const [tid, t] of Object.entries(TOPICS)) {
     } else fail(tid, q, 'unknown type ' + q.type);
   }
 }
+// 21st-century competency tags: each points to a real question, which carries that label; every label says what it builds
+for (const [tid, tags] of Object.entries(TAGS)) for (const [qid, label] of Object.entries(tags)) {
+  const q = TOPICS[tid]?.practice?.find(x => x.id === qid);
+  if (!q || q.think !== label || !THINK[label]) { bad++; console.log(`FAIL competencies: ${tid}/${qid} ${label}`); }
+}
+for (const k of Object.keys(THINK)) if (!BUILDS[k]) { bad++; console.log('FAIL competencies: nothing said about label ' + k); }
 // Pilot features: try-first answers, the opening puzzle, and its expression checks.
 for (const [tid, t] of Object.entries(TOPICS)) {
   const tries = (t.types || []).map((ty, k) => [`try${k + 1}`, ty.master?.try]).filter(x => x[1]);

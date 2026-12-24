@@ -9,11 +9,11 @@ import { TOPICS } from './content/index.js';
 import { FEATURED, THEMES } from './content/around.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it whenever engine.js or store.js changes.
-import { renderQuestion, renderTemplate, checkBlank } from './engine.js?v=20261224c';
+import { renderQuestion, renderTemplate, checkBlank } from './engine.js?v=20261224d';
 import { boxContext } from './units.js';
 import { mountExplorer } from './explorer.js';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224c';
-import { sectionNav, clearSectionNav } from './lesson.js?v=20261224c';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224d';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261224d';
 import * as A from './art.js';
 import { HOUSE, repaint, shophouse } from './shophouse.js';
 

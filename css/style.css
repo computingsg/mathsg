@@ -159,6 +159,9 @@ main{max-width:1080px;margin:0 auto;padding:38px clamp(12px,4vw,32px) 60px;outli
 .q-tag.done{background:var(--leaf-l);color:#1b6f39}
 .q-tag.seen{background:var(--sun-l);color:#805600}
 .q-think{display:inline-block;font-size:13px;font-weight:800;border-radius:6px;padding:2px 10px;margin:0 0 6px;background:#dcedf7;color:#1f5f8c}
+.clues{margin:10px 0 0;border:2px solid var(--line);border-radius:12px;padding:0 14px;font-size:17px}
+.clues summary{cursor:pointer;padding:11px 0;min-height:44px}
+.clues ul{margin:0 0 12px;padding-left:22px}
 .q-prompt{font-size:19px}
 .q-art{margin:10px 0}
 .q-art svg{max-width:100%;height:auto;display:block;margin:0 auto}

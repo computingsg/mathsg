@@ -1,5 +1,5 @@
 import { fmt } from './format.js';
-import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261224c';
+import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261224d';
 import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js';
 import { boxContext, showUnit } from './units.js';
 import { leoFace } from './art.js';
@@ -54,6 +54,8 @@ export const THINK = {
   error: ['🔍', 'Spot the error'], explain: ['💬', 'Explain your thinking'], compare: ['⚖️', 'Compare methods'],
   data: ['📊', 'Read the data'], team: ['🤝', 'Work it out together'], world: ['🌏', 'Around the world'],
   create: ['💡', 'Invent your own'], check: ['✅', 'Does it make sense?'],
+  sure: ['🧐', 'Can you be sure?'], adapt: ['🔄', 'What if it changes?'],
+  home: ['🏘️', 'Life in Singapore'], culture: ['🪁', 'Our many cultures'],
 };
 
 export function renderQuestion(q, n, topicId, onChange) {

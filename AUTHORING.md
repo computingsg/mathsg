@@ -176,6 +176,22 @@ Gi asked that Sec 1–3 build in MOE's 21st Century Competencies framework (http
 - **Teachers' notes.** End `adult` with `<b>21st Century Competencies.</b>` and one sentence naming the strands the page's tasks build.
 - **Sec 1** retrofits them from `js/content/s1/think.js` (merged in `s1/index.js`; checks in `tools/verify/s1/think21.py`). **Sec 2 and Sec 3** write them inline in each topic's `practice` and `adult`, together with the §14 features (opening puzzle, try-first, explorers), which already practise the same competencies.
 
+## 15a. 21st Century Competencies in primary pages (added 2026-12-24)
+The primary pages use the same labels as section 15, plus four more. The plan and the reasons are in [this document](https://claude.ai/artifact/WCk2cs8DrDGtMgXQ77qKWn).
+
+| `think` | Chip | Builds |
+|---|---|---|
+| `sure` | 🧐 Can you be sure? | Critical thinking |
+| `adapt` | 🔄 What if it changes? | Adaptive thinking |
+| `home` | 🏘️ Life in Singapore | Civic literacy |
+| `culture` | 🪁 Our many cultures | Cross-cultural literacy |
+
+- **One test:** tag a question only if the pupil has to do it to answer. Beads for Racial Harmony Day do not count if any beads would do. One label a question, and most questions have none.
+- **Where:** existing questions are tagged in `js/content/competencies.js` (page id → question id → label), not in the unit files. That file also writes the line in the adults' notes. On primary pages `compare` counts as critical thinking, and `adapt` covers adaptive thinking.
+- **New tasks:** `js/content/tasks21.js` holds two tasks each for the six trial pages (`p1t10`, `p2L1`, `p3t13`, `t10`, `p5t08`, `p6t01`). Check: `python3 tools/verify/tasks21.py`.
+- **Split clues:** `clues('Partner A', [...])` hides one partner's clues until they are tapped. Neither set may be enough alone.
+- **Never score a competency.** Stars are for the maths. Tasks with no single answer use `type: 'proof'` and a checklist.
+
 ## 16. "Maths around Singapore" pages (added 2026-12-22)
 Pages: `p1L5` (congkak), `p2L6` (festive packets), `p2L7` (five stones), `L4` (capteh, line graphs), `p3L5` (bar graphs), `L3` (symmetry), `p5L4` (percentage and GST), `p6L5` (ratio). Here Singapore is the **subject** of the maths, not the backdrop: the answer should tell the pupil something true about life here.
 - **Where they live:** `js/content/p1/life.js`, `p2/life.js`, `p3/life.js`, `life4.js`, `capteh.js`, `p2/stones.js`, `p5/life.js`, `p6/life.js`. Graph helpers (`barGraph`, `pieChart`, `unitBar`) are in `js/content/charts.js`; `lineGraph` and `pictureGraph` are in `js/content/graphs.js`. Check: `python3 tools/verify/life.py`.
