@@ -1,5 +1,5 @@
 import { fmt } from './format.js';
-import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261224d';
+import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261224e';
 import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js';
 import { boxContext, showUnit } from './units.js';
 import { leoFace } from './art.js';

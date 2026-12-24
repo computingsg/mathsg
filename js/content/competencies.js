@@ -2,7 +2,7 @@
 // One place to review: page id → { question id: label }. The labels are the keys of THINK in engine.js.
 // Tag a question only if the pupil has to do it to answer. A festival or a place in the background does not count.
 // First pass by Claude, December 2026; a teacher has not checked it yet.
-import { TASKS, ABOUT } from './tasks21.js';
+import { TASKS, ABOUT } from './tasks21.js?v=20261224e';
 
 export const TAGS = {
   p1t04: { g: 'sure' }, p1t05: { c: 'check' }, p1S1: { b: 'explain', f: 'sure' }, p1L2: { d: 'explain' },

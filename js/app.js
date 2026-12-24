@@ -5,15 +5,15 @@ import { PARTS as P3_PARTS, UNITS as P3_UNITS } from './content/p3/catalog.js';
 import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { PARTS as S1_PARTS, UNITS as S1_UNITS } from './content/s1/catalog.js';
-import { TOPICS } from './content/index.js';
+import { TOPICS } from './content/index.js?v=20261224e';
 import { FEATURED, THEMES } from './content/around.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it whenever engine.js or store.js changes.
-import { renderQuestion, renderTemplate, checkBlank } from './engine.js?v=20261224d';
+import { renderQuestion, renderTemplate, checkBlank } from './engine.js?v=20261224e';
 import { boxContext } from './units.js';
 import { mountExplorer } from './explorer.js';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224d';
-import { sectionNav, clearSectionNav } from './lesson.js?v=20261224d';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224e';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261224e';
 import * as A from './art.js';
 import { HOUSE, repaint, shophouse } from './shophouse.js';
 
