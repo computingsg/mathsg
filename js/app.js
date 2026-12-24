@@ -8,9 +8,11 @@ import { PARTS as S1_PARTS, UNITS as S1_UNITS } from './content/s1/catalog.js';
 import { TOPICS } from './content/index.js';
 import { FEATURED, THEMES } from './content/around.js';
 import { fmt } from './format.js';
-import { renderQuestion, renderTemplate, checkBlank } from './engine.js';
+// The ?v= makes returning visitors load a matching set of files. Change it whenever engine.js or store.js changes.
+import { renderQuestion, renderTemplate, checkBlank } from './engine.js?v=20261224';
+import { boxContext } from './units.js';
 import { mountExplorer } from './explorer.js';
-import { topicScore, resetTopic, resetAll } from './store.js';
+import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224';
 import * as A from './art.js';
 import { HOUSE, repaint, shophouse } from './shophouse.js';
 
@@ -296,8 +298,8 @@ function renderTopic(id) {
   const update = () => {
     const sc = topicScore(t);
     main.querySelector('#score').innerHTML = `<div class="bigstars" aria-label="${sc.stars} of 3 stars">${starStr(sc.stars)}</div>
-      <div style="flex:1;min-width:200px"><b>${sc.done} of ${sc.total} questions done</b><div class="meter" style="margin-top:6px"><i style="width:${Math.round(100 * sc.done / sc.total)}%"></i></div>
-      <small style="color:var(--ink-soft)">Get it right on your first try to earn the most stars. ★★★ = 90% or more.</small></div>
+      <div style="flex:1;min-width:200px"><b>${sc.done} of ${sc.total} questions solved</b><div>${scoreLine(sc)}</div><div class="meter" style="margin-top:6px"><i style="width:${Math.round(100 * sc.done / sc.total)}%"></i></div>
+      <small style="color:var(--ink-soft)">Solve questions to earn stars. Your own first tries count most, and opening a solution earns none. ★★★ = 90% or more.</small></div>
       <button class="btn alt small" id="resetT">Start again</button>`;
     main.querySelector('#resetT').onclick = () => { if (confirm('Clear your answers for this topic?')) { resetTopic(t.id); renderTopic(id); } };
   };
@@ -372,8 +374,8 @@ function renderTypesPage(t, meta, label, prev, next) {
   const update = () => {
     const sc = topicScore(t);
     main.querySelector('#score').innerHTML = `<div class="bigstars" aria-label="${sc.stars} of 3 stars">${starStr(sc.stars)}</div>
-      <div style="flex:1;min-width:200px"><b>${sc.done} of ${sc.total} questions done</b><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
-      <small style="color:var(--ink-soft)">Stars count every "Your turn" question and the Topic Practice. First-try answers count most. ★★★ = 90% or more.</small></div>
+      <div style="flex:1;min-width:200px"><b>${sc.done} of ${sc.total} questions solved</b><div>${scoreLine(sc)}</div><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
+      <small style="color:var(--ink-soft)">Stars count every "Your turn" question and the Topic Practice. Your own first tries count most, and opening a solution earns none. ★★★ = 90% or more.</small></div>
       <button class="btn alt small" id="resetT">Start again</button>`;
     main.querySelector('#resetT').onclick = () => { if (confirm('Clear your answers for this page?')) { resetTopic(t.id); renderTopic(t.id); } };
   };
@@ -405,7 +407,7 @@ function mountTry(el, spec, reveal) {
   el.querySelector('[data-c]').onclick = () => {
     const vals = ins.map(i => i.value.trim());
     if (vals.every(v => !v)) { fb.innerHTML = 'Type something first, even a guess. A wrong guess still tells you which way to go.'; return; }
-    const oks = spec.blanks.map((b, i) => checkBlank(b, vals[i]));
+    const ctx = boxContext(spec), oks = spec.blanks.map((b, i) => checkBlank(b, vals[i], ctx[i]));
     ins.forEach((i, j) => { i.classList.toggle('ok', oks[j]); i.classList.toggle('bad', !oks[j]); });
     tries++;
     if (oks.every(Boolean)) { show(`<div class="tf-good"><b>You cracked it!</b> Now compare your way with the method below. Is it quicker? Would it still work with harder numbers?</div>`); el.querySelector('[data-c]').disabled = true; return; }
@@ -480,14 +482,14 @@ function renderProgress() {
     if (!ts.length) return '';
     return `<tr class="lvl-row"><th colspan="3" style="text-align:left">${L.label}</th></tr>` + ts.map(t => {
       const sc = topicScore(TOPICS[t.id]);
-      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : `Topic ${t.n}: ${t.title}`}</a></td><td>${sc.done}/${sc.total}</td><td style="color:var(--sun);font-size:22px">${starStr(sc.stars)}</td></tr>`;
+      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : `Topic ${t.n}: ${t.title}`}</a></td><td>${sc.done}/${sc.total}${sc.done ? `<br><small>${sc.independent} on your own</small>` : ''}</td><td style="color:var(--star);font-size:22px;white-space:nowrap" aria-label="${sc.stars} of 3 stars">${starStr(sc.stars)}</td></tr>`;
     }).join('');
   }).join('');
   const total = allTopics.filter(t => TOPICS[t.id]).reduce((a, t) => a + topicScore(TOPICS[t.id]).stars, 0);
   main.innerHTML = `<div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
     <div style="width:120px">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo')}</div>
-    <div><h1 style="margin:0">My Stars</h1><p style="margin:0">You have collected <b style="font-size:26px;color:var(--teal)">${total}</b> ${total === 1 ? 'star' : 'stars'} so far. Keep going!</p></div></div>
-    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">Topic</th><th>Done</th><th>Stars</th></tr></thead><tbody>${rows}</tbody></table>
+    <div><h1 style="margin:0">My Stars</h1><p style="margin:0">You have collected <b style="font-size:26px;color:var(--teal)">${total}</b> ${total === 1 ? 'star' : 'stars'} so far. Keep going!</p><p style="margin:6px 0 0"><small>This is the work saved in this browser. If several children share this device, their work is mixed together here, so please don't use the stars as a report of what one child can do.</small></p></div></div>
+    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">Topic</th><th>Solved</th><th>Stars</th></tr></thead><tbody>${rows}</tbody></table>
     <p><button class="btn alt small" id="resetAll">Clear all my progress</button></p></div>`;
   main.querySelector('#resetAll').onclick = () => { if (confirm('Clear ALL progress on this device?')) { resetAll(); renderProgress(); } };
 }
@@ -501,13 +503,13 @@ function renderAbout() {
   <ul>
     <li><b>Let's Explore</b>: a short worked example, revealed one step at a time, so children think before they see the next step.</li>
     <li><b>Remember</b>: the key ideas in a few sentences.</li>
-    <li><b>Practise</b>: questions rated ★ to ★★★. A wrong first try gives a <i>hint</i>; a second wrong try shows the <i>worked solution</i>, and the child can try again. Children can also press "Show me how" at any time.</li>
-    <li><b>Stars</b>: earned per topic (★★★ for 90% or more, with first-try answers counting most). Progress is stored only in this browser, so nothing is sent anywhere.</li>
+    <li><b>Practise</b>: questions marked Warm-up, Practice or Challenge. A wrong first try gives a <i>hint</i>; a second, different wrong try shows the <i>worked solution</i>, and the child can try again. Children can also press "Show me how" at any time.</li>
+    <li><b>Stars</b>: earned per topic for solved questions (★★★ for 90% or more, with first tries counting most). Opening a solution earns no star, and a question solved after a hint or a solution is counted separately as "with help". Stars are encouragement, not an assessment: to check understanding, ask your child to explain an answer or solve a similar question with new numbers. Progress is stored only in this browser, so nothing is sent anywhere, and children who share a device share one record.</li>
   </ul>
   <h3>Syllabus fit</h3>
   <p>Many topics go <b>beyond</b> the MOE syllabus for the level on purpose, for example comparing speeds and counting games in P1, perimeter and area on grids in P2, decimals and areas in P3, recurring decimals in P4, the "whole part" and "decimal part" of a number in P5, or negative numbers and cylinders in P6, which are Secondary 1 and 2 ideas. They are enrichment ideas for curious pupils. Each topic has a short note showing how it links to school work.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>) and mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. Units such as <code>cm</code> or <code>$</code> are ignored.</p>
+  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>) and mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. You can leave the unit out. If your child types one, it must be the unit the question asks for, so <code>80 kg</code> is not accepted for a length in centimetres.</p>
   <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="https://github.com/computingsg/mathsg/issues" rel="noopener">GitHub project page</a>.</p>
   </div>`;
 }

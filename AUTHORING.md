@@ -198,6 +198,14 @@ Each country site has its own look. This one is **a street of Singapore shophous
 - **Google Flow (from 2026-12-23):** attach two finished pictures (`img/p1/t01-banner.webp` and `img/p1/t15-explore.webp`) as the only references and describe the whole scene in words with exact counts. Leave the old picture out: with it, ink outlines and old colours come back. Say that Aisyah wears long sleeves and a long skirt or trousers.
 - **Redrawing an old picture:** give Canva two references, the old picture first and the style picture second, and ask it to repaint the first in the style of the second. List the people, objects and exact counts. Then check the result against the question at full size: solids, bead orders and counts are where it slips.
 
+## 17a. Marking and saved progress (December 2026)
+
+- **Where:** `js/marking.js` decides what is wrong with an answer and holds every feedback sentence (`SAY`). `js/units.js` holds the units. `js/store.js` holds what counts as solved alone, solved with help, or solution opened. `js/engine.js` only draws the question.
+- **Units:** the engine reads the unit from the text beside the box: `{0} cm`, `${0}`. A bare number or that unit is accepted, any other unit is not. If the unit is not printed beside the box, set `unit: 'cm'` on the blank.
+- **Labels:** a screen reader hears the question number, the blank's `label` (or the words before the box) and the unit. Give a blank a `label` when the words before it do not name the quantity.
+- **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
+- **After changing `engine.js` or `store.js`:** change the `?v=` date in the imports at the top of `app.js` and `engine.js` and in `index.html`, or returning visitors may get a mix of old and new files.
+
 ## 18. The ASEAN overview page (`asean.html`, December 2026)
 A page on its own that links to the home pages of all 11 country sites. It does not use `app.js` or `style.css`: its styles are in `css/asean.css` and its pictures in `img/asean/`.
 - **Idea:** the page is one sea. The page colour (`--sea`) matches the water in `fleet.webp`, so the picture melts into the page. Each country has one traditional boat, drawn in that country site's own picture style.
