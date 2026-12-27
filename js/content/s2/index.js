@@ -23,14 +23,14 @@ const RAW = { ...ch1a, ...ch1b, ...ch1c, ...ch1d, ...ch2a, ...ch2b, ...ch2c, ...
 
 // Pictures (AI-generated, no text). Chapter banners go on each chapter's topic and method pages; investigations and the Challenge have their own scenes.
 const BANNER = {
-  ch1: 'Four Sec 2 Scouts lash long bamboo poles into a triangular A-frame on a field, one holding a pole steady and one measuring with a tape, a pavilion and palm trees behind',
-  ch2: 'Four Sec 2 classmates bend wire into triangle frames on an art-room table and pin them on a Racial Harmony Day board decorated with ketupat, rangoli and lanterns',
-  ch3: 'Four Sec 2 classmates arrange coloured algebra tiles into a rectangle at a Maths Week booth in the school hall while friends gather to watch',
-  ch4: 'Four Sec 2 classmates run a Charity Day stall selling printed T-shirts in the school foyer, one counting cash into a tin and one writing in a notebook',
-  ch5: 'Four Sec 2 classmates at an orienteering session in a park study a map with two marked routes, one holding a compass, trees and a lake behind',
-  ch6: 'Four Sec 2 classmates measure a large right-angled triangle chalked on the school court with a measuring tape, one holding a set square at the corner',
-  ch7: 'Sec 2 students fold coloured origami squares and paper rectangles at a classroom table, comparing the creases with a ruler',
-  ch8: 'Sec 2 students plot two straight-line graphs on a large grid on the classroom whiteboard, one pointing at where the lines cross',
+  ch1: 'Four Sec 2 classmates tie bamboo poles into a big triangular frame on a park field while Aisyah measures along the ground between the two poles',
+  ch2: 'In the art room, Chloe, Arjun and Aisyah bend coloured wire into triangles beside a board decorated with ketupat and paper flowers',
+  ch3: 'Wei Ming, Aisyah and Arjun arrange square and strip-shaped tiles in pink, yellow and teal on a table in the school hall',
+  ch4: 'At a Charity Day stall, Chloe holds up a yellow T-shirt, Arjun drops a coin into a tin and Wei Ming writes in a notebook',
+  ch5: 'On a path beside a reservoir, four Sec 2 classmates study a map with a winding route, and Wei Ming holds a compass',
+  ch6: 'On the school court, Arjun and Chloe lay a tape along the longest side of a chalk right-angled triangle while Wei Ming kneels at its right angle',
+  ch7: 'Aisyah folds a yellow paper corner to corner, Wei Ming measures with a ruler and Chloe holds up a pink sheet with a diagonal crease',
+  ch8: 'Wei Ming points at the place where a teal line and a pink line cross on a grid on the classroom whiteboard while Aisyah and Arjun watch',
 };
 const CHAPTER = {
   ch1: ['s2t01', 's2t02', 's2t03', 's2M1', 's2M2', 's2M3'],
@@ -43,14 +43,15 @@ const CHAPTER = {
   ch8: ['s2t21', 's2t22', 's2t23', 's2t24', 's2t25', 's2t26', 's2M8'],
 };
 const SCENE = {
-  s2E1: ['e1', 'A teacher in 1840 writes a letter by candlelight beside a sketch of a triangle with two angle bisectors drawn in red'],
-  s2E2: ['e2', 'Coloured wooden blocks stacked like a staircase on a sunny desk, with paper strips, a ruler and a notebook of rectangles'],
-  s2E3: ['e3', 'Two classmates in the school library: one writes a factorised expression on a mini whiteboard, the other holds up a padlock card beside a laptop login screen'],
-  s2E4: ['e4', 'A symmetrical paper cut-out pattern and a mirror on a classroom table, with number cards reading the same forwards and backwards'],
-  s2E5: ['e5', 'Orange and blue rectangular tiles fitted around a green square inside a wooden frame on a desk, with a pencil, a ruler and a notebook'],
+  s2E1: ['e1', 'A schoolmaster in 1840 writes a letter by candlelight, beside a sketch of a triangle with a line drawn from each of its two bottom corners to the opposite side'],
+  s2E2: ['e2', 'Cubes in four stacks on a sunny desk, like stairs going up: 1 teal, 2 yellow, 3 pink and 4 blue, beside a pencil and a notebook'],
+  s2E3: ['e3', 'In the school library, Aisyah works something out on paper while Arjun holds up a card with a padlock beside a laptop'],
+  s2E4: ['e4', 'A pink paper butterfly, a white paper snowflake, and a row of seven cards: teal, yellow, pink, blue, pink, yellow, teal'],
+  s2E5: ['e5', 'A long pink rectangle and a teal square cut from card, side by side on a wooden desk with a pencil and scissors'],
+  s2CZ: ['cz', 'Four Sec 2 classmates sit around a table in a garden near the MRT track and puzzle over a big triangle made of small coloured triangle tiles'],
 };
-for (const [ch, ids] of Object.entries(CHAPTER)) for (const id of ids) if (BANNER[ch] && RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${ch}.webp?v=2`, alt: BANNER[ch] };
-for (const [id, [f, alt]] of Object.entries(SCENE)) if (RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${f}.webp?v=2`, alt };
+for (const [ch, ids] of Object.entries(CHAPTER)) for (const id of ids) if (BANNER[ch] && RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${ch}.webp?v=3`, alt: BANNER[ch] };
+for (const [id, [f, alt]] of Object.entries(SCENE)) if (RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${f}.webp?v=3`, alt };
 
 // Keep each list in rising difficulty (stable), with the exam-style band last.
 const byLevel = list => list.map((q, i) => [q, i]).sort((a, b) => (!!a[0].exam - !!b[0].exam) || (a[0].level - b[0].level) || (a[1] - b[1])).map(x => x[0]);

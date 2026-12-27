@@ -7,7 +7,7 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { PARTS as S1_PARTS, UNITS as S1_UNITS } from './content/s1/catalog.js';
 import { PARTS as S2_PARTS, UNITS as S2_UNITS } from './content/s2/catalog.js';
 import { PARTS as S3_PARTS, UNITS as S3_UNITS } from './content/s3/catalog.js';
-import { TOPICS } from './content/index.js?v=20261227b';
+import { TOPICS } from './content/index.js?v=20261227c';
 import { FEATURED, THEMES } from './content/around.js?v=20261227a';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it whenever engine.js, store.js, marking.js, format.js or shophouse.js changes.

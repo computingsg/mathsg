@@ -268,6 +268,6 @@ Sec 3 follows the Sec 1 layout (question-type cards, worked master problems with
 
 ## 21. Pictures for Secondary 2 and Secondary 3 (December 2026)
 - Both levels came from the sister site `sgctmath`. Page ids and addresses after the `#` are the same on both sites; keep them that way, because other sites link to them.
-- **Drawn in the shophouse style (§17):** `img/s2/hero.webp` and `img/s3/hero.webp`.
-- **Still to redraw:** the other 27. They are the `sgctmath` pictures, recoloured towards jade and brightened, as a stand-in. When you replace one, keep the file name, raise the `?v=` on its `src`, and rewrite its description in `BANNER` or `SCENE` in the level's `index.js` to match the new picture.
-- `s2CZ` has no picture yet.
+- All pictures are in the shophouse style (§17): the two level pictures came from Canva, the other 28 from a local FLUX model.
+- **Exact maths is drawn by script, not by the model:** circles and the shapes inside them, the right-angled triangle, the turned triangle, the rocket's parabola, the equal-area rectangle and square, and the pentagon. When you redraw one, ask the model for an empty area and draw the shape on top.
+- When you replace a picture, keep the file name, raise the `?v=` on its `src`, and make its description in `BANNER` or `SCENE` (in the level's `index.js`) match what is drawn.
