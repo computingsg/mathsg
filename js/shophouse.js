@@ -8,6 +8,8 @@ export const HOUSE = {
   p5: { wall: '#fbc09d', deep: '#a5492a', trim: '#1f5f8c' },
   p6: { wall: '#cdbbe8', deep: '#6a4590', trim: '#0d7c6c' },
   s1: { wall: '#cfe0a6', deep: '#486e25', trim: '#b8385c' },
+  s2: { wall: '#f6aca0', deep: '#a23a3c', trim: '#0d7c6c' },
+  s3: { wall: '#b3c3ee', deep: '#3f519c', trim: '#8f5b00' },
   sg: { wall: '#ffffff', deep: '#0b6f61', trim: '#b8385c' },
 };
 
@@ -15,6 +17,7 @@ export const HOUSE = {
 const REPAINT = {
   '#0f9d94': '#0b6f61', '#ff6b5b': '#b8385c', '#7b61ff': '#1f5f8c', '#3dbb6b': '#486e25', '#4aa8ff': '#6a4590', '#f2a516': '#8f5b00',
   '#4b4fc9': '#1f5f8c', '#6a5acd': '#6a4590', '#5b41d9': '#6a4590', '#9a6cff': '#6a4590', '#e0564a': '#b8385c', '#b93a2b': '#a5492a',
+  '#2a8fd6': '#1f5f8c', '#1f74b5': '#1f5f8c', '#0b7f78': '#0b6f61', '#2f9e5a': '#486e25', '#c94a3f': '#a5492a', '#c94a40': '#a5492a', '#23304a': '#12383a',
 };
 export const repaint = c => REPAINT[String(c).toLowerCase()] || c;
 

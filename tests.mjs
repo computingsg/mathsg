@@ -71,6 +71,15 @@ pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answe
   [{ kind: 'pair', answer: [2, -1] }, '(2, −1)', true], [{ kind: 'pair', answer: [2, -1] }, '(-1, 2)', false],
   [{ kind: 'ineq', answer: 'm<2' }, '2>m', true], [{ kind: 'ineq', answer: 'm<2' }, 'm<=2', false], [{ kind: 'ineq', answer: '-1<=x<3' }, '-1 ≤ x < 3', true],
   [{ kind: 'expr', answer: '3x-4' }, '-(4-3x)', true], [{ kind: 'expr', answer: '3x-4', simplified: true }, '-(4-3x)', false], [{ kind: 'expr', answer: '3x-4' }, '3x+4', false]);
+// exact values, factorised answers, mixed numbers and thousands in every kind of box (Sec 2 and Sec 3)
+pc.push([{ kind: 'exact', answer: '2√6' }, '2sqrt6', true], [{ kind: 'exact', answer: '2√6' }, '√24', true], [{ kind: 'exact', answer: '2√6' }, '4.9', false], [{ kind: 'exact', answer: '2√6' }, '2x', false],
+  [{ kind: 'exact', answer: '2-√3' }, '2 − √3', true], [{ kind: 'exact', answer: '3π' }, '3pi', true], [{ kind: 'exact', answer: '3π' }, '3π cm²', true], [{ kind: 'exact', answer: '2√6' }, '2sqrt6 cm', true], [{ kind: 'exact', answer: '10' }, '2 5', false],
+  [{ kind: 'exact', answer: '10' }, '2,5', false], [{ kind: 'exact', answer: '7/4+√3' }, '1 3/4 + √3', true], [{ kind: 'exact', answer: '5/2' }, '10/4', false], [{ kind: 'set', answer: ['1+√2', '1-√2'] }, '1-sqrt2 or 1+sqrt2', true],
+  [{ kind: 'set', answer: [2, 5] }, '2,5', true], [{ kind: 'set', answer: [2026, 2027] }, '2,026 or 2,027', true], [{ kind: 'set', answer: [2, 500] }, '2,500', true], [{ kind: 'set', answer: [2500] }, '2,500', true],
+  [{ kind: 'pair', answer: ['√3', 1] }, '(sqrt3, 1)', true], [{ kind: 'pair', answer: ['11/4', '11/4'] }, '(2 3/4, 2 3/4)', true], [{ kind: 'pair', answer: [2, -1] }, '2 -1', true],
+  [{ kind: 'ineq', answer: 'k>-9/4' }, 'k > -2.25', true], [{ kind: 'ineq', answer: 'x<3/2' }, 'x < 1 1/2', true], [{ kind: 'ineq', answer: 'x<11/2' }, 'x < 1 1/2', false], [{ kind: 'ineq', answer: 'x>=3' }, 'x > = 3', true],
+  [{ kind: 'expr', answer: '3x/2' }, '1 1/2x', true], [{ kind: 'expr', answer: 'x/2' }, '1 1/2x', false], [{ kind: 'expr', answer: '(x+2)(x+3)', factored: true }, '(x+3)(x+2)', true],
+  [{ kind: 'expr', answer: '(x+2)(x+3)', factored: true }, 'x^2+5x+6', false], [{ kind: 'expr', answer: '(x+2)(x+3)', factored: true }, '(x^2+5x+6)', false], [{ answer: 5 }, '+5', true], [{ answer: -5 }, '- 5', true]);
 for (const [b, v, exp] of pc) if (checkBlank(b, v) !== exp) { bad++; console.log('PARSER FAIL', b, v); }
 // ----- marking: what is said about a wrong answer -----
 // [template, blanks, typed, expected kind, expected reason per box, words the feedback must have, words it must not have]
@@ -98,6 +107,9 @@ const marks = [
   ['{0} km/h', one(60), ['60 km / h'], '', '', '', ''], ['{0} km/h', one(60), ['60 h'], 'nearly', 'unit', 'km/h', ''], ['{0} hours', one(3), ['3 km/h'], 'nearly', 'unit', 'hours', ''], ['{0} minutes', one(3), ['3 min'], '', '', '', ''],
   ['{0} cm', one(300), ['3 m'], 'nearly', 'unit', 'cm', ''], ['{0} kg', one(80), ['80 kg'], '', '', '', ''], ['{0} pupils', one(20), ['20 pupils.'], '', '', '', ''], ['{0} pupils', one(20), ['20 apples'], 'entry', 'syntax', 'just the number', ''],
   ['{0}', [{ kind: 'expr', answer: '3x-4', simplified: true }], ['-(4-3x)'], 'nearly', 'brackets', 'brackets', ''],
+  ['{0}', [{ kind: 'expr', answer: '(x+2)(x+3)', factored: true }], ['x^2+5x+6'], 'nearly', 'product', 'factorised', ''],
+  ['{0} cm', [{ kind: 'exact', answer: '2√6' }], ['4.9'], 'nearly', 'approx', 'exact value', ''], ['{0} cm', [{ kind: 'exact', answer: '2√6' }], ['4.7'], 'value', 'value', '', 'exact value'],
+  ['{0} cm', [{ kind: 'exact', answer: '2√6' }], ['2√6 cm'], '', '', '', ''], ['{0} cm', [{ kind: 'exact', answer: '3π' }], ['3 pi kg'], 'nearly', 'unit', 'in <b>cm</b>', ''], ['{0} cm', [{ kind: 'exact', answer: '2√6' }], ['2y'], 'entry', 'syntax', 'example under', ''],
 ];
 for (const [template, blanks, typed, kind, whys, has, not] of marks) {
   const q = { type: 'blanks', template, blanks }, d = diagnose(q, typed), text = d.ok ? '' : feedback(q, typed, d);
@@ -108,7 +120,7 @@ for (const [template, blanks, typed, kind, whys, has, not] of marks) {
 for (const [tid, t] of Object.entries(TOPICS)) for (const q of [...(t.types || []).flatMap(x => x.practice || []), ...(t.practice || [])]) if (q.type === 'blanks') {
   const ctx = boxContext(q);
   q.blanks.forEach((b, i) => {
-    if (b.kind) return;
+    if (b.kind && b.kind !== 'exact') return;
     const a = answerText(b), u = ctx[i]?.unit, wrong = u === 'kg' ? 'cm' : 'kg';
     if (u && !checkBlank(b, u === '$' ? '$' + a : `${a} ${u}`, ctx[i])) fail(tid, q, `own unit ${u} refused`);
     if (checkBlank(b, `${a} ${wrong}`, ctx[i])) fail(tid, q, `${a} ${wrong} accepted`);

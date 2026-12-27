@@ -51,7 +51,7 @@ main{max-width:1080px;margin:0 auto;padding:38px clamp(12px,4vw,32px) 60px;outli
 .street-top{display:grid;grid-template-columns:1.15fr 1fr;gap:20px 44px;align-items:end}
 .street-hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.04;margin:0 0 12px;text-wrap:balance}
 .street-hero p{margin:0;font-size:18px;max-width:34em}
-.street{list-style:none;margin:0 calc(50% - 50vw);--h:calc(min(127px,(100vw - 24px)/8)*1.72);padding:70px max(12px,calc(50vw - 508px)) 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:linear-gradient(#f6d9c8 55%,#c98f7c 0) 0 calc(var(--h) + 55px)/100% calc(var(--h)*.07) no-repeat,url(../img/skyline.svg) 50% 14px/auto calc(var(--h) + 50px) repeat-x}
+.street{list-style:none;margin:0 calc(50% - 50vw);--h:calc(min(101.6px,(100vw - 24px)/10)*1.72);padding:70px max(12px,calc(50vw - 508px)) 0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));background:linear-gradient(#f6d9c8 55%,#c98f7c 0) 0 calc(var(--h) + 55px)/100% calc(var(--h)*.07) no-repeat,url(../img/skyline.svg) 50% 14px/auto calc(var(--h) + 50px) repeat-x}
 .street a{display:block;text-align:center;color:var(--ink);text-decoration:none;padding-bottom:14px;line-height:1.25}
 .street svg{display:block;width:100%;height:auto;transition:transform .18s ease-out;transform-origin:50% 100%}
 .street a:hover>svg,.street a:focus-visible>svg{transform:scale(1.035)}
@@ -62,7 +62,7 @@ main{max-width:1080px;margin:0 auto;padding:38px clamp(12px,4vw,32px) 60px;outli
 .street-hero{background:linear-gradient(#ffe9b3 0 calc(100% - 72px),#fff 0)}
 @media (max-width:900px){.street b{font-size:15px;white-space:nowrap}.street span{font-size:13px}}
 @media (max-width:760px){.street-in{display:flex;flex-direction:column}.street-top{display:contents}
-  .street{--h:calc((100vw - 24px)/4*1.72);grid-template-columns:repeat(4,minmax(0,1fr));padding-top:52px;row-gap:14px;
+  .street{--h:calc((100vw - 24px)/5*1.72);grid-template-columns:repeat(5,minmax(0,1fr));padding-top:52px;row-gap:14px;
     background:url(../img/skyline.svg) 50% 8px/auto calc(var(--h) + 38px) repeat-x}
   .street-hero{background:#ffe9b3}.street-hero .picker{order:3;margin:10px 0 24px}}
 
@@ -451,3 +451,12 @@ input.blank.wide{width:12em}
 @media (max-width:560px){.q-art:has(>table),.q-prompt:has(>table){overflow-x:auto}}
 .part-head>div{min-width:0;overflow-wrap:break-word}
 @media (max-width:350px){.part-head{flex-wrap:wrap}}
+
+/* Pictures as answer choices (Sec 3) */
+.opts-pics{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:10px}
+.opts-pics figure{margin:0;text-align:center}
+.opts-pics figcaption{font-weight:800}
+.opts-pics svg{width:150px;height:auto;display:block}
+.opt svg{width:100%;max-width:150px;height:auto;display:block}
+.opts>.opt{min-width:0}
+.opt:has(svg)>span:last-child{min-width:0;flex:1}

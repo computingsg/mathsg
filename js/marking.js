@@ -1,6 +1,6 @@
 // Marking: pure functions, no page needed (tests.mjs uses the same ones).
 // diagnose() says what is wrong with each answer box; feedback() turns that into words for the pupil.
-import { parseNum, sameNum, norm, parseSet, sameSet, parsePair, parseIneq, sameIneq, showIneq, parseExpr, sameExpr } from './format.js';
+import { parseNum, parseVal, sameNum, norm, parseSet, sameSet, parsePair, parseIneq, sameIneq, showIneq, parseExpr, sameExpr } from './format.js?v=20261227a';
 import { splitUnit, boxContext, unitClash, showUnit } from './units.js';
 
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
@@ -14,7 +14,7 @@ export function answerText(b) {
   if (b.reveal) return b.reveal;
   if (b.kind === 'set') return [].concat(b.answer).map(a => String(niceNumber(a))).join(' or ');
   if (b.kind === 'pair') return `(${b.answer[0]}, ${b.answer[1]})`;
-  if (b.kind === 'ineq' || b.kind === 'expr') return [].concat(b.answer)[0];
+  if (b.kind === 'ineq' || b.kind === 'expr' || b.kind === 'exact') return [].concat(b.answer)[0];
   return niceNumber([].concat(b.answer)[0]);
 }
 // A stored value such as -4/3 is a long decimal in JavaScript. Print it as the fraction it came from.
@@ -27,11 +27,31 @@ export function answerShow(b) {
   const t = String(answerText(b));
   if (b.show) return b.show;
   if (b.kind === 'ineq') return showIneq(parseIneq(t));
+  if (b.kind === 'exact') return t.replace(/sqrt/g, '√').replace(/pi/g, 'π').replace(/-/g, '−').replace(/\*/g, '×');
   return t.replace(/-/g, '−').replace(/\*/g, '×');
 }
 
-const num = a => (typeof a === 'number' ? a : parseNum(a));
+const num = a => (typeof a === 'number' ? a : parseVal(a));
+// "2√6 cm" or "3π cm²" -> { num: '2√6', unit: 'cm' }. splitUnit() reads plain numbers only: it would take π for a word.
+function splitExact(raw) {
+  const s = String(raw ?? '').trim().replace(/pi/gi, 'π');
+  const m = s.match(/^(.*?[\dπ)])\s*([a-z°%][a-z°%/.\s]*[²³23]?)$/i), unit = m && splitUnit('1 ' + m[2]).unit;
+  return unit ? { num: m[1], unit, word: '' } : { num: s, unit: '', word: '' };
+}
+// A rounded decimal ("4.9") where the exact value (2√6) is asked for.
+const rounded = (typed, a) => { const m = typed.trim().match(/^[-−]?\d*\.(\d+)$/); return !!m && Math.abs(parseNum(typed) - a) <= 0.5 * 10 ** -m[1].length + 1e-12; };
+// A factorised answer must be a product: once every bracket is removed, no + or − is left (a leading minus is fine).
+function isProduct(v) {
+  let t = v.replace(/\s+/g, '').replace(/−/g, '-'), prev;
+  // Unwrap brackets that enclose the whole answer, so (x^2+5x+6) is not taken for a product.
+  const wraps = s => { if (s[0] !== '(' || s.at(-1) !== ')') return false; let d = 0; for (let i = 0; i < s.length; i++) { d += s[i] === '(' ? 1 : s[i] === ')' ? -1 : 0; if (d === 0 && i < s.length - 1) return false; } return true; };
+  while (wraps(t)) t = t.slice(1, -1);
+  const open = t;
+  do { prev = t; t = t.replace(/\([^()]*\)/g, '#'); } while (t !== prev);
+  return /\(/.test(open) && !/[+-]/.test(t.replace(/^-/, '').replace(/\^-/g, '^'));
+}
 // One box. why: '' right · 'value' wrong value · 'form' equal but not simplest · 'brackets' equal but not expanded
+//               'product' equal but not factorised · 'approx' a rounded decimal where the exact value is asked for
 //               'unit' contradicts the unit asked for · 'zero' denominator 0 · 'syntax' cannot be read
 export function diagnoseBlank(b, val, box) {
   const answers = [].concat(b.answer);
@@ -44,14 +64,24 @@ export function diagnoseBlank(b, val, box) {
   if (b.kind === 'expr') {
     if (!parseExpr(val)) return 'syntax';
     if (!answers.some(a => sameExpr(String(val), String(a)))) return 'value';
+    if (b.factored && !isProduct(String(val))) return 'product';
     return b.simplified && /[()]/.test(String(val)) ? 'brackets' : '';
   }
   if (/\/\s*0+(?:\.0*)?(?!\.?\d)/.test(String(val))) return 'zero';
+  // exact: a number that may be typed with surds or π (2√3, 2sqrt3, 3pi, (1+√5)/2); no other letters
+  if (b.kind === 'exact') {
+    const typed = splitExact(val), v = parseVal(typed.num);
+    if (!isFinite(v)) return 'syntax';
+    if (unitClash(typed, box)) return 'unit';
+    if (answers.some(a => sameNum(v, num(a)))) return /^[-−]?\s*[\d\s]+\/\s*\d+$/.test(typed.num) && notSimplest(typed.num) ? 'form' : '';
+    return answers.some(a => /[√π]|sqrt|pi/.test(String(a)) && rounded(typed.num, num(a))) ? 'approx' : 'value';
+  }
   if (b.kind === 'set') {
-    const v = parseSet(val);
+    // "2,026 or 2,027": a comma may separate two answers or mark the thousands, so try both readings
+    const want = answers.map(num), v = [val, String(val).replace(/(?<![\d.,])[1-9]\d{0,2}(?:,\d{3})+(?![\d,])/g, m => m.replace(/,/g, ''))].map(parseSet).find((x, i) => x && (i || sameSet(x, want)));
     if (!v) return 'syntax';
     if (String(val).split(/,|;|\bor\b|\band\b/).some(p => unitClash(splitUnit(p), box) === 'unit')) return 'unit';
-    return sameSet(v, answers.map(num)) ? '' : 'value';
+    return sameSet(v, want) ? '' : 'value';
   }
   const typed = splitUnit(val), v = parseNum(typed.num), clash = unitClash(typed, box);
   if (!isFinite(v) || clash === 'word') return 'syntax';
@@ -91,6 +121,8 @@ export const SAY = {
   form: ['Your fraction has the right value, but it is not in its <b>simplest form</b>. Divide the numerator and the denominator by a common factor, then check again.', '{box} has the right value, but it is not in its <b>simplest form</b>.'],
   equal: ['Your fraction is equal to the answer, but the question asks for it in another form. Read the question again.', '{box} is equal to the answer, but the question asks for another form.'],
   brackets: ['Your expression is equal to the answer, but it still has brackets. Expand and simplify it.', '{box} is equal to the answer, but it still has brackets.'],
+  product: ['Your expression is equal to the answer, but it is not <b>factorised</b> yet. Write it as a product.', '{box} is equal to the answer, but it is not <b>factorised</b> yet. Write it as a product.'],
+  approx: ['That is a rounded decimal. Give the <b>exact value</b>, with a square root or π.', '{box} is a rounded decimal. Give the <b>exact value</b>, with a square root or π.'],
   unit: ['Check the <b>unit</b>. This answer is in <b>{unit}</b>.', 'Check the <b>unit</b> of {box}. It is in <b>{unit}</b>.'],
   noUnit: ['Check the <b>unit</b>. This answer does not use the one you typed.', 'Check the <b>unit</b> of {box}. It does not use the one you typed.'],
   zero: ['The denominator cannot be <b>0</b>: nothing can be shared into zero equal parts.', '{box}: the denominator cannot be <b>0</b>, because nothing can be shared into zero equal parts.'],

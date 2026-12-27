@@ -28,7 +28,7 @@ export function parseNum(raw) {
   let s = String(raw).trim().toLowerCase()
     .replace(/\$/g, '').replace(/(?<![\d.,])\d{1,3}(?:,\s?\d{3})+(?![\d,])/g, m => m.replace(/[,\s]/g, '')) // commas count only as thousands separators: "2,5" is not 25
     .replace(/(\d) (?=\d{3}\b)/g, '$1').replace(/\s*(km\/h|m\/s|cm²|m²|cm2|m2|hours?|hrs?|seconds?|secs?|pages?|cents?|¢|cm|m|km|kg|g|l|ml|years?|min|mins|minutes|s|h|°|degrees?)$/, '')
-    .replace(/[−–]/g, '-').replace(/÷/g, '/').trim();
+    .replace(/[−–]/g, '-').replace(/÷/g, '/').trim().replace(/^([-+])\s+/, '$1').replace(/^\+/, '');
   if (s === '') return NaN;
   let m = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
   if (m) { const w = +m[1], n = +m[2], d = +m[3]; if (!d) return NaN; return w < 0 ? w - n / d : w + n / d; }
@@ -46,12 +46,19 @@ export const norm = s => String(s ?? '').trim().toLowerCase().replace(/\s+/g, ''
 // ---------- Secondary answer kinds ----------
 const clean = s => String(s ?? '').trim().replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/≤|＜=|=</g, '<=').replace(/≥|=>/g, '>=').replace(/＜/g, '<').replace(/＞/g, '>').replace(/，/g, ',');
 
-// Several values: "3 or 5", "5, 3", "x = 3 or x = 5". Order does not matter.
+// A number, or an exact value typed with surds and π ("2√3", "2sqrt3", "(1+√5)/2", "3pi"); NaN otherwise.
+export function parseVal(raw) {
+  const n = parseNum(raw); if (isFinite(n)) return n;
+  const f = parseExpr(raw); if (!f || f.vars.size) return NaN;
+  const v = f({}); return isFinite(v) ? v : NaN;
+}
+
+// Several values: "3 or 5", "5, 3", "x = 3 or x = 5", "1+√2 or 1-√2". Order does not matter.
 export function parseSet(raw) {
   const s = clean(raw).toLowerCase().replace(/\b[a-z]\s*=\s*/g, '');
   if (!s) return null;
   const parts = s.split(/\s*(?:,|;|\bor\b|\band\b)\s*/).filter(Boolean);
-  const v = parts.map(parseNum);
+  const v = parts.map(parseVal);
   return v.some(x => !isFinite(x)) ? null : v.sort((a, b) => a - b);
 }
 export function sameSet(a, b) {
@@ -60,20 +67,22 @@ export function sameSet(a, b) {
   return x.every((v, i) => sameNum(v, y[i]));
 }
 
-// Ordered pair / coordinates: "(2, -1)", "2,-1", "x=2, y=-1".
+// Ordered pair / coordinates: "(2, -1)", "2,-1", "x=2, y=-1", "(2 3/4, 1 1/2)".
 export function parsePair(raw) {
   const s = clean(raw).toLowerCase().replace(/[()（）\[\]]/g, '').replace(/\b[a-z]\s*=\s*/g, '');
-  const parts = s.split(/\s*[,;]\s*|\s+and\s+|\s+/).filter(Boolean);
+  // Split at spaces only when there is no comma, so the space inside a mixed number is safe.
+  const parts = s.split(/[,;]/.test(s) ? /\s*[,;]\s*/ : /\s+and\s+|\s+/).filter(Boolean);
   if (parts.length !== 2) return null;
-  const v = parts.map(parseNum);
+  const v = parts.map(parseVal);
   return v.every(isFinite) ? v : null;
 }
 
 // Inequality or range in one letter: "m<2", "2>m", "-1<=x<3", "x >= -3/2".
 // Returns { v, lo, loIn, hi, hiIn } with ±Infinity for open ends.
 export function parseIneq(raw) {
-  const s = clean(raw).replace(/\s+/g, '');
-  const toks = s.split(/(<=|>=|<|>)/).filter(x => x !== '');
+  // Keep the space inside a mixed number: "x < 1 1/2" must not turn into x < 11/2.
+  const s = clean(raw).replace(/([<>])\s+=/g, '$1=');
+  const toks = s.split(/(<=|>=|<|>)/).map(x => x.trim()).filter(x => x !== '');
   if (toks.length !== 3 && toks.length !== 5) return null;
   const vi = toks.findIndex((t, i) => i % 2 === 0 && /^[a-zA-Z]$/.test(t));
   if (vi < 0) return null;
@@ -82,7 +91,7 @@ export function parseIneq(raw) {
     let [L, op, R] = [toks[i - 1], toks[i], toks[i + 1]];
     if (i + 1 === vi) { [L, R] = [R, L]; op = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' }[op]; } // number op var -> var op' number
     else if (i - 1 !== vi) return null;
-    const n = parseNum(R); if (!isFinite(n)) return null;
+    const n = parseVal(R); if (!isFinite(n)) return null;
     if (op[0] === '<') { r.hi = n; r.hiIn = op === '<='; } else { r.lo = n; r.loIn = op === '>='; }
   }
   if (toks.length === 5 && vi !== 2) return null;
@@ -94,7 +103,10 @@ export function sameIneq(a, b) {
   return eq(a.lo, b.lo) && eq(a.hi, b.hi) && (a.lo === -Infinity || a.loIn === b.loIn) && (a.hi === Infinity || a.hiIn === b.hiIn);
 }
 export function showIneq(r) {
-  const n = x => String(x).replace('-', '−');
+  const n = x => {
+    if (String(x).length > 8) for (let d = 2; d <= 12; d++) if (Math.abs(x * d - Math.round(x * d)) < 1e-9) return `${Math.round(x * d)}/${d}`.replace('-', '−');
+    return String(x).replace('-', '−');
+  };
   if (r.lo > -Infinity && r.hi < Infinity) return `${n(r.lo)} ${r.loIn ? '≤' : '&lt;'} ${r.v} ${r.hiIn ? '≤' : '&lt;'} ${n(r.hi)}`;
   if (r.lo > -Infinity) return `${r.v} ${r.loIn ? '≥' : '&gt;'} ${n(r.lo)}`;
   return `${r.v} ${r.hiIn ? '≤' : '&lt;'} ${n(r.hi)}`;
@@ -103,9 +115,11 @@ export function showIneq(r) {
 // Algebraic expression → function of its letters, or null. Supports + − × ÷ ^ ( ), implicit
 // multiplication (3x, 2(x+1), ab), decimals and fractions like 1/2.
 export function parseExpr(raw) {
-  const s = clean(raw).replace(/²/g, '^2').replace(/³/g, '^3').replace(/sqrt/gi, '√').replace(/cbrt/gi, '∛').replace(/π|pi/gi, 'π');
+  const s = clean(raw).replace(/²/g, '^2').replace(/³/g, '^3').replace(/sqrt/gi, '√').replace(/cbrt/gi, '∛').replace(/π|pi/gi, 'π')
+    .replace(/(^|[^\d.a-zA-Zπ√∛^/])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '$1($2+$3/$4)'); // mixed number: "1 3/4" is 1 + 3/4, not 1 × 3/4
   const toks = s.match(/\d*\.?\d+|[a-zA-Zπ√∛]|[-+*/^()]|\S/g) || [];
   if (!toks.length || toks.some(t => !/^(\d*\.?\d+|[a-zA-Zπ√∛]|[-+*/^()])$/.test(t))) return null;
+  if (toks.some((t, k) => k && /\d$/.test(t) && /\d$/.test(toks[k - 1]))) return null; // "2 5" is not 2 × 5
   let i = 0;
   const peek = () => toks[i], take = () => toks[i++];
   const vars = new Set();

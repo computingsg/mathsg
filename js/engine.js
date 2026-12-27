@@ -1,6 +1,6 @@
 import { fmt } from './format.js';
 import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261224e';
-import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js';
+import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js?v=20261227a';
 import { boxContext, showUnit } from './units.js';
 import { leoFace } from './art.js';
 
@@ -114,7 +114,7 @@ export function renderQuestion(q, n, topicId, onChange) {
     body.append(h('textarea', { class: 'proof-box', rows: '5', 'aria-label': `Question ${n}: write your working or proof here`, placeholder: q.placeholder || 'Write your argument here first. Then reveal the model answer and tick off what you covered.' }));
   } else if (q.type === 'blanks') {
     body.append(h('div', { class: 'blanks' }, renderTemplate(q.template, q.blanks, n)));
-    const HELP = { set: 'For more than one answer, type them all, e.g. <code>3 or -5</code>.', pair: 'Type a pair like <code>(2, -1)</code>.', ineq: 'Type an inequality like <code>m &lt; 2</code> or <code>-1 &lt;= x &lt; 3</code> (use &lt;= for ≤).', expr: 'Type an expression like <code>3x - 4</code> or <code>a^2 + 2ab</code>.' };
+    const HELP = { exact: 'Type square roots and π like <code>2√3</code>, <code>2sqrt3</code>, <code>(1+sqrt5)/2</code> or <code>3pi</code>.', set: 'For more than one answer, type them all, e.g. <code>3 or -5</code>.', pair: 'Type a pair like <code>(2, -1)</code>.', ineq: 'Type an inequality like <code>m &lt; 2</code> or <code>-1 &lt;= x &lt; 3</code> (use &lt;= for ≤).', expr: 'Type an expression like <code>3x - 4</code> or <code>a^2 + 2ab</code>.' };
     const kinds = [...new Set(q.blanks.map(b => b.kind).filter(k => HELP[k]))];
     if (kinds.length) body.append(h('p', { class: 'q-sub fmt-help' }, '<small>' + kinds.map(k => HELP[k]).join(' ') + '</small>'));
     body.querySelectorAll('.blank').forEach(i => {
@@ -193,7 +193,7 @@ export function renderQuestion(q, n, topicId, onChange) {
     if (q.type === 'compare') body.querySelectorAll('.cmp-row').forEach((row, i) => row.querySelectorAll('.cmp-btn').forEach(b => { b.disabled = true; if (b.dataset.sym === q.pairs[i][2]) { b.classList.add('right'); b.classList.remove('wrong'); } }));
     if (q.type === 'blanks') { const d = diagnose(q, readResp()); body.querySelectorAll('.blank').forEach(i => {
       const b = q.blanks[i.dataset.i];
-      if (d.whys[i.dataset.i]) { i.value = String(answerText(b)).replace(/<=/g, '≤').replace(/>=/g, '≥'); i.classList.remove('bad'); i.classList.add('ok'); i.style.fontStyle = 'italic'; }
+      if (d.whys[i.dataset.i]) { i.value = String(answerText(b)).replace(/<=/g, '≤').replace(/>=/g, '≥').replace(/sqrt/g, '√'); i.classList.remove('bad'); i.classList.add('ok'); i.style.fontStyle = 'italic'; if (i.scrollWidth > i.clientWidth) i.style.width = `min(100%, ${i.value.length + 2}ch)`; }
       else i.classList.add('ok');
       i.readOnly = true; i.removeAttribute('aria-invalid');
     }); }
@@ -242,7 +242,7 @@ export function renderQuestion(q, n, topicId, onChange) {
     fb.className = 'feedback'; fb.innerHTML = '';
     if (q.type === 'mcq') { resp.clear(); body.querySelectorAll('.opt').forEach(x => { x.disabled = false; x.className = 'opt' + (Array.isArray(q.answer) ? ' multi' : ''); }); }
     if (q.type === 'compare') { resp = q.pairs.map(() => null); body.querySelectorAll('.cmp-btn').forEach(b => { b.disabled = false; b.className = 'cmp-btn'; }); }
-    if (q.type === 'blanks') body.querySelectorAll('.blank').forEach(i => { i.value = ''; i.readOnly = false; i.className = i.className.replace(/\b(ok|bad)\b/g, '').trim(); i.style.fontStyle = ''; i.removeAttribute('aria-invalid'); });
+    if (q.type === 'blanks') body.querySelectorAll('.blank').forEach(i => { i.value = ''; i.readOnly = false; i.className = i.className.replace(/\b(ok|bad)\b/g, '').trim(); i.style.fontStyle = i.style.width = ''; i.removeAttribute('aria-invalid'); });
     el.classList.remove('correct', 'revealed');
   }
   function tag() {

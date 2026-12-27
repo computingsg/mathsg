@@ -221,6 +221,7 @@ Each country site has its own look. This one is **a street of Singapore shophous
 - **Units:** the engine reads the unit from the text beside the box: `{0} cm`, `${0}`. A bare number or that unit is accepted, any other unit is not. If the unit is not printed beside the box, set `unit: 'cm'` on the blank.
 - **Labels:** a screen reader hears the question number, the blank's `label` (or the words before the box) and the unit. Give a blank a `label` when the words before it do not name the quantity.
 - **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
+- **Exact, factorised and rounded answers (Sec 2 and Sec 3):** `kind: 'exact'` takes surds and π; `factored: true` on an `expr` blank wants a product. See §19 and §20.
 - **After changing `engine.js` or `store.js`:** change the `?v=` date in the imports at the top of `app.js` and `engine.js` and in `index.html`, or returning visitors may get a mix of old and new files.
 
 ## 17b. Lesson pages: section links, sessions and data tables (December 2026)
@@ -242,3 +243,31 @@ A page on its own that links to the home pages of all 11 country sites. It does 
 - **Map:** drawn from Natural Earth 1:50m data (public domain).
 - **Changing a picture:** keep the file name and raise its `?v=` number. Canva source: design DAHedYftqlQ (page 1 is the fleet, then the countries in page order).
 - The `name-*.woff2` fonts hold only the letters of each language's own name. New words in those scripts need a new subset.
+
+## 19. Secondary 2 (added 2026-12-27)
+Sec 2 follows the order of a Sec 2 problem-solving workbook (8 chapters: triangles, isosceles triangles, factorising, symmetry, data, inequalities, Pythagoras, coordinates), with the same layout as Sec 1: question types with a worked master, "Your turn" practice, Topic Practice and an Exam Style band. All questions and stories are original and set in Singapore.
+- **Files.** `js/content/s2/catalog.js` lists every page of the course (`s2tNN` topics, `s2MN` method pages, `s2EN` investigations, `s2CZ` challenge set) with its chapter; pages are filled in chapter by chapter (`ch1a.js`, `ch1b.js` …) and merged in `js/content/s2/index.js`, which also maps the AI pictures (`BANNER`, `CHAPTER`, `SCENE`).
+- **Diagrams.** `js/content/s2/draw.js` re-exports the Sec 1 helpers and adds `geo()`, a labelled geometry figure built from named points (segments, dashed helper lines, shading, right-angle marks, equal-length ticks, angle arcs, length labels). Build every figure from coordinates that actually satisfy the question's numbers (use `meet`, `foot`, `lerp`, `triSSS`), so the picture is never misleading. Point names with subscripts or primes (`'D₂'`, `"C′"`) must be quoted keys.
+- **Syllabus tags.** Set `beyond` on any page outside the MOE G3 Sec 2 syllabus: `'Sec 2 enrichment'` (uses only Sec 1–2 facts but goes further), `'Sec 3 topic'` (for example the congruence tests), `'Beyond Sec 2'` (not in the O-level syllabus, such as the triangle side rule as a topic of its own). Say why in the adult note's "Syllabus link".
+- **Engagement (§14).** Every topic page opens with a `hook` set in a 13–15-year-old's life (CCA, D&T, Eco Club, Scouts, class funds); `hook.build` is optional, and a page without it can use `hook.after` for the short explanation after the explorer. Every master has a `try`, and each page has at least one explorer. Method pages (`s2MN`) use `lead` and `label` like Sec 1 and do not need a hook.
+- **21CC (§15).** `w1` and `w2` sit inline in each page's Topic Practice. Chapter 1 uses error, explain, compare, team, world, create and check; `data` comes in with the statistics chapter.
+- **Coordinate grids.** `js/content/s2/plane.js` exports `plane()` for Chapter 8: a grid with axes, function graphs (`lines: [{ f, from, to, label, at, dx, dy, dash }]`), `polys` and labelled `pts`.
+- **Proofs.** Proof questions are self-check reveals (`type: 'proof'` with a 3–4 point `checklist`). The verify script tests the claim numerically on many random figures, then marks the id as seen.
+- **Factorised answers.** An `expr` blank with `factored: true` accepts only a product (no + or − left outside brackets), so an expanded form gets "not factorised yet" and does not use up a try. Verifiers compare it with sympy's complete factorisation.
+- **Checks.** `tools/verify/s2/ch1.py` (one script per chapter) rebuilds each figure from coordinates and measures the answer; run it with `node tests.mjs`.
+
+## 20. Secondary 3 (added 2026-12-27)
+Sec 3 follows the Sec 1 layout (question-type cards, worked master problems with a "why" column, follow-ups, Topic Practice ending in Exam Style, self-check proofs), and every topic also uses §14 (opening puzzle, try it first, explorers) and §15 (`w1`/`w2` tasks written inline, plus the 21CC sentence in `adult`).
+- **Files:** `js/content/s3/` (`catalog.js`, `index.js`, `draw.js`, one file per topic such as `ch1a.js`) and `tools/verify/s3/` (`dump.mjs`, `common.py`, one script per chapter such as `ch1.py`). Images go in `img/s3/`. Ids use the `s3` prefix (`s3t01`–`s3t25`, `s3M1`–`s3M6`, `s3E1`–`s3E5`, `s3CZ`). Home is `#/s3`.
+- **Pupils' age:** 14–15. Contexts from their lives: CCAs, Open House, class chats, school carnivals and fairs, the Green Club and the residents' committee, phone screens and data, fitness challenges. No adult-only settings.
+- **Syllabus tags** (`beyond`), against the MOE 2020 O-level Mathematics syllabus: `A-Math topic` (discriminant, sum and product of roots, quadratic inequalities), `Sec 4 topic`, or `Beyond O-level` (rotation models, Fermat point, two circles, hidden circles). Say in `adult` exactly where the topic sits.
+- **Exact answers:** a blank with `kind: 'exact'` accepts surds and π (`2√6`, `2sqrt6`, `√24`, `3pi`, `(1+sqrt5)/2`) and checks the value. `set`, `pair` and `ineq` blanks accept the same exact values. A rounded decimal such as `4.9` gets "give the exact value" and does not use up a try. Store the answer in its neatest form (`'2√6'`, `'2-√3'`).
+- **`s3/draw.js`:** `geo()` (the Sec 2 named-point figure helper) with `circles: [{ c: 'O', r | through: 'A', dash, fill }]` and a `pad` option, and `plane()` for coordinate planes with function graphs (`curves: [{ f, from, to, label }]`, `pts`, `segs`, `polys`, dashed `lines`, and `drag: { min, max }` so an explorer can be dragged along the x-axis). Text inside an SVG cannot use `<i>`: use `<tspan font-style="italic">`.
+- **Checks:** `node tests.mjs`, then `python3 tools/verify/s3/chN.py` for each chapter (needs sympy; run with `PYTHONDONTWRITEBYTECODE=1`). Every try, hook and practice answer is recomputed independently; ranges are checked as sympy sets with `chk_ineq`.
+- **Pictures as choices:** an `mcq` option may be an SVG string (laid out by `.opt svg`); for a picture set inside a prompt, wrap `<figure>`s in `<div class="opts-pics">` and answer with a `text` blank. Check new pages at 390 px wide: nothing may push the page wider.
+
+## 21. Pictures for Secondary 2 and Secondary 3 (December 2026)
+- Both levels came from the sister site `sgctmath`. Page ids and addresses after the `#` are the same on both sites; keep them that way, because other sites link to them.
+- **Drawn in the shophouse style (§17):** `img/s2/hero.webp` and `img/s3/hero.webp`.
+- **Still to redraw:** the other 27. They are the `sgctmath` pictures, recoloured towards jade and brightened, as a stand-in. When you replace one, keep the file name, add `?v=2` to its `src`, and rewrite its description in `BANNER` or `SCENE` in the level's `index.js` to match the new picture.
+- `s2CZ` has no picture yet.

@@ -5,22 +5,24 @@ import { PARTS as P3_PARTS, UNITS as P3_UNITS } from './content/p3/catalog.js';
 import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { PARTS as S1_PARTS, UNITS as S1_UNITS } from './content/s1/catalog.js';
-import { TOPICS } from './content/index.js?v=20261224e';
-import { FEATURED, THEMES } from './content/around.js';
+import { PARTS as S2_PARTS, UNITS as S2_UNITS } from './content/s2/catalog.js';
+import { PARTS as S3_PARTS, UNITS as S3_UNITS } from './content/s3/catalog.js';
+import { TOPICS } from './content/index.js?v=20261227a';
+import { FEATURED, THEMES } from './content/around.js?v=20261227a';
 import { fmt } from './format.js';
-// The ?v= makes returning visitors load a matching set of files. Change it whenever engine.js or store.js changes.
-import { renderQuestion, renderTemplate, checkBlank } from './engine.js?v=20261224e';
+// The ?v= makes returning visitors load a matching set of files. Change it whenever engine.js, store.js, marking.js, format.js or shophouse.js changes.
+import { renderQuestion, renderTemplate, checkBlank } from './engine.js?v=20261227a';
 import { boxContext } from './units.js';
-import { mountExplorer } from './explorer.js';
+import { mountExplorer } from './explorer.js?v=20261227a';
 import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224e';
 import { sectionNav, clearSectionNav } from './lesson.js?v=20261224e';
 import * as A from './art.js';
-import { HOUSE, repaint, shophouse } from './shophouse.js';
+import { HOUSE, repaint, shophouse } from './shophouse.js?v=20261227a';
 
 const main = document.getElementById('main');
 document.getElementById('brandLogo').innerHTML = A.leoFace('happy');
 
-// Levels: #/ is the all-levels index; each level has its own home (#/p1 … #/p6, #/s1). Topic links (#/t/id) work from anywhere.
+// Levels: #/ is the all-levels index; each level has its own home (#/p1 … #/p6, #/s1 … #/s3). Topic links (#/t/id) work from anywhere.
 const LEVELS = {
   p1: { key: 'p1', label: 'Primary 1', home: '#/p1', parts: P1_PARTS, units: P1_UNITS },
   p2: { key: 'p2', label: 'Primary 2', home: '#/p2', parts: P2_PARTS, units: P2_UNITS },
@@ -29,18 +31,21 @@ const LEVELS = {
   p5: { key: 'p5', label: 'Primary 5', home: '#/p5', parts: P5_PARTS, units: P5_UNITS },
   p6: { key: 'p6', label: 'Primary 6', home: '#/p6', parts: P6_PARTS, units: P6_UNITS },
   s1: { key: 's1', label: 'Secondary 1', home: '#/s1', parts: S1_PARTS, units: S1_UNITS, sec: true },
+  s2: { key: 's2', label: 'Secondary 2', home: '#/s2', parts: S2_PARTS, units: S2_UNITS, sec: true },
+  s3: { key: 's3', label: 'Secondary 3', home: '#/s3', parts: S3_PARTS, units: S3_UNITS, sec: true },
 };
 for (const L of Object.values(LEVELS)) [...L.units, ...L.parts].forEach(x => { x.color = repaint(x.color); });
+const shortName = L => (L.sec ? 'Sec ' + L.key[1] : L.key.toUpperCase());
 const allTopics = Object.values(LEVELS).flatMap(L => L.units.flatMap(u => u.topics.map(t => ({ ...t, unit: u, level: L.key }))));
 let current = LEVELS.p4;
 function setLevel(L) {
   current = L;
-  document.querySelector('.brand-text small').textContent = L ? L.label : 'P1 to Sec 1';
+  document.querySelector('.brand-text small').textContent = L ? L.label : 'P1 to Sec 3';
   document.querySelector('.topnav a').setAttribute('href', '#/');
   document.body.dataset.level = L ? L.key : 'all';
 }
 const levelSwitch = () => `<nav class="level-switch" aria-label="Choose a level">${Object.values(LEVELS).map(L =>
-  `<a href="${L.home}" class="${L === current ? 'on' : ''}" ${L === current ? 'aria-current="page"' : ''}>${L.label}</a>`).join('')}<a href="#/">All levels</a></nav>`;
+  `<a href="${L.home}" class="${L === current ? 'on' : ''}" ${L === current ? 'aria-current="page"' : ''}>${L.sec ? shortName(L) : L.label}</a>`).join('')}<a href="#/">All levels</a></nav>`;
 const starStr = n => `${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span>`;
 
 function route() {
@@ -50,13 +55,7 @@ function route() {
   if (page === 't' && arg) { const m = allTopics.find(x => x.id === arg); if (m) setLevel(LEVELS[m.level]); renderTopic(arg); }
   else if (page === 'progress') renderProgress();
   else if (page === 'about') renderAbout();
-  else if (page === 'p1') { setLevel(LEVELS.p1); renderHome(); }
-  else if (page === 'p2') { setLevel(LEVELS.p2); renderHome(); }
-  else if (page === 'p3') { setLevel(LEVELS.p3); renderHome(); }
-  else if (page === 'p5') { setLevel(LEVELS.p5); renderHome(); }
-  else if (page === 'p6') { setLevel(LEVELS.p6); renderHome(); }
-  else if (page === 's1') { setLevel(LEVELS.s1); renderHome(); }
-  else if (page === 'p4') { setLevel(LEVELS.p4); renderHome(); }
+  else if (Object.hasOwn(LEVELS, page || '')) { setLevel(LEVELS[page]); renderHome(); }
   else if (page === 'sg') { setLevel(null); renderAround(); }
   else { setLevel(null); renderIndex(); }
   const here = page === 'progress' || page === 'about' ? '#/' + page : (page === 't' ? null : '#/');
@@ -95,19 +94,19 @@ function renderAround() {
   const n = THEMES.reduce((s, th) => s + th.topics.filter(([id]) => sgReady(id)).length, 0);
   main.innerHTML = `
   <div class="crumbs"><a href="#/">All levels</a> › Maths around Singapore</div>
-  <div class="sg-intro"><h1>Maths around Singapore</h1><p>${n} pages from Primary 1 to Secondary 1 about food, festivals, games and places you may know. Pick something you like. It is fine to try a page from another level.</p></div>
+  <div class="sg-intro"><h1>Maths around Singapore</h1><p>${n} pages from Primary 1 to Secondary 3 about food, festivals, games and places you may know. Pick something you like. It is fine to try a page from another level.</p></div>
   ${THEMES.map(th => `<section class="sg-theme"><h2 style="color:${repaint(th.color)}"><span aria-hidden="true">${th.icon}</span> ${th.title}</h2>
     <ul class="sg-grid">${th.topics.filter(([id]) => sgReady(id)).map(([id]) => sgCard(id, 'h3')).join('')}</ul></section>`).join('')}
   <div class="navrow"><a class="btn alt" href="#/">← All levels</a><span></span></div>`;
 }
 
 function renderIndex() {
-  document.title = 'SG Maths Thinkers · Primary 1 to Secondary 1';
+  document.title = 'SG Maths Thinkers · Primary 1 to Secondary 3';
   const ready = Object.values(LEVELS).map(L => ({ L, topics: allTopics.filter(t => t.level === L.key && TOPICS[t.id]) }));
   const opts = L => ready.find(r => r.L === L).topics.map(t => `<option value="${t.id}">${(t.unit.kicker || 'Unit ' + t.unit.id) + ' · ' + topicLabel(t)}</option>`).join('');
   const doors = ready.map(({ L, topics }, i) => {
     const got = topics.reduce((n, t) => n + topicScore(TOPICS[t.id]).stars, 0);
-    return `<li><a href="${L.home}">${shophouse(L.key, L.sec ? 'Sec 1' : L.key.toUpperCase(), [0, 2, 1][i % 3])}<b>${L.label}</b><span>${got ? `${got} of ${topics.length * 3} ★` : `${topics.length} pages`}</span></a></li>`;
+    return `<li><a href="${L.home}">${shophouse(L.key, shortName(L), [0, 2, 1][i % 3])}<b>${L.sec ? shortName(L) : L.label}</b><span>${got ? `${got} of ${topics.length * 3} ★` : `${topics.length} pages`}</span></a></li>`;
   }).join('');
   main.innerHTML = `
   <section class="street-hero">
@@ -115,7 +114,7 @@ function renderIndex() {
       <div class="street-top">
         <div>
           <h1>Which shophouse will you visit today?</h1>
-          <p>Every house on Leo's street is full of maths puzzles set around Singapore, from <b>Primary 1</b> to <b>Secondary 1</b>. Knock on any door, or go straight to a topic.</p>
+          <p>Every house on Leo's street is full of maths puzzles set around Singapore, from <b>Primary 1</b> to <b>Secondary 3</b>. Knock on any door, or go straight to a topic.</p>
         </div>
         <form class="picker" id="picker">
           <label>Level <select id="pkLevel">${Object.values(LEVELS).map(L => `<option value="${L.key}">${L.label}</option>`).join('')}</select></label>
@@ -148,7 +147,25 @@ function renderHome() {
   const L = current;
   document.title = `SG Maths Thinkers · ${L.label}`;
   const first = allTopics.find(t => t.level === L.key && TOPICS[t.id]);
-  const hero = L.key === 's1' ? `
+  const hero = L.key === 's3' ? `
+  <section class="hero hero-s3">
+    <div>
+      <h1>Secondary 3: <span>see why it works.</span></h1>
+      <p>Wei Ming, Aisyah, Arjun and Chloe are in Sec 3 now, and Leo still drops by. Each topic opens with a real puzzle, asks you to <b>try first</b>, then breaks the ideas into <b>question types</b>: a worked example, an explorer to play with, and follow-ups. Pages marked <b>A-Math topic</b>, <b>Sec 4 topic</b> or <b>Beyond O-level</b> go further than this year's Mathematics syllabus.</p>
+      ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
+      <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
+    </div>
+    <div class="hero-art hero-photo"><img src="img/s3/hero.webp" width="1200" height="675" alt="${S3_HERO}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+  </section>` : L.key === 's2' ? `
+  <section class="hero hero-s2">
+    <div>
+      <h1>Secondary 2: <span>prove it, then use it.</span></h1>
+      <p>Wei Ming, Aisyah, Arjun and Chloe are in Sec 2 now, and Leo still drops by. Each topic opens with a real puzzle, asks you to <b>try first</b>, then breaks the ideas into <b>question types</b>: a worked example, an explorer to play with, and follow-ups. Pages marked <b>Beyond Sec 2</b> or <b>Sec 3 topic</b> go further than this year's syllabus.</p>
+      ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
+      <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
+    </div>
+    <div class="hero-art hero-photo"><img src="img/s2/hero.webp" width="1200" height="675" alt="${S2_HERO}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+  </section>` : L.key === 's1' ? `
   <section class="hero hero-s1">
     <div>
       <h1>Secondary 1: <span>think it through.</span></h1>
@@ -320,7 +337,7 @@ const stillOpen = id => el => !['first', 'later', 'proof'].includes(getQ(id, el.
 function renderTypesPage(t, meta, label, prev, next) {
   const u = meta.unit, L = LEVELS[meta.level];
   const navName = x => x.feature ? x.title : 'Topic ' + x.n + (x === next ? ': ' + x.title : '');
-  const beyond = t.beyond ? `<span class="beyond" title="This goes further than the MOE Secondary 1 syllabus">${t.beyond}</span>` : '';
+  const beyond = t.beyond ? `<span class="beyond" title="This goes further than the MOE ${L.label} syllabus">${t.beyond}</span>` : '';
   main.innerHTML = `
   <div class="crumbs"><a href="${L.home}">${L.label}</a> › ${u.chapter ? u.chapter + ' › ' : ''}${u.title}</div>
   <section class="topic-hero sec" style="background:${u.color}">
@@ -455,13 +472,13 @@ function hookHTML(h) {
       <div class="try-first" id="hookTry"></div>
       <div class="hook-rest" hidden>
         <div id="hookEx"></div>
-        <div class="build">
-          <div class="tf-head">🔤 Now say it in algebra</div>
+        ${h.build ? `<div class="build">
+          <div class="tf-head">🔤 ${h.build.head || 'Now say it in algebra'}</div>
           <p>${fmt(h.build.intro)}</p>
           ${h.build.rows.map((r, i) => `<div class="build-row"><span>${fmt(r.label)}</span><input class="blank wide" data-b="${i}" inputmode="text" autocomplete="off" aria-label="${r.label.replace(/<[^>]+>/g, '')}"><span class="build-ok" data-ok="${i}" aria-live="polite"></span></div>`).join('')}
           <div class="step-controls"><button class="btn alt small" id="buildShow">Show me the expressions</button></div>
-        </div>
-        <div class="hook-eq" hidden>${fmt(h.build.after)}</div>
+        </div>` : ''}
+        <div class="hook-eq" hidden>${fmt(h.build ? h.build.after : h.after || '')}</div>
         <div class="hook-decide" hidden><div class="tf-head">✅ Back to the real decision</div><div class="qlist" id="hookQ"></div>
           ${h.wrap ? `<div class="steps hook-wrap">${h.wrap.map(stepHTML).join('')}</div>` : ''}</div>
       </div>
@@ -471,7 +488,7 @@ function hookHTML(h) {
 const stepHTML = st => `<div class="step"><div class="who">${WHO[st.who] ? WHO[st.who](st.mood) : ''}</div><div class="bubble">${fmt(st.text)}</div></div>`;
 function mountHook(t, update) {
   const h = t.hook, rest = main.querySelector('.hook-rest');
-  mountTry(main.querySelector('#hookTry'), h.try, () => { rest.hidden = false; });
+  mountTry(main.querySelector('#hookTry'), h.try, () => { rest.hidden = false; if (!h.build) finish(); });
   if (h.explorer) mountExplorer(main.querySelector('#hookEx'), h.explorer);
   const ins = [...main.querySelectorAll('.build [data-b]')];
   const finish = () => {
@@ -488,9 +505,11 @@ function mountHook(t, update) {
     if (oks.every(Boolean)) finish();
   };
   ins.forEach(i => i.addEventListener('input', check));
-  main.querySelector('#buildShow').onclick = () => { ins.forEach((inp, i) => { inp.value = h.build.rows[i].show || h.build.rows[i].answer; }); check(); };
+  if (h.build) main.querySelector('#buildShow').onclick = () => { ins.forEach((inp, i) => { inp.value = h.build.rows[i].show || h.build.rows[i].answer; }); check(); };
   if (h.decide) main.querySelector('#hookQ').append(renderQuestion(h.decide, '★', t.id, update));
 }
+const S2_HERO = 'Four Sec 2 students at a workshop bench fit yellow triangle panels into a bamboo frame, with sketchbooks of triangles in front of them and HDB blocks outside the window';
+const S3_HERO = 'Four Sec 3 students in a sunny courtyard: one draws a chalk circle with a peg and string, one rules a chalk triangle, one looks up at HDB blocks through binoculars and one takes notes';
 const S1_HERO = 'Four secondary school students study shapes, a paper cube and its net at a library table, with shophouse roofs and city towers outside the window';
 
 // AI illustration: { src, alt, w, h }
@@ -524,7 +543,7 @@ function renderAbout() {
   document.title = 'For Parents & Teachers · SG Maths Thinkers';
   main.innerHTML = `<div class="card">
   <h1>For parents &amp; teachers</h1>
-  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for pupils from <b>Primary 1</b> to <b>Secondary 1</b>. Each level's topic sequence follows a popular maths-thinking workbook, but every explanation, question and story here is <b>original</b> and set in everyday Singapore life. Secondary 1 follows a problem-solving workbook organised by question types, with worked examples, exam-style practice and self-check proofs. The scene illustrations at every level, from Primary 1 to Secondary 1, are AI-generated; Leo the lion cub and all maths diagrams are hand-drawn, and every diagram is drawn to match the numbers in its question.</p>
+  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for pupils from <b>Primary 1</b> to <b>Secondary 3</b>. Each level's topic sequence follows a popular maths-thinking workbook, but every explanation, question and story here is <b>original</b> and set in everyday Singapore life. The secondary levels follow problem-solving workbooks organised by question types, with worked examples, exam-style practice and self-check proofs. Secondary 2 and Secondary 3 also open each topic with a real puzzle to try before any method. The scene illustrations at every level, from Primary 1 to Secondary 3, are AI-generated; Leo the lion cub and all maths diagrams are hand-drawn, and every diagram is drawn to match the numbers in its question.</p>
   <h3>How it works</h3>
   <ul>
     <li><b>Let's Explore</b>: a short worked example, revealed one step at a time, so children think before they see the next step.</li>
@@ -533,9 +552,10 @@ function renderAbout() {
     <li><b>Stars</b>: earned per topic for solved questions (★★★ for 90% or more, with first tries counting most). Opening a solution earns no star, and a question solved after a hint or a solution is counted separately as "with help". Stars are encouragement, not an assessment: to check understanding, ask your child to explain an answer or solve a similar question with new numbers. Progress is stored only in this browser, so nothing is sent anywhere, and children who share a device share one record.</li>
   </ul>
   <h3>Syllabus fit</h3>
-  <p>Many topics go <b>beyond</b> the MOE syllabus for the level on purpose, for example comparing speeds and counting games in P1, perimeter and area on grids in P2, decimals and areas in P3, recurring decimals in P4, the "whole part" and "decimal part" of a number in P5, or negative numbers and cylinders in P6, which are Secondary 1 and 2 ideas. They are enrichment ideas for curious pupils. Each topic has a short note showing how it links to school work.</p>
+  <p>Many topics go <b>beyond</b> the MOE syllabus for the level on purpose, for example comparing speeds and counting games in P1, perimeter and area on grids in P2, decimals and areas in P3, recurring decimals in P4, the "whole part" and "decimal part" of a number in P5, or negative numbers and cylinders in P6, which are Secondary 1 and 2 ideas. In the secondary levels, a tag at the top of the page says when a topic is enrichment, belongs to a later year or to Additional Mathematics, or goes beyond O-level. They are enrichment ideas for curious pupils. Each topic has a short note showing how it links to school work.</p>
   <h3>Typing answers</h3>
   <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>) and mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. You can leave the unit out. If your child types one, it must be the unit the question asks for, so <code>80 kg</code> is not accepted for a length in centimetres.</p>
+  <p>In Secondary 2 and 3 some answers must be <b>exact</b>: type square roots and π as <code>2√3</code>, <code>2sqrt3</code> or <code>3pi</code>, not as a rounded decimal. The line under the box shows how to type inequalities, pairs and expressions.</p>
   <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="https://github.com/computingsg/mathsg/issues" rel="noopener">GitHub project page</a>.</p>
   </div>`;
 }

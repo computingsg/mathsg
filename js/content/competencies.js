@@ -42,7 +42,7 @@ export function addCompetencies(topics) {
     if (q) q.think = label;
   }
   for (const [id, t] of Object.entries(topics)) {
-    if (id.startsWith('s1') || !t.practice) continue; // the Sec 1 pages have their own note
+    if (/^s\d/.test(id) || !t.practice) continue; // the secondary pages have their own note
     const parts = {}, asks = [];
     t.practice.forEach((q, i) => {
       if (!BUILDS[q.think]) return;

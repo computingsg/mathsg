@@ -3,6 +3,7 @@
 //   { title, intro, slider: { min, max, step, value, label, unit }, view: x => ({ svg, readout, note }) }
 // view() returns HTML strings; `note` (optional) is a short message shown when x hits something worth noticing.
 // The drawing helpers below (lineGraph, track, fillBar) keep every explorer in the site's flat style.
+import { fmt } from './format.js';
 const INK = '#23304a';
 const F = 'font-family="Nunito, sans-serif" font-weight="800"';
 const txt = (x, y, s, { size = 14, fill = INK, anchor = 'middle' } = {}) =>
@@ -15,7 +16,7 @@ export function mountExplorer(root, ex) {
   root.classList.add('explorer');
   root.innerHTML = `
     <div class="ex-head"><span class="ex-badge">Explore</span> <b>${ex.title || 'Play with it'}</b></div>
-    ${ex.intro ? `<p class="ex-intro">${ex.intro}</p>` : ''}
+    ${ex.intro ? `<p class="ex-intro">${fmt(ex.intro)}</p>` : ''}
     <div class="ex-pic"></div>
     <label class="ex-slider"><span class="ex-lab">${s.label}</span>
       <input type="range" min="${s.min}" max="${s.max}" step="${s.step || 1}" value="${s.value ?? s.min}" aria-label="${s.label}">
@@ -29,9 +30,9 @@ export function mountExplorer(root, ex) {
   const draw = () => {
     const x = +range.value, v = ex.view(x);
     pic.innerHTML = v.svg || '';
-    read.innerHTML = v.readout || '';
+    read.innerHTML = fmt(v.readout);
     val.textContent = (s.fmt ? s.fmt(x) : round(x)) + (s.unit ? ' ' + s.unit : '');
-    note.hidden = !v.note; note.innerHTML = v.note ? `<span class="ex-star">★</span> ${v.note}` : '';
+    note.hidden = !v.note; note.innerHTML = v.note ? `<span class="ex-star">★</span> ${fmt(v.note)}` : '';
   };
   range.addEventListener('input', draw);
   // Drag on a graph: the drawing marks its plot area with data-px0/data-px1 (viewBox units).
