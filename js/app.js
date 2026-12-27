@@ -7,7 +7,7 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { PARTS as S1_PARTS, UNITS as S1_UNITS } from './content/s1/catalog.js';
 import { PARTS as S2_PARTS, UNITS as S2_UNITS } from './content/s2/catalog.js';
 import { PARTS as S3_PARTS, UNITS as S3_UNITS } from './content/s3/catalog.js';
-import { TOPICS } from './content/index.js?v=20261227a';
+import { TOPICS } from './content/index.js?v=20261227b';
 import { FEATURED, THEMES } from './content/around.js?v=20261227a';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it whenever engine.js, store.js, marking.js, format.js or shophouse.js changes.
@@ -155,7 +155,7 @@ function renderHome() {
       ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
       <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
     </div>
-    <div class="hero-art hero-photo"><img src="img/s3/hero.webp" width="1200" height="675" alt="${S3_HERO}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+    <div class="hero-art hero-photo"><img src="img/s3/hero.webp?v=2" width="1200" height="675" alt="${S3_HERO}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
   </section>` : L.key === 's2' ? `
   <section class="hero hero-s2">
     <div>
@@ -164,7 +164,7 @@ function renderHome() {
       ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
       <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
     </div>
-    <div class="hero-art hero-photo"><img src="img/s2/hero.webp" width="1200" height="675" alt="${S2_HERO}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+    <div class="hero-art hero-photo"><img src="img/s2/hero.webp?v=2" width="1200" height="675" alt="${S2_HERO}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
   </section>` : L.key === 's1' ? `
   <section class="hero hero-s1">
     <div>

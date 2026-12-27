@@ -269,5 +269,5 @@ Sec 3 follows the Sec 1 layout (question-type cards, worked master problems with
 ## 21. Pictures for Secondary 2 and Secondary 3 (December 2026)
 - Both levels came from the sister site `sgctmath`. Page ids and addresses after the `#` are the same on both sites; keep them that way, because other sites link to them.
 - **Drawn in the shophouse style (§17):** `img/s2/hero.webp` and `img/s3/hero.webp`.
-- **Still to redraw:** the other 27. They are the `sgctmath` pictures, recoloured towards jade and brightened, as a stand-in. When you replace one, keep the file name, add `?v=2` to its `src`, and rewrite its description in `BANNER` or `SCENE` in the level's `index.js` to match the new picture.
+- **Still to redraw:** the other 27. They are the `sgctmath` pictures, recoloured towards jade and brightened, as a stand-in. When you replace one, keep the file name, raise the `?v=` on its `src`, and rewrite its description in `BANNER` or `SCENE` in the level's `index.js` to match the new picture.
 - `s2CZ` has no picture yet.

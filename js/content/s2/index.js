@@ -49,8 +49,8 @@ const SCENE = {
   s2E4: ['e4', 'A symmetrical paper cut-out pattern and a mirror on a classroom table, with number cards reading the same forwards and backwards'],
   s2E5: ['e5', 'Orange and blue rectangular tiles fitted around a green square inside a wooden frame on a desk, with a pencil, a ruler and a notebook'],
 };
-for (const [ch, ids] of Object.entries(CHAPTER)) for (const id of ids) if (BANNER[ch] && RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${ch}.webp`, alt: BANNER[ch] };
-for (const [id, [f, alt]] of Object.entries(SCENE)) if (RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${f}.webp`, alt };
+for (const [ch, ids] of Object.entries(CHAPTER)) for (const id of ids) if (BANNER[ch] && RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${ch}.webp?v=2`, alt: BANNER[ch] };
+for (const [id, [f, alt]] of Object.entries(SCENE)) if (RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${f}.webp?v=2`, alt };
 
 // Keep each list in rising difficulty (stable), with the exam-style band last.
 const byLevel = list => list.map((q, i) => [q, i]).sort((a, b) => (!!a[0].exam - !!b[0].exam) || (a[0].level - b[0].level) || (a[1] - b[1])).map(x => x[0]);
