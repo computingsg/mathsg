@@ -61,7 +61,7 @@ const s3E1 = {
         intro: 'Slide Jalan Bunga\'s green time and watch the total waiting.',
         slider: { min: 20, max: 80, step: 2, value: 40, label: 'Jalan Bunga green', unit: 's' },
         view: t => ({
-          svg: plane({ x0: -12, x1: 92, y0: -40, y1: 640, sx: 4.2, sy: 0.4, xt: 10, yt: 100, xName: 't', yName: 'W', curves: [{ f: W, from: 15, to: 85, color: '#4b4fc9' }], pts: [{ x: t, y: W(t), color: '#ff6b5b', label: r1(W(t)), d: t > 54 ? 'w' : 'e' }], grid: false, drag: { min: 20, max: 80 }, maxw: 440, label: 'Total waiting time against Jalan Bunga\'s green time' }),
+          svg: plane({ x0: -12, x1: 92, y0: -40, y1: 640, sx: 3, sy: 0.4, xt: 10, yt: 100, xName: 't', yName: 'W', curves: [{ f: W, from: 15, to: 85, color: '#4b4fc9' }], pts: [{ x: t, y: W(t), color: '#ff6b5b', label: r1(W(t)), d: t > 54 ? 'w' : 'e' }], grid: false, drag: { min: 20, max: 80 }, maxw: 440, label: 'Total waiting time against Jalan Bunga\'s green time' }),
           readout: `Green ${t} s, red ${90 - t} s: total waiting <b>${r1(W(t))}</b> car-seconds per cycle.`,
           note: t === 54 ? 'The lowest point: 324 car-seconds.' : t === 44 || t === 46 ? 'Near an even split (45 s each), the waiting is about 337 car-seconds.' : '',
         }),
