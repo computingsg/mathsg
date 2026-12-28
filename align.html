@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<!-- guard: written by tools/secure.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<!-- /guard -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus map · SG Maths Thinkers</title>
+<meta name="description" content="How every page of SG Maths Thinkers lines up with Singapore's MOE maths syllabuses: Primary, G1, G2, G3, Additional Mathematics, H1, H2 and H3.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://computing.sg/mathsg/align.html">
+<meta property="og:title" content="Syllabus map · SG Maths Thinkers">
+<meta property="og:description" content="How every page lines up with Singapore's MOE maths syllabuses, from Primary 1 to H3.">
+<meta property="og:image" content="https://computing.sg/mathsg/img/og.jpg?v=sec3">
+<link rel="icon" href="img/favicon.svg?v=leo2" type="image/svg+xml">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0d7c6c">
+<link rel="stylesheet" href="css/style.css?v=20261229c">
+<link rel="stylesheet" href="css/align.css?v=20261229a">
+</head>
+<body>
+<a class="skip" href="#out">Skip to the list</a>
+<header class="topbar">
+  <a class="brand" href="./#/" aria-label="SG Maths Thinkers home">
+    <img class="brand-logo" src="img/favicon.svg?v=leo2" alt="">
+    <span class="brand-text">SG Maths <b>Thinkers</b><small>P1 to Sec 3</small></span>
+  </a>
+  <nav class="topnav">
+    <a href="./#/">Home</a>
+    <a href="align.html" class="on" aria-current="page">Syllabus map</a>
+    <a href="./#/about">For Adults</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="al-intro">
+    <h1>How our pages match the MOE syllabuses</h1>
+    <p>Every page of the site, with the syllabus topics it practises. A tag shows the syllabus, the level and the topic number that MOE uses.</p>
+    <p><span class="syl G3"><b>G3 Sec 2</b> N5.12</span> means that the page practises this topic. <span class="syl G3 part"><b>G3 Sec 2</b> N5.12 <i>part</i></span> means that it covers part of the topic, or uses the idea in a simpler form or a puzzle.</p>
+  </div>
+  <div class="al-tools">
+    <div class="al-row" role="group" aria-label="What to list"><button type="button" data-view="pages">Page by page</button><button type="button" data-view="topics">Syllabus topics and gaps</button></div>
+    <div class="al-row" id="tags" role="group" aria-label="Syllabus"></div>
+    <div class="al-row" id="pageOnly"><select id="level" aria-label="Level"></select><label><input type="checkbox" id="full"> Full matches only</label></div>
+    <p id="count" role="status"></p>
+  </div>
+  <div id="out" tabindex="-1"><noscript><p class="card">This page needs JavaScript.</p></noscript></div>
+  <section class="al-notes">
+    <h2>About the matching</h2>
+    <p>A tag says that a topic is in a syllabus. It does not say that every question is set at that syllabus's standard: one page can carry G1, G2 and G3 tags because all three teach the topic, and many questions here are harder than school work on purpose.</p>
+    <p>The site is written for Primary 1 to Secondary 3. Its links to H1, H2 and H3 are mostly first looks at an idea.</p>
+    <p>The label under a page compares it with its own level. “Runs ahead” means that the topics it practises are taught at a later level, and “Enrichment” means that they are in none of the syllabuses.</p>
+    <p>MOE numbers its topics with letters such as N, G and S, so a code like G1.3 after the tag is a geometry topic and not the G1 syllabus.</p>
+    <p>Primary 5 and 6 Foundation are not mapped separately. “G3 only” marks topics that are in G3 but not G2 Additional Mathematics.</p>
+    <h3>Syllabus documents</h3>
+    <ul id="sources"></ul>
+  </section>
+</main>
+<footer class="foot">
+  <p>Topic wording is shortened. The MOE documents have the full text. This page is not from MOE.</p>
+  <p>Made by <a href="https://computing.sg" rel="noopener">ComputingSG</a></p>
+</footer>
+<script type="module" src="js/align.js?v=20261229a"></script>
+</body>
+</html>

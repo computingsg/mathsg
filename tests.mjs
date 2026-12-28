@@ -8,6 +8,7 @@ import { TASKS } from './js/content/tasks21.js';
 import { diagnose, feedback } from './js/marking.js';
 import { boxContext } from './js/units.js';
 import { getQ, setQ, noteMiss, noteShown, noteSolved, topicScore, scoreLine, resetAll } from './js/store.js';
+import { PAGES as ALIGN, TOPICS as MOE } from './js/content/align.js';
 let n = 0, bad = 0;
 const fail = (t, q, m) => { bad++; console.log(`FAIL ${t}/${q.id}: ${m}`); };
 for (const [tid, t] of Object.entries(TOPICS)) {
@@ -67,6 +68,9 @@ for (const [tid, t] of Object.entries(TOPICS)) for (const q of [...(t.types || [
   for (const i of ids) if (!TOPICS[i]?.img?.src) { bad++; console.log('FAIL around: no page or picture for ' + i); }
   if (new Set(ids).size !== ids.length) { bad++; console.log('FAIL around: a page is listed twice'); }
   for (const i of FEATURED) if (!ids.includes(i)) { bad++; console.log('FAIL around: featured page not in a theme ' + i); } }
+// align.html: every page has a line in the syllabus map, and every topic key in the map exists
+for (const id of Object.keys(TOPICS)) if (!ALIGN[id]) { bad++; console.log('FAIL align: no line for ' + id); }
+for (const [id, p] of Object.entries(ALIGN)) { if (!TOPICS[id]) { bad++; console.log('FAIL align: no page ' + id); } for (const t of p.topics) if (!MOE[t.key]) { bad++; console.log(`FAIL align: ${id} has unknown topic ${t.key}`); } }
 // parser sanity
 const pc = [[{ answer: 25 }, '2,5', false], [{ answer: 1000 }, '10,00', false], [{ answer: 1200 }, '1,200', false], [{ answer: 1234567.5 }, '$1,234,567.5', false], [{ answer: 11304 }, '11 304 cm²', false], [{ answer: 11304 }, '11,304', false], [{ answer: -4 / 3 }, '-4/3', true], [{ answer: 0.625 }, '.625', true], [{ answer: 0.625 }, '5/8', true], [{ answer: 2.75 }, '2 3/4', true], [{ answer: 30 }, '30 cm', true], [{ answer: 30 }, '$30', true], [{ answer: 30 }, '3O', false], [{ answer: 7 }, '', false], [{ answer: -5 }, '-5', true], [{ answer: -5 }, '−5', true], [{ answer: -5 }, '5', false], [{ answer: -1.75 }, '-1 3/4', true], [{ answer: -0.75 }, '-3/4', true]];
 pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answer: [3, 5] }, '3', false], [{ kind: 'set', answer: [-0.5, 4] }, 'x=-1/2, x=4', true],
