@@ -233,16 +233,8 @@ Each country site has its own look. This one is **a street of Singapore shophous
 - **Picture descriptions:** say what is drawn, with its numbers, and leave the reasoning to the pupil.
 - **Narrow phones:** check 320, 360 and 390 px. Nothing should be wider than the screen.
 
-## 18. The ASEAN overview page (`asean.html`, December 2026)
-A page on its own that links to the home pages of all 11 country sites. It does not use `app.js` or `style.css`: its styles are in `css/asean.css` and its pictures in `img/asean/`.
-- **Idea:** the page is one sea. The page colour (`--sea`) matches the water in `fleet.webp`, so the picture melts into the page. Each country has one traditional boat, drawn in that country site's own picture style.
-- **Order:** the cards are alphabetical, which is how ASEAN lists its members. The puzzle list above them (`#puzzles`) goes from easier to harder.
-- **Puzzles:** each card has the skill and what to know first, the story, the question on its own line, a hint, and "Check my thinking" (answer, drawing, working, and what a common wrong answer means). Say exactly what is counted and in what unit. Nothing in a puzzle may depend on the painted picture. Every drawing needs an `aria-label` that says the same thing. Colours always come with letters or shapes.
-- **"More like this"** goes to one topic on that country's site (`../mathmy/#/t/p3t20`). If a topic is renamed or moved there, change it here.
-- **Links** are relative (`../mathmy/`), so they work wherever the sites are hosted together. Each country is linked from the map shape, the map label and its card.
-- **Map:** drawn from Natural Earth 1:50m data (public domain).
-- **Changing a picture:** keep the file name and raise its `?v=` number. Canva source: design DAHedYftqlQ (page 1 is the fleet, then the countries in page order).
-- The `name-*.woff2` fonts hold only the letters of each language's own name. New words in those scripts need a new subset.
+## 18. The ASEAN overview page
+Moved to its own repository, `computingsg/aseanmath` (https://computing.sg/aseanmath/), with its notes in the README there. `asean.html` here only sends visitors on: keep it, because other pages link to it.
 
 ## 19. Secondary 2 (added 2026-12-27)
 Sec 2 follows the order of a Sec 2 problem-solving workbook (8 chapters: triangles, isosceles triangles, factorising, symmetry, data, inequalities, Pythagoras, coordinates), with the same layout as Sec 1: question types with a worked master, "Your turn" practice, Topic Practice and an Exam Style band. All questions and stories are original and set in Singapore.
