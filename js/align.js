@@ -1,5 +1,5 @@
 // align.html: which MOE syllabus topics each page of the site practises, and what each syllabus still needs.
-import { SYLLABUSES as SYL, TOPICS, PAGES } from './content/align.js?v=20261229a';
+import { SYLLABUSES as SYL, TOPICS, PAGES } from './content/align.js?v=20261229b';
 import { UNITS as P4 } from './content/catalog.js';
 import { UNITS as P1 } from './content/p1/catalog.js';
 import { UNITS as P2 } from './content/p2/catalog.js';
@@ -17,7 +17,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const $ = id => document.getElementById(id);
 
 /** How high a syllabus entry sits: P1 is 1, Secondary 1 is 7, Secondary 3/4 and A-Math are 9, pre-university is 11. */
-const rankOf = (s, level) => s === 'P' ? +level : s === 'AM' ? 9 : s[0] === 'G' ? 6 + +level : 11;
+const rankOf = (s, level) => s === 'P' ? +level : s[0] === 'A' ? 9 : s[0] === 'G' ? 6 + +level : 11;
 const SEC = { 1: 'Sec 1', 2: 'Sec 2', 3: 'Sec 3/4' };
 const levelName = (s, level) => s === 'P' ? 'P' + level : s[0] === 'G' ? `${SYL[s].tag} ${SEC[level]}` : SYL[s].tag;
 
@@ -29,8 +29,7 @@ function chips(key, part, only) {
     const byLevel = {};
     for (const [level, code] of TOPICS[key].in[s] || []) (byLevel[level] ||= []).push(code);
     for (const [level, codes] of Object.entries(byLevel)) {
-      const star = codes.some(c => c.endsWith('*')) ? ' (G3 only)' : '';
-      out.push(`<span class="syl ${s}${part ? ' part' : ''}"><b>${levelName(s, level)}</b> ${esc(codes.join(', ').replace(/\*/g, ''))}${star}${part ? ' <i>part</i>' : ''}</span>`);
+      out.push(`<span class="syl ${s}${part ? ' part' : ''}"><b>${levelName(s, level)}</b> ${esc(codes.join(', '))}${part ? ' <i>part</i>' : ''}</span>`);
     }
   }
   return out.join(' ');
@@ -56,7 +55,7 @@ const has = (page, s, fullOnly) => page.topics.some(x => TOPICS[x.key].in[s] && 
 
 const state = { tag: '', level: '', view: 'pages', full: false };
 const readHash = () => { const q = new URLSearchParams(location.hash.slice(1));
-  state.tag = SYL[q.get('tag')] ? q.get('tag') : ''; state.view = q.get('view') === 'topics' ? 'topics' : 'pages';
+  const tag = q.get('tag') === 'AM' ? 'A3' : q.get('tag'); state.tag = SYL[tag] ? tag : ''; state.view = q.get('view') === 'topics' ? 'topics' : 'pages';
   state.level = LEVELS[q.get('level') - 1] ? q.get('level') : ''; state.full = q.get('full') === '1'; };
 function writeHash() { const q = new URLSearchParams();
   if (state.view === 'topics') q.set('view', 'topics'); if (state.tag) q.set('tag', state.tag);

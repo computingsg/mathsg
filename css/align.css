@@ -1,5 +1,5 @@
 /* align.html. Each syllabus has one colour, and its tag always says its name, so that nothing depends on colour alone. */
-.P{--c:#0d7c6c}.G1{--c:#96580a}.G2{--c:#1f6a96}.G3{--c:#b02e55}.AM{--c:#7a3fa0}.H1{--c:#3f7620}.H2{--c:#3b47b5}.FM{--c:#6b4a3a}.H3{--c:#23304a}
+.P{--c:#0d7c6c}.G1{--c:#96580a}.G2{--c:#1f6a96}.G3{--c:#b02e55}.A2{--c:#a03a96}.A3{--c:#5f2a7d}.H1{--c:#3f7620}.H2{--c:#3b47b5}.FM{--c:#6b4a3a}.H3{--c:#23304a}
 .al-intro{max-width:44em}
 .al-intro h1{font-size:clamp(32px,4.4vw,46px);margin:0 0 10px;text-wrap:balance}
 .al-tools{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:22px 0 8px;display:grid;gap:12px}

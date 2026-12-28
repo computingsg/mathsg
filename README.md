@@ -41,7 +41,7 @@ Primary 4:
 Every unit has an independent verification script in `tools/verify/` that recomputes each answer, by brute force where possible, and checks that each puzzle has exactly one solution.
 
 ## Syllabus map
-`align.html` lists the MOE syllabus topics (Primary, G1 to G3, A-Math, H1 to H3) that every page practises, and the topics with no page yet. Its data is in `js/content/align.js`: add a line there for every new page (`tests.mjs` fails without one).
+`align.html` lists the MOE syllabus topics (Primary, G1 to G3, G2 and G3 A-Math, H1 to H3) that every page practises, and the topics with no page yet. Its data is in `js/content/align.js`: add a line there for every new page (`tests.mjs` fails without one).
 
 ## Develop
 A plain static site, with no build step.

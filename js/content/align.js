@@ -7,7 +7,8 @@ export const SYLLABUSES = {
   G1: { tag: 'G1', name: 'G1 Mathematics', note: 'Secondary 1 to 4', url: MOE + '3118d4e6-1722-475e-a21a-7117aba21277/2020-G1-Mathematics-Syllabus.pdf' },
   G2: { tag: 'G2', name: 'G2 Mathematics', note: 'Secondary 1 to 4', url: G23 },
   G3: { tag: 'G3', name: 'G3 Mathematics', note: 'Secondary 1 to 4', url: G23 },
-  AM: { tag: 'A-Math', name: 'G2 and G3 Additional Mathematics', note: 'Secondary 3 and 4', url: MOE + '2155cce5-f6b4-4532-897c-c5a8fa1852c6/2020-G2-and-G3-Additional-Mathematics-Syllabuses.pdf' },
+  A2: { tag: 'G2 A-Math', name: 'G2 Additional Mathematics', note: 'Secondary 3 and 4', url: MOE + '2155cce5-f6b4-4532-897c-c5a8fa1852c6/2020-G2-and-G3-Additional-Mathematics-Syllabuses.pdf' },
+  A3: { tag: 'G3 A-Math', name: 'G3 Additional Mathematics', note: 'Secondary 3 and 4', url: MOE + '2155cce5-f6b4-4532-897c-c5a8fa1852c6/2020-G2-and-G3-Additional-Mathematics-Syllabuses.pdf' },
   H1: { tag: 'H1', name: 'H1 Mathematics', note: 'Pre-university, from 2024', url: MOE + 'd3d16983-a373-41d4-b66d-6e07aa3b5023/2024-Pre-University-H1-Mathematics.pdf' },
   H2: { tag: 'H2', name: 'H2 Mathematics', note: 'Pre-university, from 2024', url: MOE + '138f79cf-ec8a-4c4f-a532-b04823e09031/2024-Pre-University-H2-Mathematics.pdf' },
   FM: { tag: 'H2 Further', name: 'H2 Further Mathematics', note: 'Pre-university, from 2024', url: MOE + 'df441fe7-287f-4006-8fc1-40b49ab9c78c/2024-Pre-University-H2-Further-Mathematics.pdf' },
@@ -194,7 +195,7 @@ prob2|Probability of combined events|3S2.3–2.4|3S2.3–2.4|-
   TOPICS[k] = { label, in: at };
 }
 
-// Additional Mathematics and pre-university: key | topic | where. "*" marks what only G3 Additional Mathematics has.
+// Additional Mathematics and pre-university: key | topic | where. "AM" is both G2 and G3 Additional Mathematics, "A3" is G3 only.
 for (const line of `
 qmax|Largest and smallest values of a quadratic|AM A1
 disc|Conditions for real, equal or no real roots|AM A2.1, H1 1.2
@@ -203,15 +204,17 @@ qineq|Quadratic inequalities|AM A2.3, H1 1.2
 surd|Surds|AM A3
 apoly|Polynomials, remainder and factor theorems|AM A4.1–4.3
 pfrac|Partial fractions|AM A4.4
-bin|Binomial expansions|AM A5*
-log|Exponential and logarithmic functions|AM A6*, H1 1.1
+bin|Binomial expansions|A3 A5
+log|Exponential and logarithmic functions|A3 A6, H1 1.1
 atrig|Trigonometric functions, identities and equations|AM G1
 amcg|Parallel and perpendicular lines, midpoints, areas|AM G2.1–2.3
 acir|Equation of a circle|AM G2.4
-alin|Changing a relationship to a straight-line graph|AM G2.5*
-proof|Proofs in plane geometry|AM G3*
+alin|Changing a relationship to a straight-line graph|A3 G2.5
+proof|Proofs in plane geometry|A3 G3
 diff|Differentiation|AM C1.1–1.10, H1 2.1, H2 5.1
 integ|Integration|AM C1.11–1.16, H1 2.2, H2 5.3–5.4
+dcalc|Calculus of sin x, cos x, tan x, eˣ and ln x|A3 C1.4, A3 C1.12–1.13
+kin|Areas below the x-axis, motion in a straight line|A3 C1.17–1.18
 fn|Functions, inverse and composite functions|H2 1.1
 modg|Graphs and transformations, such as y = |f(x)||H2 1.2
 modx|The modulus |x| in equations and inequalities|H2 1.3
@@ -250,7 +253,7 @@ modar|Congruence and modular arithmetic|H3 4
 inv|Mathematical investigation|H3 5
 `.trim().split('\n')) {
   const cut = line.lastIndexOf('|'), first = line.indexOf('|'); const at = {};
-  for (const part of line.slice(cut + 1).split(', ')) { const [s, code] = part.split(' '); (at[s] ||= []).push(['', code]); }
+  for (const part of line.slice(cut + 1).split(', ')) { const [s, code] = part.split(' '); for (const x of s === 'AM' ? ['A2', 'A3'] : [s]) (at[x] ||= []).push(['', code]); }
   TOPICS[line.slice(0, first)] = { label: line.slice(first + 1, cut), in: at };
 }
 
