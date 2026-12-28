@@ -20,9 +20,11 @@ import { sectionNav, clearSectionNav } from './lesson.js?v=20261229a';
 import * as A from './art.js';
 import { HOUSE, repaint, shophouse } from './shophouse.js?v=20261229a';
 import { mountNumberNote, grouped } from './numbers.js?v=20261229a';
+import { fitLabels } from './fit.js';
 import { mountWide } from './wide.js?v=20261229c';
 
 const main = document.getElementById('main');
+fitLabels(main);
 mountWide(main);
 document.getElementById('brandLogo').innerHTML = A.leoFace('happy');
 
