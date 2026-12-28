@@ -460,3 +460,6 @@ input.blank.wide{width:12em}
 .opt svg{width:100%;max-width:150px;height:auto;display:block}
 .opts>.opt{min-width:0}
 .opt:has(svg)>span:last-child{min-width:0;flex:1}
+
+/* while a page downloads, and if it does not arrive */
+.loading{min-height:200px;display:grid;place-content:center;justify-items:center;text-align:center;font-weight:600}

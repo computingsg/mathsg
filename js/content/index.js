@@ -23,5 +23,5 @@ import { TOPICS as S2 } from './s2/index.js?v=20261227c';
 import { TOPICS as S3 } from './s3/index.js?v=20261227c';
 import life4 from './life4.js';
 import capteh from './capteh.js';
-import { addCompetencies } from './competencies.js?v=20261227a';
+import { addCompetencies } from './competencies.js?v=20261228b';
 export const TOPICS = addCompetencies({ ...life4, ...capteh, ...unit1, ...unit2, ...unit3, ...unit4, ...unit4b, ...unit5, ...unit6, ...unit6b, ...unit7, ...unit8, ...unit9, ...unit10, ...unit11, ...unit12, ...unit13, ...P1, ...P2, ...P3, ...P5, ...P6, ...S1, ...S2, ...S3 });

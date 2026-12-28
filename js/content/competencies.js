@@ -34,10 +34,10 @@ export const BUILDS = {
 
 const nums = a => (a.length === 1 ? 'question ' : 'questions ') + (a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1));
 
-/** Puts the labels and trial tasks on the primary pages and adds a line to the adults' notes. */
+/** Puts the labels and trial tasks on the primary pages in `topics` and adds a line to the adults' notes. */
 export function addCompetencies(topics) {
-  for (const [id, tasks] of Object.entries(TASKS)) topics[id].practice = [...topics[id].practice, ...tasks];
-  for (const [id, tags] of Object.entries(TAGS)) for (const [qid, label] of Object.entries(tags)) {
+  for (const [id, tasks] of Object.entries(TASKS)) if (topics[id]) topics[id].practice = [...topics[id].practice, ...tasks];
+  for (const [id, tags] of Object.entries(TAGS)) if (topics[id]) for (const [qid, label] of Object.entries(tags)) {
     const q = topics[id].practice.find(x => x.id === qid);
     if (q) q.think = label;
   }

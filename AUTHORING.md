@@ -190,7 +190,8 @@ The primary pages use the same labels as section 15, plus four more. The plan an
 - **Where:** existing questions are tagged in `js/content/competencies.js` (page id → question id → label), not in the unit files. That file also writes the line in the adults' notes. On primary pages `compare` counts as critical thinking, and `adapt` covers adaptive thinking.
 - **New tasks:** `js/content/tasks21.js` holds two tasks each for the six trial pages (`p1t10`, `p2L1`, `p3t13`, `t10`, `p5t08`, `p6t01`). Check: `python3 tools/verify/tasks21.py`.
 - **Split clues:** `clues('Partner A', [...])` hides one partner's clues until they are tapped. Neither set may be enough alone.
-- **After changing `competencies.js` or `tasks21.js`:** put a new `?v=` on their imports (in `js/content/index.js` and `competencies.js`) and on `content/index.js` in `app.js`, along with the dates in section 17a. Never open the new address before the deployment has finished: the old file is then kept under it for 4 hours.
+- **After changing `competencies.js` or `tasks21.js`:** put the same new `?v=` on their imports (in `js/content/index.js`, `js/content/load.js` and `competencies.js`), along with the dates in section 17a. Never open the new address before the deployment has finished: the old file is then kept under it for 4 hours.
+- **After adding, moving or renaming a topic, a question id or a topic picture:** run `node tools/summary.mjs`. The site first loads only `js/content/summary.js` (topic ids, question ids, pictures) and fetches a topic's own unit file when a pupil opens it (`js/content/load.js`). `tests.mjs` fails while the summary is out of date.
 - **Never score a competency.** Stars are for the maths. Tasks with no single answer use `type: 'proof'` and a checklist.
 
 ## 16. "Maths around Singapore" pages (added 2026-12-22)

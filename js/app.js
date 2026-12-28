@@ -7,7 +7,7 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { PARTS as S1_PARTS, UNITS as S1_UNITS } from './content/s1/catalog.js';
 import { PARTS as S2_PARTS, UNITS as S2_UNITS } from './content/s2/catalog.js';
 import { PARTS as S3_PARTS, UNITS as S3_UNITS } from './content/s3/catalog.js';
-import { TOPICS } from './content/index.js?v=20261227c';
+import { TOPICS, loadTopic, isLoaded } from './content/load.js';
 import { FEATURED, THEMES } from './content/around.js?v=20261227a';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it whenever engine.js, store.js, marking.js, format.js or shophouse.js changes.
@@ -48,11 +48,26 @@ const levelSwitch = () => `<nav class="level-switch" aria-label="Choose a level"
   `<a href="${L.home}" class="${L === current ? 'on' : ''}" ${L === current ? 'aria-current="page"' : ''}>${L.sec ? shortName(L) : L.label}</a>`).join('')}<a href="#/">All levels</a></nav>`;
 const starStr = n => `${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span>`;
 
-function route() {
+let routeNo = 0;
+async function route() {
+  const no = ++routeNo;
   clearSectionNav();
   const hash = location.hash || '#/';
   const [, page, arg] = hash.split('/');
-  if (page === 't' && arg) { const m = allTopics.find(x => x.id === arg); if (m) setLevel(LEVELS[m.level]); renderTopic(arg); }
+  main.removeAttribute('aria-busy');
+  if (page === 't' && arg) {
+    const m = allTopics.find(x => x.id === arg);
+    if (m) setLevel(LEVELS[m.level]);
+    if (TOPICS[arg] && !isLoaded(arg)) {
+      main.setAttribute('aria-busy', 'true');
+      main.innerHTML = '<div class="card loading"><p>Loading…</p></div>';
+      const arrived = await loadTopic(arg).then(() => true, () => false);
+      if (no !== routeNo) return; // the reader has moved on
+      main.removeAttribute('aria-busy');
+      if (!arrived) return renderNotLoaded();
+    }
+    renderTopic(arg);
+  }
   else if (page === 'progress') renderProgress();
   else if (page === 'about') renderAbout();
   else if (Object.hasOwn(LEVELS, page || '')) { setLevel(LEVELS[page]); renderHome(); }
@@ -64,6 +79,10 @@ function route() {
   if (!location.hash.includes('#q-')) window.scrollTo({ top: 0 });
 }
 window.addEventListener('hashchange', route);
+function renderNotLoaded() {
+  main.innerHTML = `<div class="card loading" role="alert"><p>This page did not load. Check the internet connection, then try again.</p><p><button type="button" class="btn">Try again</button></p></div>`;
+  main.querySelector('button').addEventListener('click', () => location.reload());
+}
 
 const FEAT = { Life: '🌏', Story: '📜', Method: '🔧', Explore: '🔭', Challenge: '★' };
 const FEAT_LABEL = { Life: 'Maths in Life', Story: 'Maths Story', Method: 'Method', Explore: 'Investigation', Challenge: 'Challenge' };
@@ -84,10 +103,10 @@ const topicLabel = t => (t.feature ? (FEAT_LABEL[t.n] || t.n) + ': ' : 'Topic ' 
 const sgReady = id => TOPICS[id] && allTopics.some(t => t.id === id);
 const FOCUS = Object.fromEntries(THEMES.flatMap(th => th.topics));
 function sgCard(id, h) {
-  const t = TOPICS[id], L = LEVELS[allTopics.find(x => x.id === id).level], sc = topicScore(t);
+  const t = TOPICS[id], meta = allTopics.find(x => x.id === id), L = LEVELS[meta.level], sc = topicScore(t);
   return `<li><a class="sg-card" style="--deep:${HOUSE[L.key].deep}" href="#/t/${id}">
     <img src="${t.img.src}" alt="" width="1200" height="675" loading="lazy" decoding="async">
-    <div><span class="sg-level">${L.label}</span><${h}>${bareTitle(t.title)}</${h}><p>${FOCUS[id]}</p><span class="stars" aria-label="${sc.stars} of 3 stars">${starStr(sc.stars)}</span></div></a></li>`;
+    <div><span class="sg-level">${L.label}</span><${h}>${bareTitle(meta.title)}</${h}><p>${FOCUS[id]}</p><span class="stars" aria-label="${sc.stars} of 3 stars">${starStr(sc.stars)}</span></div></a></li>`;
 }
 function renderAround() {
   document.title = 'Maths around Singapore · SG Maths Thinkers';

@@ -4,6 +4,7 @@ import { TOPICS } from './js/content/index.js';
 import { FEATURED, THEMES } from './js/content/around.js';
 import { checkQuestion, checkBlank, answerText, THINK } from './js/engine.js';
 import { TAGS, BUILDS } from './js/content/competencies.js';
+import { TASKS } from './js/content/tasks21.js';
 import { diagnose, feedback } from './js/marking.js';
 import { boxContext } from './js/units.js';
 import { getQ, setQ, noteMiss, noteShown, noteSolved, topicScore, scoreLine, resetAll } from './js/store.js';
@@ -40,6 +41,7 @@ for (const [tid, tags] of Object.entries(TAGS)) for (const [qid, label] of Objec
   const q = TOPICS[tid]?.practice?.find(x => x.id === qid);
   if (!q || q.think !== label || !THINK[label]) { bad++; console.log(`FAIL competencies: ${tid}/${qid} ${label}`); }
 }
+for (const id of Object.keys(TASKS)) if (!TOPICS[id]) { bad++; console.log('FAIL competencies: no page for the tasks of ' + id); }
 for (const k of Object.keys(THINK)) if (!BUILDS[k]) { bad++; console.log('FAIL competencies: nothing said about label ' + k); }
 // Pilot features: try-first answers, the opening puzzle, and its expression checks.
 for (const [tid, t] of Object.entries(TOPICS)) {
@@ -150,6 +152,11 @@ for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br
   is('old records', scoreLine(topicScore(topic)), '1 on your own · 1 with help · 1 solution opened · 6 left');
   noteSolved('T', 'c'); is('old reveal, then solved', getQ('T', 'c').status, 'later');
   resetAll();
+}
+// ----- the browser loads one topic at a time: its list of topics is up to date, and each topic arrives whole -----
+{
+  const { execFileSync } = await import('child_process');
+  try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);
