@@ -3,16 +3,16 @@
 const MOE = 'https://www.moe.gov.sg/api/media/';
 const G23 = 'https://www.moe.gov.sg/media/files/secondary/fsbb/syllabus/d415c25d-cf29-4b05-83da-9713f38edd14.pdf';
 export const SYLLABUSES = {
-  P: { tag: 'Primary', name: 'Primary Mathematics', note: 'P1 to P6, updated October 2025', url: MOE + '92bff26d-b2b4-4535-b868-b8415c744b91/2021-Primary-Mathematics-Syllabus-P1-to-P6-Updated-October-2025.pdf' },
-  G1: { tag: 'G1', name: 'G1 Mathematics', note: 'Secondary 1 to 4', url: MOE + '3118d4e6-1722-475e-a21a-7117aba21277/2020-G1-Mathematics-Syllabus.pdf' },
-  G2: { tag: 'G2', name: 'G2 Mathematics', note: 'Secondary 1 to 4', url: G23 },
-  G3: { tag: 'G3', name: 'G3 Mathematics', note: 'Secondary 1 to 4', url: G23 },
-  A2: { tag: 'G2 A-Math', name: 'G2 Additional Mathematics', note: 'Secondary 3 and 4', url: MOE + '2155cce5-f6b4-4532-897c-c5a8fa1852c6/2020-G2-and-G3-Additional-Mathematics-Syllabuses.pdf' },
-  A3: { tag: 'G3 A-Math', name: 'G3 Additional Mathematics', note: 'Secondary 3 and 4', url: MOE + '2155cce5-f6b4-4532-897c-c5a8fa1852c6/2020-G2-and-G3-Additional-Mathematics-Syllabuses.pdf' },
-  H1: { tag: 'H1', name: 'H1 Mathematics', note: 'Pre-university, from 2024', url: MOE + 'd3d16983-a373-41d4-b66d-6e07aa3b5023/2024-Pre-University-H1-Mathematics.pdf' },
-  H2: { tag: 'H2', name: 'H2 Mathematics', note: 'Pre-university, from 2024', url: MOE + '138f79cf-ec8a-4c4f-a532-b04823e09031/2024-Pre-University-H2-Mathematics.pdf' },
-  FM: { tag: 'H2 Further', name: 'H2 Further Mathematics', note: 'Pre-university, from 2024', url: MOE + 'df441fe7-287f-4006-8fc1-40b49ab9c78c/2024-Pre-University-H2-Further-Mathematics.pdf' },
-  H3: { tag: 'H3', name: 'H3 Mathematics', note: 'Pre-university, from 2025', url: MOE + 'ebe9b0a5-c532-4e8f-a6a1-84ff57a310dc/2025-Pre-University-H3-Mathematics.pdf' },
+  P: { tag: 'Pri', name: 'Primary Mathematics', note: 'P1 to P6, updated October 2025', url: MOE + '92bff26d-b2b4-4535-b868-b8415c744b91/2021-Primary-Mathematics-Syllabus-P1-to-P6-Updated-October-2025.pdf' },
+  G1: { tag: 'G1MA', name: 'G1 Mathematics', note: 'Secondary 1 to 4', url: MOE + '3118d4e6-1722-475e-a21a-7117aba21277/2020-G1-Mathematics-Syllabus.pdf' },
+  G2: { tag: 'G2MA', name: 'G2 Mathematics', note: 'Secondary 1 to 4', url: G23 },
+  G3: { tag: 'G3MA', name: 'G3 Mathematics', note: 'Secondary 1 to 4', url: G23 },
+  A2: { tag: 'G2AM', name: 'G2 Additional Mathematics', note: 'Secondary 3 and 4', url: MOE + '2155cce5-f6b4-4532-897c-c5a8fa1852c6/2020-G2-and-G3-Additional-Mathematics-Syllabuses.pdf' },
+  A3: { tag: 'G3AM', name: 'G3 Additional Mathematics', note: 'Secondary 3 and 4', url: MOE + '2155cce5-f6b4-4532-897c-c5a8fa1852c6/2020-G2-and-G3-Additional-Mathematics-Syllabuses.pdf' },
+  H1: { tag: 'H1MA', name: 'H1 Mathematics', note: 'Pre-university, from 2024', url: MOE + 'd3d16983-a373-41d4-b66d-6e07aa3b5023/2024-Pre-University-H1-Mathematics.pdf' },
+  H2: { tag: 'H2MA', name: 'H2 Mathematics', note: 'Pre-university, from 2024', url: MOE + '138f79cf-ec8a-4c4f-a532-b04823e09031/2024-Pre-University-H2-Mathematics.pdf' },
+  FM: { tag: 'H2FM', name: 'H2 Further Mathematics', note: 'Pre-university, from 2024', url: MOE + 'df441fe7-287f-4006-8fc1-40b49ab9c78c/2024-Pre-University-H2-Further-Mathematics.pdf' },
+  H3: { tag: 'H3MA', name: 'H3 Mathematics', note: 'Pre-university, from 2025', url: MOE + 'ebe9b0a5-c532-4e8f-a6a1-84ff57a310dc/2025-Pre-University-H3-Mathematics.pdf' },
 };
 
 export const TOPICS = {}; // key → { label, in: { syllabus: [[level, code], …] } }

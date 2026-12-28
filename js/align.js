@@ -1,5 +1,5 @@
 // align.html: which MOE syllabus topics each page of the site practises, and what each syllabus still needs.
-import { SYLLABUSES as SYL, TOPICS, PAGES } from './content/align.js?v=20261229b';
+import { SYLLABUSES as SYL, TOPICS, PAGES } from './content/align.js?v=20261229f';
 import { UNITS as P4 } from './content/catalog.js';
 import { UNITS as P1 } from './content/p1/catalog.js';
 import { UNITS as P2 } from './content/p2/catalog.js';
@@ -19,7 +19,7 @@ const $ = id => document.getElementById(id);
 /** How high a syllabus entry sits: P1 is 1, Secondary 1 is 7, Secondary 3/4 and A-Math are 9, pre-university is 11. */
 const rankOf = (s, level) => s === 'P' ? +level : s[0] === 'A' ? 9 : s[0] === 'G' ? 6 + +level : 11;
 const SEC = { 1: 'Sec 1', 2: 'Sec 2', 3: 'Sec 3/4' };
-const levelName = (s, level) => s === 'P' ? 'P' + level : s[0] === 'G' ? `${SYL[s].tag} ${SEC[level]}` : SYL[s].tag;
+const levelName = (s, level) => s === 'P' ? `Pri ${level}` : s[0] === 'G' ? `${SYL[s].tag} ${SEC[level]}` : SYL[s].tag;
 
 /** One tag for each level of each syllabus that has the topic. */
 function chips(key, part, only) {
@@ -55,10 +55,11 @@ const has = (page, s, fullOnly) => page.topics.some(x => TOPICS[x.key].in[s] && 
 
 const state = { tag: '', level: '', view: 'pages', full: false };
 const readHash = () => { const q = new URLSearchParams(location.hash.slice(1));
-  const tag = q.get('tag') === 'AM' ? 'A3' : q.get('tag'); state.tag = SYL[tag] ? tag : ''; state.view = q.get('view') === 'topics' ? 'topics' : 'pages';
+  const tag = q.get('tag') === 'AM' ? 'A3' : q.get('tag'); state.tag = ORDER.find(s => s === tag || SYL[s].tag === tag) || ''; // older links use the short keys
+  state.view = q.get('view') === 'topics' ? 'topics' : 'pages';
   state.level = LEVELS[q.get('level') - 1] ? q.get('level') : ''; state.full = q.get('full') === '1'; };
 function writeHash() { const q = new URLSearchParams();
-  if (state.view === 'topics') q.set('view', 'topics'); if (state.tag) q.set('tag', state.tag);
+  if (state.view === 'topics') q.set('view', 'topics'); if (state.tag) q.set('tag', SYL[state.tag].tag);
   if (state.view === 'pages' && state.level) q.set('level', state.level); if (state.view === 'pages' && state.full) q.set('full', '1');
   history.replaceState(null, '', q.size ? '#' + q : location.pathname + location.search); }
 
@@ -91,7 +92,7 @@ function renderTopics() {
         body += `<tr class="${kind}"><td>${esc(TOPICS[key].label)}<br>${chips(key, false, s)}</td><td>${kind === 'none' ? '<b class="gap">No page yet</b>' : links(full, 'Practised in') + links(some, 'Partly in')}</td></tr>`;
       }
     }
-    html += `<h2>${SYL[s].name}</h2><p class="cover">${n.full} ${n.full === 1 ? 'topic' : 'topics'} practised, ${n.part} touched in part, ${n.none} with no page yet. <a href="${SYL[s].url}">MOE syllabus (PDF)</a>, ${SYL[s].note}.</p>
+    html += `<h2>${SYL[s].name} (${SYL[s].tag})</h2><p class="cover">${n.full} ${n.full === 1 ? 'topic' : 'topics'} practised, ${n.part} touched in part, ${n.none} with no page yet. <a href="${SYL[s].url}">MOE syllabus (PDF)</a>, ${SYL[s].note}.</p>
       <table class="al"><thead><tr><th scope="col">Syllabus topic</th><th scope="col">Pages on this site</th></tr></thead><tbody>${body}</tbody></table>`;
   }
   $('out').innerHTML = html; $('count').textContent = state.tag ? '' : 'Choose a syllabus above to see one at a time.';
@@ -106,7 +107,7 @@ function render() {
 
 $('tags').innerHTML = `<button type="button" data-tag="">All</button>` + ORDER.map(s => `<button type="button" class="${s}" data-tag="${s}">${SYL[s].tag} <small>${rows.filter(r => has(r.page, s)).length}</small></button>`).join('');
 $('level').innerHTML = '<option value="">All levels</option>' + LEVELS.map(L => `<option value="${L.rank}">${L.name}</option>`).join('');
-$('sources').innerHTML = ORDER.map(s => `<li><a href="${SYL[s].url}">${SYL[s].name}</a> (${SYL[s].note})</li>`).join('');
+$('sources').innerHTML = ORDER.map(s => `<li><b>${SYL[s].tag}</b>: <a href="${SYL[s].url}">${SYL[s].name}</a> (${SYL[s].note})</li>`).join('');
 document.addEventListener('click', e => { const b = e.target.closest('[data-tag],[data-view]'); if (!b) return;
   if ('tag' in b.dataset) state.tag = b.dataset.tag; else state.view = b.dataset.view; render(); });
 $('level').addEventListener('change', e => { state.level = e.target.value; render(); });
