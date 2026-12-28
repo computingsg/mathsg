@@ -128,7 +128,7 @@ const t11 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'A tissue box is a cuboid. How many faces, edges and corners does it have?', art: solids(['cuboid']),
       template: '{0} faces, {1} edges, {2} corners', blanks: [{ answer: 6 }, { answer: 12 }, { answer: 8 }], hint: 'A cuboid is like a stretched cube.', solution: ['A cuboid has the same parts as a cube, just with different lengths.', '<b>6</b> faces, <b>12</b> edges and <b>8</b> corners.'] },
   ],
-  adult: '<b>Syllabus link:</b> MOE P1 Geometry (recognising 2D and 3D shapes). The point-line-face-solid idea and counting edges are enrichment.<br><b>Common mistakes:</b> counting only the faces you can see in a picture; mixing up edges and corners.<br><b>Tip:</b> put a sticker on each corner of a real box and count; run a finger along each edge.',
+  adult: '<b>Syllabus link:</b> 2D shapes are MOE P1 Geometry and 3D shapes are MOE P2. The point-line-face-solid idea and counting edges are enrichment.<br><b>Common mistakes:</b> counting only the faces you can see in a picture; mixing up edges and corners.<br><b>Tip:</b> put a sticker on each corner of a real box and count; run a finger along each edge.',
 };
 
 // ---------- t12 · Solid shapes ----------
@@ -174,7 +174,7 @@ const t12 = {
     { id: 'h', level: 3, type: 'mcq', prompt: 'You look at a solid from the side and see a <b>triangle</b>. From the top you see a <b>circle</b>. What is it?',
       options: ['a cylinder', 'a cone', 'a sphere', 'a cube'], answer: 1, hint: 'Which solid comes to a point?', solution: ['From the side, a cone looks like a triangle. From the top, you see its round base.', 'It is <b>a cone</b>.'] },
   ],
-  adult: '<b>Syllabus link:</b> MOE P1 Geometry (recognising and naming 3D shapes such as cube, cuboid, cylinder and cone). Views from the side and top (h) are enrichment.<br><b>Common mistakes:</b> calling a cube a "square" and a sphere a "circle"; forgetting that a cylinder can stand still on its flat face.<br><b>Tip:</b> go on a shape hunt in the kitchen: cans, boxes, oranges and funnels.',
+  adult: '<b>Syllabus link:</b> MOE P2 Geometry (naming and describing 3D shapes: cube, cuboid, cone, cylinder and sphere), so this is an early look at P2 work. Views from the side and top (h) are enrichment.<br><b>Common mistakes:</b> calling a cube a "square" and a sphere a "circle"; forgetting that a cylinder can stand still on its flat face.<br><b>Tip:</b> go on a shape hunt in the kitchen: cans, boxes, oranges and funnels.',
 };
 
 // ---------- t13 · Counting cubes ----------
@@ -220,7 +220,7 @@ const t13 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'Chloe builds a staircase that goes up to <b>5</b> steps, in one row: towers of 1, 2, 3, 4 and 5 cubes. How many cubes does she need?',
       template: '{0} cubes', blanks: [{ answer: 15 }], hint: 'Pair 1 + 4 and 2 + 3.', solution: ['1 + 2 + 3 + 4 + 5 = (1 + 4) + (2 + 3) + 5.', '5 + 5 + 5 = <b>15</b> cubes.'] },
   ],
-  adult: '<b>Syllabus link:</b> counting cubes in a picture builds on MOE P1 counting and P1 Geometry; it prepares pupils for volume (P5). Pictures say when no cubes are hidden behind.<br><b>Common mistakes:</b> counting visible faces instead of cubes; forgetting cubes that hold up the cubes you can see.<br><b>Tip:</b> build each stack with Lego or sugar cubes, then take it apart to check the count.',
+  adult: '<b>Syllabus link:</b> counting cubes in a picture builds on MOE P1 counting; 3D shapes are MOE P2. It prepares pupils for volume (P5). Pictures say when no cubes are hidden behind.<br><b>Common mistakes:</b> counting visible faces instead of cubes; forgetting cubes that hold up the cubes you can see.<br><b>Tip:</b> build each stack with Lego or sugar cubes, then take it apart to check the count.',
 };
 
 // ---------- t14 · Flat shapes ----------
@@ -266,7 +266,7 @@ const t14 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'Aisyah cuts <b>one</b> corner off a square piece of paper with one straight cut. How many corners does the new shape have?',
       template: '{0} corners', blanks: [{ answer: 5 }], hint: 'One corner goes away, but the cut makes two new corners.', solution: ['The square had 4 corners. One is cut off: 3 left.', 'The cut makes 2 new corners: 3 + 2 = <b>5</b> corners.'] },
   ],
-  adult: '<b>Syllabus link:</b> MOE P1 Geometry (identifying and naming rectangle, square, circle and triangle; 2D faces of 3D shapes).<br><b>Common mistakes:</b> thinking a square is not a rectangle; thinking a tilted square is a different shape (a "diamond").<br><b>Tip:</b> trace the faces of boxes and cans in the kitchen, and sort the tracings.',
+  adult: '<b>Syllabus link:</b> MOE P1 Geometry (identifying and naming rectangle, square, circle and triangle). The flat faces of 3D shapes link to MOE P2.<br><b>Common mistakes:</b> thinking a square is not a rectangle; thinking a tilted square is a different shape (a "diamond").<br><b>Tip:</b> trace the faces of boxes and cans in the kitchen, and sort the tracings.',
 };
 
 // ---------- t15 · Cutting and joining shapes ----------

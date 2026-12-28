@@ -43,7 +43,7 @@ const KX = (() => { const A = [0, 0], B = [-6, -5], C = [7, -5]; const E = mid(A
 const s2t04 = {
   id: 's2t04',
   title: 'The Perpendicular Bisector',
-  beyond: 'Sec 2 enrichment',
+  beyond: 'Sec 3 topic',
   intro: 'The perpendicular bisector of AB is the line through the midpoint of AB at right angles to it. Every point on it is <b>the same distance from A and from B</b>. That one fact makes isosceles triangles appear everywhere, finds equal lengths, and solves shortest-path puzzles.',
   skills: ['Equal distances from the two ends', 'Reflections and shortest paths'],
   hook: {
@@ -143,7 +143,7 @@ const s2t04 = {
     { id: 'b', level: 3, exam: true, type: 'blanks', prompt: 'In the figure of the last question, DE + DP = 11 and BC = 16. Find the perimeter of △ABC.', template: '{0}', blanks: [{ answer: 38 }],
       hint: 'AB = AE + EB and both are equal to ED.', solution: ['AB = AE + EB = 2ED and AC = AP + PC = 2PD.', 'AB + AC = 2(DE + DP) = 22.', 'Perimeter = 22 + 16 = <b>38</b>.'] },
   ],
-  adult: '<b>Syllabus link.</b> Perpendicular bisectors are constructed in Sec 1 (G3); using them to find equal lengths and shortest paths, with congruent triangles, is Sec 2 enrichment. The hook uses Pythagoras (Sec 2).<br><b>Common mistakes.</b> Thinking a point on the perpendicular bisector must be the midpoint; forgetting that a fold or a reflection keeps lengths, so it also gives equal segments.<br><b>How this page works.</b> The opening puzzle (a fair spot for the Eco Club\'s compost bin) is tried first, then explored with a slider. The second explorer shows a shortest path appearing when M lands on AD. First attempts are not scored.<br><b>21st Century Competencies.</b> Critical thinking (correcting the "midpoint" mistake) and collaboration (three friends sharing out the construction of a meeting point and using the third line as a check).',
+  adult: '<b>Syllabus link.</b> In G3, the properties and construction of perpendicular bisectors are a Sec 3–4 topic (Sec 2 in G1), so this page runs ahead. Shortest paths go further and are enrichment. The hook uses Pythagoras (Sec 2).<br><b>Common mistakes.</b> Thinking a point on the perpendicular bisector must be the midpoint; forgetting that a fold or a reflection keeps lengths, so it also gives equal segments.<br><b>How this page works.</b> The opening puzzle (a fair spot for the Eco Club\'s compost bin) is tried first, then explored with a slider. The second explorer shows a shortest path appearing when M lands on AD. First attempts are not scored.<br><b>21st Century Competencies.</b> Critical thinking (correcting the "midpoint" mistake) and collaboration (three friends sharing out the construction of a meeting point and using the third line as a check).',
 };
 
 export default { s2t04 };

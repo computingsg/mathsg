@@ -232,7 +232,7 @@ const s1t04 = {
     { id: 'h', level: 3, exam: true, type: 'blanks', prompt: 'Find the smallest value of |<i>x</i> − 1| + |<i>x</i> − 3| + |<i>x</i> + 5|.', template: '{0}', blanks: [{ answer: 8 }],
       hint: 'The three points are −5, 1 and 3. Put <i>x</i> at the middle one.', solution: ['|<i>x</i> + 5| + |<i>x</i> − 3| ≥ 8, with equality for −5 ≤ <i>x</i> ≤ 3.', '|<i>x</i> − 1| ≥ 0, with equality at <i>x</i> = 1.', 'At <i>x</i> = 1 both are smallest: <b>8</b>.'] },
   ],
-  adult: '<b>Syllabus link.</b> Absolute value is <b>not</b> in the MOE G3 Secondary Mathematics syllabus; the modulus appears later in Additional Mathematics. It is here because the source workbook teaches it at Grade 7, and the "distance" idea makes number-line reasoning very concrete. See also the method page "Zero Points for Absolute Values" and the investigation "The Best Spot for a Parcel Locker".',
+  adult: '<b>Syllabus link.</b> Absolute value is not in the MOE G3 Mathematics or Additional Mathematics syllabus; the modulus is taught in H2 Mathematics. It is here because the source workbook teaches it at Grade 7, and the "distance" idea makes number-line reasoning very concrete. See also the method page "Zero Points for Absolute Values" and the investigation "The Best Spot for a Parcel Locker".',
 };
 
 export default { s1t03, s1t04 };

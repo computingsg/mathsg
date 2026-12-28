@@ -153,7 +153,7 @@ const t21 = {
     { id: 'i', level: 3, type: 'blanks', prompt: 'Arjun\'s father is <b>4 times</b> as old as Arjun. Their ages add up to <b>40</b>. How old will Arjun be in <b>5</b> years?',
       template: '{0}', blanks: [{ answer: 13 }], hint: '5 units = 40.', solution: ['1 unit = 8, so Arjun is 8 now.', 'In 5 years: <b>13</b>.'] },
   ],
-  adult: '<b>Syllabus link:</b> MOE <b>P2–P3</b> word problems with multiplication using the model method; "sum and multiple" models are core preparation for P5–P6 ratio.<br><b>Common mistakes:</b> dividing the total by the "times" number (24 ÷ 3) instead of by the total number of units (24 ÷ 4).<br><b>Tip:</b> always draw the bars, label them, and write the total with a bracket.',
+  adult: '<b>Syllabus link:</b> MOE <b>P2–P3</b> word problems with multiplication using the model method; "sum and multiple" models are core preparation for P6 ratio.<br><b>Common mistakes:</b> dividing the total by the "times" number (24 ÷ 3) instead of by the total number of units (24 ÷ 4).<br><b>Tip:</b> always draw the bars, label them, and write the total with a bracket.',
 };
 
 // ---------- t22 · Difference and times ----------
@@ -202,7 +202,7 @@ const t22 = {
     { id: 'i', level: 3, type: 'blanks', prompt: 'Aisyah is making a coaster with a Peranakan beadwork pattern. She has some red and blue beads. There are <b>3 times</b> as many red beads as blue beads. After Aisyah adds <b>6</b> blue beads, there are <b>10</b> more red beads than blue beads. How many red beads are there?',
       template: '{0}', blanks: [{ answer: 24 }], hint: 'Before adding, the difference was 10 + 6 = 16.', solution: ['Before: difference = 16 = 2 units, so 1 unit = 8 blue beads.', 'Red = 3 × 8 = <b>24</b>. Check: blue becomes 14, and 24 − 14 = 10 ✓'] },
   ],
-  adult: '<b>Syllabus link:</b> MOE <b>P3</b> word problems (model method: comparison model with multiples). These are the "difference and multiple" problems that prepare for P5–P6 ratio.<br><b>Common mistakes:</b> dividing the difference by the "times" number (12 ÷ 3) instead of by times − 1 (12 ÷ 2).<br><b>Tip:</b> shade the extra part of the longer bar and label it with the difference.',
+  adult: '<b>Syllabus link:</b> MOE <b>P3</b> word problems (model method: comparison model with multiples). These are the "difference and multiple" problems that prepare for P6 ratio.<br><b>Common mistakes:</b> dividing the difference by the "times" number (12 ÷ 3) instead of by times − 1 (12 ÷ 2).<br><b>Tip:</b> shade the extra part of the longer bar and label it with the difference.',
 };
 
 // ---------- S3 · Maths Story: crossing every bridge once ----------

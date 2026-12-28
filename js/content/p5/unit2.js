@@ -533,7 +533,7 @@ const t07 = {
       hint: 'Make every part have the factor 4.8: 0.48 × 37.5 = 4.8 × 3.75, and 2.4 × 2 = 4.8 × 1.',
       solution: ['0.48 × 37.5 = 4.8 × 3.75 (point moved). And 2.4 × 2 = 4.8 × 1 (double one, halve the other).', '4.8 × (7.25 + 3.75 − 1) = 4.8 × 10', '= <b>48</b>'] },
   ],
-  adult: '<b>Syllabus link:</b> P5 decimals (multiplying and dividing decimals by whole numbers and by 10, 100, 1000) and P4–P5 mental-calculation strategies. Using the distributive law with decimals and "moving the decimal point" between factors is <b>enrichment</b> that strengthens number sense.<br><b>Common mistakes:</b> moving the decimal point in the same direction in both factors; forgetting the adjustment step in "round and adjust"; using a common factor that only appears in some of the terms.<br><b>Tip:</b> have children estimate first (about how big should the answer be?) so they can spot a misplaced decimal point.',
+  adult: '<b>Syllabus link:</b> P4 and P5 decimals (multiplying and dividing decimals by a 1-digit number in P4, and by 10, 100, 1000 and their multiples in P5) and P4–P5 mental-calculation strategies. Using the distributive law with decimals and "moving the decimal point" between factors is <b>enrichment</b> that strengthens number sense.<br><b>Common mistakes:</b> moving the decimal point in the same direction in both factors; forgetting the adjustment step in "round and adjust"; using a common factor that only appears in some of the terms.<br><b>Tip:</b> have children estimate first (about how big should the answer be?) so they can spot a misplaced decimal point.',
 };
 
 const OP = (c, sym) => `<span style="color:${c};font-weight:900">${sym}</span>`;
@@ -610,7 +610,7 @@ const t08 = {
       hint: 'Start with the innermost bracket: 3 ' + STAR + ' 5.',
       solution: ['3 ' + STAR + ' 5 = (3 + 5) ÷ 2 = 4', '2 ' + STAR + ' 4 = (2 + 4) ÷ 2 = 3', '1 ' + STAR + ' 3 = (1 + 3) ÷ 2 = <b>2</b>'] },
   ],
-  adult: '<b>Syllabus link:</b> "defined operations" are not in the MOE syllabus, but they practise the <b>order of operations</b> (P4–P5) and prepare children for <b>algebra</b> (P6), where letters stand for numbers. This topic is <b>enrichment</b>, common in olympiad papers.<br><b>Common mistakes:</b> swapping a and b; ignoring brackets; forgetting the normal order of operations inside the rule.<br><b>Tip:</b> let children invent their own operation and test a friend. Checking whether a ' + STAR + ' b = b ' + STAR + ' a is a lovely early look at "commutative" rules.',
+  adult: '<b>Syllabus link:</b> "defined operations" are not in the MOE syllabus, but they practise the order of operations (P5) and prepare children for <b>algebra</b> (P6), where letters stand for numbers. This topic is <b>enrichment</b>, common in olympiad papers.<br><b>Common mistakes:</b> swapping a and b; ignoring brackets; forgetting the normal order of operations inside the rule.<br><b>Tip:</b> let children invent their own operation and test a friend. Checking whether a ' + STAR + ' b = b ' + STAR + ' a is a lovely early look at "commutative" rules.',
 };
 
 /* ===================== Story 1: Climbing the Void Deck Stairs ===================== */
@@ -690,7 +690,7 @@ const S1 = {
       hint: 'The 11th Fibonacci number is 89.',
       solution: ['1 + 1 + 2 + 3 + 5 + 8 + 13 + 21 + 34 + 55 = <b>143</b>.', 'The 11th is 34 + 55 = 89, and the 12th is 55 + 89 = <b>144</b>.', 'The sum of the first n Fibonacci numbers is always 1 less than the (n + 2)th one!'] },
   ],
-  adult: '<b>About this story:</b> the Fibonacci sequence is usually introduced with a famous puzzle about rabbits from 13th-century Italy. Here children discover the same numbers on the stairs of an HDB block, through the key idea of thinking about the <b>last move</b> (a first taste of recursion). <b>Syllabus link:</b> number patterns (P4–P5); recursive counting is <b>enrichment</b>.<br><b>Discussion:</b> ask children to find Fibonacci numbers in nature at the Gardens by the Bay domes or the Botanic Gardens: count the spirals on a pine cone or pineapple.',
+  adult: '<b>About this story:</b> the Fibonacci sequence is usually introduced with a famous puzzle about rabbits from 13th-century Italy. Here children discover the same numbers on the stairs of an HDB block, through the key idea of thinking about the <b>last move</b> (a first taste of recursion). <b>Syllabus link:</b> number patterns (P1–P4); recursive counting is <b>enrichment</b>.<br><b>Discussion:</b> ask children to find Fibonacci numbers in nature at the Gardens by the Bay domes or the Botanic Gardens: count the spirals on a pine cone or pineapple.',
 };
 
 export default { p5t02: t02, p5t03: t03, p5t04: t04, p5t05: t05, p5t06: t06, p5t07: t07, p5t08: t08, p5S1: S1 };

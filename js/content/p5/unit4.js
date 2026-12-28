@@ -141,7 +141,7 @@ const t12 = {
       hint: 'Each plant plus its 2 new plants makes 3, so the number of plants triples every minute: 1, 3, 9, …',
       solution: ['Minute 1: 1. Minute 2: 3. Minute 3: 9. Minute 4: 27. Minute 5: 81. Minute 6: 243. Minute 7: 729.', 'The total first reaches 500 in <b>minute 7</b>.'] },
   ],
-  adult: '<b>Syllabus link:</b> P5 number patterns and whole-number multiplication. Repeated doubling is the first look at <b>powers of 2</b> (formally in secondary school), so the topic is <b>enrichment</b>.<br><b>Common mistakes:</b> forgetting to subtract the person who started; multiplying minutes by the number of people instead of counting rounds; stopping one round too early.<br><b>Tip:</b> act it out in class. One child "calls" another by tapping their shoulder, and everyone tapped joins in. Children are always surprised how quickly the whole class is reached.',
+  adult: '<b>Syllabus link:</b> P4 number patterns and whole-number multiplication. Repeated doubling is the first look at <b>powers of 2</b> (formally in secondary school), so the topic is <b>enrichment</b>.<br><b>Common mistakes:</b> forgetting to subtract the person who started; multiplying minutes by the number of people instead of counting rounds; stopping one round too early.<br><b>Tip:</b> act it out in class. One child "calls" another by tapping their shoulder, and everyone tapped joins in. Children are always surprised how quickly the whole class is reached.',
 };
 
 /* ===================== Topic 13: Winning Strategies ===================== */
@@ -278,7 +278,7 @@ const t14 = {
       hint: 'Count the horizontal sticks and the vertical sticks separately. A 2 × 2 grid has 3 rows of 2 horizontal sticks and 3 columns of 2 vertical sticks.',
       solution: ['An n × n grid has (n + 1) rows of n horizontal sticks, and (n + 1) columns of n vertical sticks.', '5 × 5 grid: 6 × 5 = 30 horizontal and 30 vertical.', 'Total = <b>60</b> sticks.'] },
   ],
-  adult: '<b>Syllabus link:</b> number patterns and simple rules are part of P4–P5 problem solving; writing a rule with n is a step towards <b>P6 algebra</b>.<br><b>Common mistakes:</b> multiplying by the figure number without the fixed extra (e.g. 4 × 15 = 60 instead of 64); assuming every pattern adds the same amount (triangle numbers do not).<br><b>Tip:</b> always ask children to explain the rule from the picture, not just from the numbers.',
+  adult: '<b>Syllabus link:</b> number patterns are in P1–P4 of the MOE syllabus. Writing a rule with n uses P6 algebra, and the nth term is a Secondary 1 topic.<br><b>Common mistakes:</b> multiplying by the figure number without the fixed extra (e.g. 4 × 15 = 60 instead of 64); assuming every pattern adds the same amount (triangle numbers do not).<br><b>Tip:</b> always ask children to explain the rule from the picture, not just from the numbers.',
 };
 
 /* ===================== Maths in Life 2: Find the Odd One Out ===================== */

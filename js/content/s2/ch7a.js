@@ -30,7 +30,7 @@ function frame(th) {
 const s2t18 = {
   id: 's2t18',
   title: 'The Midpoint Theorem',
-  beyond: 'Beyond Sec 2',
+  beyond: 'A-Math topic',
   intro: 'The segment joining the midpoints of two sides of a triangle is called a <b>midline</b>. The <b>midpoint theorem</b> says it is parallel to the third side and half as long. A midline is often hidden: when you see one midpoint, look for (or make) a second.',
   skills: ['Use the midline', 'Make a midline'],
   hook: {
@@ -121,7 +121,7 @@ const s2t18 = {
     { id: 'd', level: 2, exam: true, type: 'mcq', prompt: 'In quadrilateral ABCD, P is the midpoint of diagonal BD, and E, F are the midpoints of AB and CD. AD = BC and ∠EPF = 120°. What is ∠PEF?', options: ['30°', '40°', '50°', '60°'], answer: 0,
       hint: 'PE and PF are midlines of △ABD and △BCD.', solution: ['PE = ' + F(1, 2) + 'AD and PF = ' + F(1, 2) + 'BC, so PE = PF.', '∠PEF = (180° − 120°) ÷ 2 = <b>30°</b>.'] },
   ],
-  adult: '<b>Syllabus link.</b> The midpoint theorem is not in the O-level syllabus (it follows from similar triangles, which Sec 2 does meet), so this page is tagged Beyond Sec 2.<br><b>Common mistakes.</b> Halving the wrong side; missing the isosceles triangle hidden by an angle bisector and a perpendicular.<br><b>How this page works.</b> The opening puzzle (measuring a pond nobody can cross) is tried first, then explored by moving the observer. First attempts are not scored.<br><b>21st Century Competencies.</b> Real-world problem solving for the school garden, and critical thinking (spotting which side a midline halves).',
+  adult: '<b>Syllabus link.</b> The midpoint theorem is in G3 Additional Mathematics (proofs in plane geometry), so this page is tagged A-Math topic. It follows from similar triangles, which Sec 2 does meet.<br><b>Common mistakes.</b> Halving the wrong side; missing the isosceles triangle hidden by an angle bisector and a perpendicular.<br><b>How this page works.</b> The opening puzzle (measuring a pond nobody can cross) is tried first, then explored by moving the observer. First attempts are not scored.<br><b>21st Century Competencies.</b> Real-world problem solving for the school garden, and critical thinking (spotting which side a midline halves).',
 };
 
 const s2t19 = {

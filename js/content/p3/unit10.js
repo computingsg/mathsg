@@ -140,7 +140,7 @@ const t25 = {
       template: '{0}', blanks: [{ answer: 10 }],
       hint: 'List them by the hundreds digit: 1, 2, 3 or 4.', solution: ['Hundreds 1: 103, 112, 121, 130 (4). Hundreds 2: 202, 211, 220 (3).', 'Hundreds 3: 301, 310 (2). Hundreds 4: 400 (1).', '4 + 3 + 2 + 1 = <b>10</b>'] },
   ],
-  adult: '<b>Syllabus link:</b> place value up to 10 000 is <b>P3</b>; counting arrangements is enrichment (permutations are taught formally in secondary school).<br><b>Common mistakes:</b> letting 0 be the first digit; forgetting that a used card is gone.<br><b>Tip:</b> use real cards and list the answers for small cases to check the multiplication.',
+  adult: '<b>Syllabus link:</b> place value up to 10 000 is <b>P3</b>; counting arrangements is enrichment (permutations are taught formally at pre-university, in H1 and H2 Mathematics).<br><b>Common mistakes:</b> letting 0 be the first digit; forgetting that a used card is gone.<br><b>Tip:</b> use real cards and list the answers for small cases to check the multiplication.',
 };
 
 export default { p3t24: t24, p3t25: t25 };

@@ -351,7 +351,7 @@ const s2t23 = {
     { id: 'b', level: 2, type: 'mcq', prompt: 'The line <i>y</i> = 2<i>x</i> + <i>b</i> is reflected in the <i>y</i>-axis, and the image passes through (−1, 4). What is <i>b</i>?', options: ['3', '2', '4', '6'], answer: 1,
       hint: 'The image is <i>y</i> = −2<i>x</i> + <i>b</i>.', solution: ['4 = 2 + <i>b</i>, so <b><i>b</i> = 2</b>.'] },
   ],
-  adult: '<b>Syllabus link.</b> Gradient and <i>y</i>-intercept of <i>y</i> = <i>mx</i> + <i>c</i> are in the Sec 2 syllabus; moving lines by translations, reflections and rotations goes further and is tagged Sec 2 enrichment.<br><b>Common mistakes.</b> Adding <i>h</i> when moving right (it is <i>x</i> − <i>h</i>); changing the gradient when translating.<br><b>How this page works.</b> The opening puzzle (a laser in a student-made game) is tried first, then explored by sliding the line. First attempts are not scored.<br><b>21st Century Competencies.</b> Diagnosing an error, and checking an answer with a test point.',
+  adult: '<b>Syllabus link.</b> Gradient and <i>y</i>-intercept of <i>y</i> = <i>mx</i> + <i>c</i> are in the syllabus (graphs and gradient in G3 Sec 1, the equation of a line in Sec 3–4); moving lines by translations, reflections and rotations goes further and is tagged Sec 2 enrichment.<br><b>Common mistakes.</b> Adding <i>h</i> when moving right (it is <i>x</i> − <i>h</i>); changing the gradient when translating.<br><b>How this page works.</b> The opening puzzle (a laser in a student-made game) is tried first, then explored by sliding the line. First attempts are not scored.<br><b>21st Century Competencies.</b> Diagnosing an error, and checking an answer with a test point.',
 };
 
 export default { s2t21, s2t22, s2t23 };

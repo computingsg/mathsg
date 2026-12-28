@@ -174,7 +174,7 @@ const t09 = {
       hint: 'Slide the paths to the edges of the garden. What shape is the grass now?',
       solution: ['Slide the across path to the bottom and the down path to the right.', 'The grass becomes one (10 − 1) m by (10 − 1) m square.', '9 × 9 = <b>81 m²</b>'] },
   ],
-  adult: '<b>Syllabus link:</b> area of rectangles and squares and of figures made of them is a <b>P3</b> topic in the MOE syllabus. "Fill in and subtract" and "the difference is unchanged" are heuristics for non-routine questions.<br><b>Common mistakes:</b> subtracting the wrong piece (reading 9 − 5 as the height); counting the crossing square of two paths twice; trying to find the overlap when it isn\'t needed.<br><b>Tip:</b> draw on squared paper so your child can count squares to check a "clever" answer.',
+  adult: '<b>Syllabus link:</b> area of rectangles and squares is a P3 topic in the MOE syllabus, and figures made of them (composite figures) are P4. "Fill in and subtract" and "the difference is unchanged" are heuristics for non-routine questions.<br><b>Common mistakes:</b> subtracting the wrong piece (reading 9 − 5 as the height); counting the crossing square of two paths twice; trying to find the overlap when it isn\'t needed.<br><b>Tip:</b> draw on squared paper so your child can count squares to check a "clever" answer.',
 };
 
 export default { p3t08: t08, p3t09: t09 };

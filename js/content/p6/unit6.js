@@ -167,7 +167,7 @@ const L3 = {
       hint: 'Let the side of the box be 2r. The pizza has radius r.',
       solution: ['Box: 2r × 2r = 4 × r × r', 'Pizza: 3.14 × r × r', '3.14 ÷ 4 = 0.785 = <b>78.5%</b>, whatever the size of the box!'] },
   ],
-  adult: '<b>Syllabus link:</b> area of a circle is <b>P6</b> (MOE syllabus). The idea that scaling lengths by k scales area by k × k is formally Secondary 2 (similar figures); here pupils discover it by letting the diameter be d, which links to the "let a part be unknown" idea of this unit.<br><b>Common mistakes:</b> adding diameters to compare amounts; using the diameter instead of the radius in π × r × r; thinking twice as wide means twice as much.<br><b>Tip:</b> next time you order pizza, check the prices and sizes together. Larger pizzas are very often better value.',
+  adult: '<b>Syllabus link:</b> area of a circle is <b>P6</b> (MOE syllabus). The idea that scaling lengths by k scales area by k × k is formally Secondary 3–4 (areas of similar figures); here pupils discover it by letting the diameter be d, which links to the "let a part be unknown" idea of this unit.<br><b>Common mistakes:</b> adding diameters to compare amounts; using the diameter instead of the radius in π × r × r; thinking twice as wide means twice as much.<br><b>Tip:</b> next time you order pizza, check the prices and sizes together. Larger pizzas are very often better value.',
 };
 
 export default { p6t19: t19, p6L3: L3 };

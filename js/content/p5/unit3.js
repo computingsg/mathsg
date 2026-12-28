@@ -186,7 +186,7 @@ const t10 = {
       hint: 'Compare triangles ABC and DBC: same base BC, and A and D are on a line parallel to BC. Then take away the shared part OBC.',
       solution: ['Triangles ABC and DBC have the same base BC and the same height (AD ∥ BC), so they have equal areas.', 'Both contain triangle OBC. Take it away from each: ABO and DCO are left.', 'So DCO = ABO = <b>9 cm²</b>. (These two equal side triangles are called the "butterfly wings" of a trapezium.)'] },
   ],
-  adult: '<b>Syllabus link:</b> area of a triangle (base × height ÷ 2) is <b>P5</b>; parallelograms and trapeziums are <b>P6</b>. Using parallel lines to move a vertex while keeping area is <b>enrichment</b> (it becomes a key idea in secondary geometry).<br><b>Common mistakes:</b> measuring a slanted side as the height; thinking a "leaning" triangle is bigger; forgetting that two heights can add up to a known width (question g).<br><b>Tip:</b> use a ruler on paper and slide its tip along a parallel line. Children can trace triangles and cut them to see that the areas match.',
+  adult: '<b>Syllabus link:</b> area of a triangle (base × height ÷ 2) is <b>P5</b>; the area of parallelograms and trapeziums is Secondary 1. Using parallel lines to move a vertex while keeping area is <b>enrichment</b> (it becomes a key idea in secondary geometry).<br><b>Common mistakes:</b> measuring a slanted side as the height; thinking a "leaning" triangle is bigger; forgetting that two heights can add up to a known width (question g).<br><b>Tip:</b> use a ruler on paper and slide its tip along a parallel line. Children can trace triangles and cut them to see that the areas match.',
 };
 
 /* ===================== Topic 11: Surface Area Shortcuts ===================== */

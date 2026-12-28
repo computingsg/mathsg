@@ -140,7 +140,7 @@ const t05 = {
       options: ['2 + 3 × 4 − 1', '(2 + 3) × 4 − 1', '2 + 3 × (4 − 1)', '(2 + 3) × (4 − 1)'], answer: 1,
       hint: 'Work out all four.', solution: ['2 + 12 − 1 = 13', '5 × 4 − 1 = <b>19</b>', '2 + 3 × 3 = 11', '5 × 3 = 15', 'The biggest is (2 + 3) × 4 − 1 = 19.'] },
   ],
-  adult: '<b>Syllabus link:</b> the order of operations and brackets are MOE <b>P4</b> topics (Whole Numbers: order of operations). This page is enrichment for P2 and uses only small numbers.<br><b>Common mistakes:</b> always working from left to right; doing the square brackets before the round brackets inside them.<br><b>Tip:</b> underline the part to work out first, rewrite the sentence with that part replaced by its answer, and repeat.',
+  adult: '<b>Syllabus link:</b> the order of operations and brackets are MOE P5 topics (Whole Numbers: Four Operations). This page is enrichment for P2 and uses only small numbers.<br><b>Common mistakes:</b> always working from left to right; doing the square brackets before the round brackets inside them.<br><b>Tip:</b> underline the part to work out first, rewrite the sentence with that part replaced by its answer, and repeat.',
 };
 
 export default { p2t04: t04, p2t05: t05 };

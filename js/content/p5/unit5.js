@@ -102,7 +102,7 @@ const t15 = {
       hint: 'Together they close 2.5 m every second, so the first meeting is at 60 ÷ 2.5 seconds. Then draw a time-line: where is each girl every 20 seconds?',
       solution: ['First meeting: 60 ÷ 2.5 = <b>24 s</b> (Aisyah has walked 36 m).', 'Aisyah reaches the far end at 40 s and turns; Chloe reaches the other end at 60 s and turns. They now walk towards each other again.', 'Second meeting at <b>72 s</b> (12 m from Aisyah\'s starting end).', 'Next, both reach the same end at 120 s, which is after 100 s.', 'So they meet face to face <b>2</b> times.'] },
   ],
-  adult: '<b>Syllabus link:</b> reading line graphs is P4–P5 data analysis; distance–time relationships (speed) are <b>no longer in the MOE primary syllabus</b>, so this topic is <b>enrichment</b>, using metres per minute to keep the numbers friendly.<br><b>Common mistakes:</b> reading a flat part as "slow" instead of "stopped"; forgetting to include stopping time in average speed; mixing up "distance from home" with "distance travelled".<br><b>Tip:</b> ask children to tell the story of a graph in words before doing any calculation.',
+  adult: '<b>Syllabus link:</b> reading line graphs is P4 Statistics; distance–time relationships (speed) are <b>no longer in the MOE primary syllabus</b>, so this topic is <b>enrichment</b>, using metres per minute to keep the numbers friendly.<br><b>Common mistakes:</b> reading a flat part as "slow" instead of "stopped"; forgetting to include stopping time in average speed; mixing up "distance from home" with "distance travelled".<br><b>Tip:</b> ask children to tell the story of a graph in words before doing any calculation.',
 };
 
 /* ===================== Topic 16: Catching Up ===================== */

@@ -93,7 +93,7 @@ const t02 = {
       template: 'about {0} m', blanks: [{ answer: 12 }],
       hint: 'Two strides make 100 cm = 1 m.', solution: ['2 strides = 100 cm = 1 m.', '24 strides = 12 lots of 2 strides = <b>12 m</b>.'] },
   ],
-  adult: '<b>Syllabus link:</b> MOE <b>P2</b> Measurement: length in metres and centimetres, comparing and ordering lengths. Converting compound units (2 m 40 cm = 240 cm) is P3 work, so it appears here only in ★★ and ★★★ questions.<br><b>Common mistakes:</b> writing 2 m 5 cm as 25 cm; choosing a unit without picturing the real object.<br><b>Tip:</b> keep "benchmarks" in mind: a finger is about 1 cm, a big step or a door width is about 1 m.',
+  adult: '<b>Syllabus link:</b> MOE <b>P2</b> Measurement: length in metres, comparing and ordering lengths. Centimetres are MOE P1. Converting compound units (2 m 40 cm = 240 cm) is P3 work, so it appears here only in ★★ and ★★★ questions.<br><b>Common mistakes:</b> writing 2 m 5 cm as 25 cm; choosing a unit without picturing the real object.<br><b>Tip:</b> keep "benchmarks" in mind: a finger is about 1 cm, a big step or a door width is about 1 m.',
 };
 
 // ---------- t03 · Units of mass ----------

@@ -279,7 +279,7 @@ const t07 = {
       hint: 'The perimeter is made of three curves only: one big half-circle and two small half-circles. Compare the two small ones with the big one.',
       solution: ['Big curve: 3.14 × 12 ÷ 2 = 18.84 cm', 'Small curves: 3.14 × 4 ÷ 2 + 3.14 × 8 ÷ 2 = 6.28 + 12.56 = 18.84 cm (the same as the big curve!)', 'Perimeter = 18.84 + 18.84 = <b>37.68 cm</b>'] },
   ],
-  adult: '<b>Syllabus link:</b> circumference of circles, semicircles and quarter circles, and perimeter of composite figures, is core <b>P6</b> work (MOE 2021 syllabus). The "joining arcs" ideas (corner arcs make a semicircle or a circle; small circles along a diameter) use the P5 facts that the angles of a triangle add to 180° and of a four-sided figure to 360°.<br><b>Common mistakes:</b> forgetting the straight edges of a semicircle or quarter circle; counting dashed lines that lie inside a shape; using the radius where the formula needs the diameter.<br><b>Tip:</b> next Sports Day, look at the staggered start lines. The gap between lanes is about π × 2 × lane width.',
+  adult: '<b>Syllabus link:</b> circumference of circles, semicircles and quarter circles, and perimeter of composite figures, is core <b>P6</b> work (MOE 2021 syllabus). The "joining arcs" ideas (corner arcs make a semicircle or a circle; small circles along a diameter) use the facts that the angles of a triangle add to 180° (P5) and those of a four-sided figure to 360° (secondary school).<br><b>Common mistakes:</b> forgetting the straight edges of a semicircle or quarter circle; counting dashed lines that lie inside a shape; using the radius where the formula needs the diameter.<br><b>Tip:</b> next Sports Day, look at the staggered start lines. The gap between lanes is about π × 2 × lane width.',
 };
 
 // ---------- t08 ----------
@@ -549,7 +549,7 @@ const t11 = {
       hint: 'The 31.4 cm edge becomes the circumference. Use it to find the radius.',
       solution: ['Circumference = 31.4 cm, so diameter = 31.4 ÷ 3.14 = 10 cm and radius = 5 cm.', 'Curved surface = the card = 31.4 × 20 = 628 cm²', 'Two circles: 2 × 3.14 × 5 × 5 = 157 cm²', 'Total = 628 + 157 = <b>785 cm²</b>'] },
   ],
-  adult: '<b>Syllabus link:</b> P6 pupils learn volume of cubes and cuboids and identify nets of 3-D shapes (P4). Surface area of <b>cylinders</b> and cones is <b>Secondary 2</b> work. This topic previews it using only P6 circle formulas and the idea of unrolling a net.<br><b>Common mistakes:</b> using the radius instead of the diameter for the circumference; adding two circles for an open container; forgetting that cutting a solid creates <b>new</b> faces.<br><b>Tip:</b> peel the label off a real can and measure it. The label\'s length really is the can\'s circumference.',
+  adult: '<b>Syllabus link:</b> pupils learn volume of cubes and cuboids in P5–P6 and identify nets of 3-D shapes in P4. Surface area is Secondary 1 work for cylinders and Secondary 2 work for cones (G2 and G3). This topic previews it using only P6 circle formulas and the idea of unrolling a net.<br><b>Common mistakes:</b> using the radius instead of the diameter for the circumference; adding two circles for an open container; forgetting that cutting a solid creates <b>new</b> faces.<br><b>Tip:</b> peel the label off a real can and measure it. The label\'s length really is the can\'s circumference.',
 };
 
 // ---------- t12 ----------
@@ -615,7 +615,7 @@ const t12 = {
       hint: 'The side you spin round becomes the height. The other side becomes the radius.',
       solution: ['Round a 4 cm side: height 4, radius 6. Volume = 3.14 × 6 × 6 × 4 = <b>452.16 cm³</b>', 'Round a 6 cm side: height 6, radius 4. Volume = 3.14 × 4 × 4 × 6 = <b>301.44 cm³</b>', 'Same rectangle, different cylinders!'] },
   ],
-  adult: '<b>Syllabus link:</b> P6 covers the volume of cubes and cuboids and finding one dimension from the volume. Volume of <b>cylinders and cones</b> is <b>Secondary 2</b> work; here it extends the "base area × height" idea pupils already use for cuboids.<br><b>Common mistakes:</b> using the diameter as the radius; forgetting the ' + F(1, 3) + ' for a cone; forgetting to convert m³ to litres (× 1000); rounding the number of trips down instead of up.<br><b>Tip:</b> fill a paper cone and a paper cylinder with rice to see that three cones fill one cylinder.',
+  adult: '<b>Syllabus link:</b> P5 covers the volume of cubes and cuboids, and P6 finding one dimension from the volume. Volume is Secondary 1 work for cylinders and Secondary 2 work for cones (G2 and G3); here it extends the "base area × height" idea pupils already use for cuboids.<br><b>Common mistakes:</b> using the diameter as the radius; forgetting the ' + F(1, 3) + ' for a cone; forgetting to convert m³ to litres (× 1000); rounding the number of trips down instead of up.<br><b>Tip:</b> fill a paper cone and a paper cylinder with rice to see that three cones fill one cylinder.',
 };
 
 // ---------- L1 · Sprinklers on the rooftop farm ----------

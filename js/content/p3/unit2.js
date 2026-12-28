@@ -172,7 +172,7 @@ const t04 = {
       hint: 'Each 1 cm³ cube pushes up exactly 1 mL of water.',
       solution: ['Rise: 427 − 400 = 27 mL = 27 cm³', 'Each cube is 1 cm³, so <b>27</b> cubes.'] },
   ],
-  adult: '<b>Syllabus link:</b> litres and millilitres are <b>P2–P3</b> in the MOE syllabus. Volume in cm³ and unit cubes is <b>P4–P5</b>, so that part is enrichment here, linked to the familiar fact that 1 cm³ of water = 1 mL.<br><b>Common mistakes:</b> adding L and mL without converting; writing 2 L 40 mL as 240 mL; mixing up mL and L when estimating.<br><b>Tip:</b> read the labels on drinks at home: 250 mL packets, 1 L cartons and 1.5 L bottles make the units feel real.',
+  adult: '<b>Syllabus link:</b> litres and millilitres are <b>P2–P3</b> in the MOE syllabus. Volume in cm³ and unit cubes is P5, so that part is enrichment here, linked to the familiar fact that 1 cm³ of water = 1 mL.<br><b>Common mistakes:</b> adding L and mL without converting; writing 2 L 40 mL as 240 mL; mixing up mL and L when estimating.<br><b>Tip:</b> read the labels on drinks at home: 250 mL packets, 1 L cartons and 1.5 L bottles make the units feel real.',
 };
 
 // ---------- S1 · Pick's rule on the geoboard ----------

@@ -136,7 +136,7 @@ const t17 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'Aisyah builds a staircase pattern: step 1 uses 1 block, step 2 uses 3 blocks, step 3 uses 6 blocks, step 4 uses 10 blocks. How many blocks for <b>step 5</b>?',
       template: '{0} blocks', blanks: [{ answer: 15 }], hint: 'The jumps are +2, +3, +4, …', solution: ['1, 3, 6, 10: the jumps are +2, +3, +4. Next jump: +5.', '10 + 5 = <b>15</b> blocks.'] },
   ],
-  adult: '<b>Syllabus link:</b> MOE P1 Geometry (patterns: completing patterns by shape, size and colour). Finding the n-th term and growing patterns are enrichment.<br><b>Common mistakes:</b> choosing a repeating unit that is too short (red-blue instead of red-blue-blue); counting the groups wrongly.<br><b>Tip:</b> thread beads or line up Lego in a pattern and ask "what will the 15th one be?" before checking.',
+  adult: '<b>Syllabus link:</b> MOE P2 Geometry (making and completing patterns by shape, size, colour and orientation), so this is an early look at P2 work. Finding the n-th term and growing patterns are enrichment.<br><b>Common mistakes:</b> choosing a repeating unit that is too short (red-blue instead of red-blue-blue); counting the groups wrongly.<br><b>Tip:</b> thread beads or line up Lego in a pattern and ask "what will the 15th one be?" before checking.',
 };
 
 // ---------- t18 · Missing digits in + and − ----------

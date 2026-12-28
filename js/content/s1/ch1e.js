@@ -80,7 +80,7 @@ const s1M1 = {
     { id: 'f', level: 3, exam: true, type: 'blanks', prompt: 'Find the largest and smallest values of |<i>x</i> − 3| − |<i>x</i> + 5|.', template: 'Largest {0}, smallest {1}', blanks: [{ answer: 8, signed: true, label: 'largest' }, { answer: -8, signed: true, label: 'smallest' }],
       hint: 'For <i>x</i> ≤ −5 and <i>x</i> ≥ 3 the expression is constant.', solution: ['<i>x</i> &lt; −5: (3 − <i>x</i>) + (<i>x</i> + 5) = 8.', '−5 ≤ <i>x</i> &lt; 3: (3 − <i>x</i>) − (<i>x</i> + 5) = −2<i>x</i> − 2, from 8 down to −8.', '<i>x</i> ≥ 3: (<i>x</i> − 3) − (<i>x</i> + 5) = −8.', 'Largest <b>8</b>, smallest <b>−8</b>.'] },
   ],
-  adult: '<b>Syllabus link.</b> Not in the MOE G3 syllabus (absolute value is Additional Mathematics, Sec 3–4). It is a clean introduction to case analysis and piecewise expressions.',
+  adult: '<b>Syllabus link.</b> Not in the MOE G3 syllabus (absolute value is taught in H2 Mathematics). It is a clean introduction to case analysis and piecewise expressions.',
 };
 
 const s1E1 = {
@@ -146,7 +146,7 @@ const s1E1 = {
     { id: 'c', level: 3, type: 'blanks', prompt: 'Let <i>S</i> = 1 + 2 + 2² + 2³ + … + 2<sup>20</sup>. Work out 2<i>S</i> − <i>S</i> to find <i>S</i>. Give your answer as a power of 2 minus a number, e.g. 2^20 - 1.', template: '<i>S</i> = {0}', blanks: [{ kind: 'expr', answer: '2^21-1' }],
       hint: '2<i>S</i> = 2 + 2² + … + 2<sup>21</sup>. Most terms cancel.', solution: ['2<i>S</i> − <i>S</i> = 2<sup>21</sup> − 1.', 'So <i>S</i> = <b>2<sup>21</sup> − 1</b> = 2 097 151.'] },
   ],
-  adult: '<b>Syllabus link.</b> Powers and standard form are in MOE G3 Secondary 1–2 (indices are Sec 3). The investigation is about the growth of doubling, unit conversion and estimation with 2<sup>10</sup> ≈ 10<sup>3</sup>.',
+  adult: '<b>Syllabus link.</b> Squares and cubes are in MOE G3 Secondary 1; indices and standard form are Secondary 3–4. The investigation is about the growth of doubling, unit conversion and estimation with 2<sup>10</sup> ≈ 10<sup>3</sup>.',
 };
 
 const s1E2 = {

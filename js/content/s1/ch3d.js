@@ -302,7 +302,7 @@ const s1E3 = {
     { id: 'e', level: 2, type: 'blanks', prompt: 'At Uncle Lim\'s fruit stall, the red basket holds 3 red apples and 2 green apples and costs $4.20. The blue basket holds 2 red apples and 3 green apples and costs $4.30. Use determinants to find the price of each kind of apple.', template: 'Red apple: {0} cents &nbsp; Green apple: {1} cents', blanks: [{ answer: 80 }, { answer: 90 }],
       hint: 'Work in cents: 3<i>r</i> + 2<i>g</i> = 420, 2<i>r</i> + 3<i>g</i> = 430. <i>D</i> = 9 − 4 = 5.', solution: ['<i>D</i><sub><i>r</i></sub> = 1260 − 860 = 400, so <i>r</i> = <b>80</b>.', '<i>D</i><sub><i>g</i></sub> = 1290 − 840 = 450, so <i>g</i> = <b>90</b>.', 'Check: 240 + 180 = 420 ✓ and 160 + 270 = 430 ✓'] },
   ],
-  adult: '<b>Beyond Sec 1.</b> Determinants and matrices belong to pre-university Further Mathematics. Here they appear only as an investigation, using the "box of four numbers" from Topic 5.',
+  adult: '<b>Beyond Sec 1.</b> Matrices are in G3 Secondary 3–4, but determinants belong to H2 Further Mathematics. Here they appear only as an investigation, using the "box of four numbers" from Topic 5.',
 };
 
 const s1E4 = {

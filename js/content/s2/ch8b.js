@@ -50,7 +50,7 @@ function packs(x) {
 const s2t24 = {
   id: 's2t24',
   title: 'Lines and Geometry',
-  beyond: 'Sec 2 enrichment',
+  beyond: 'Sec 3 topic',
   intro: 'Once lines are written as equations, geometry turns into algebra: crossing points come from solving equations, lengths along the axes are coordinates, and areas come from bases and heights on the grid. Shortest paths use the reflection trick on a grid, and angle conditions often hide a parallel line or an isosceles triangle.',
   skills: ['Areas on a grid', 'Shortest paths on a grid', 'Equal angles'],
   hook: {
@@ -152,13 +152,13 @@ const s2t24 = {
     { id: 'b', level: 2, exam: true, type: 'blanks', prompt: 'A is on the positive <i>y</i>-axis and B on the positive <i>x</i>-axis, with OA = 2OB. The area of △AOB is 16. Find A and B.', template: 'A = {0}, B = {1}', blanks: [{ kind: 'pair', answer: [0, 8] }, { kind: 'pair', answer: [4, 0] }],
       hint: F(1, 2) + ' × OB × 2OB = 16.', solution: ['OB<sup>2</sup> = 16, OB = 4, OA = 8: <b>A(0, 8), B(4, 0)</b>.'] },
   ],
-  adult: '<b>Syllabus link.</b> Coordinates, gradients and equations of lines are in the Sec 2 syllabus; combining them with area, shortest-path and angle conditions is multi-step and tagged Sec 2 enrichment.<br><b>Common mistakes.</b> Using a negative coordinate as a length; finding only one case for an angle condition.<br><b>How this page works.</b> The opening puzzle (a herb bed between two paths) is tried first, then explored by moving one path. First attempts are not scored.<br><b>21st Century Competencies.</b> Comparing two solution methods, and measuring a drone\'s flight path on a map.',
+  adult: '<b>Syllabus link.</b> Coordinates and gradient are met in G3 Sec 1; equations of lines and geometry problems with coordinates are Sec 3–4, so this page runs ahead.<br><b>Common mistakes.</b> Using a negative coordinate as a length; finding only one case for an angle condition.<br><b>How this page works.</b> The opening puzzle (a herb bed between two paths) is tried first, then explored by moving one path. First attempts are not scored.<br><b>21st Century Competencies.</b> Comparing two solution methods, and measuring a drone\'s flight path on a map.',
 };
 
 const s2t25 = {
   id: 's2t25',
   title: 'Does Such a Point Exist?',
-  beyond: 'Sec 2 enrichment',
+  beyond: 'Sec 3 topic',
   intro: '"Is there a point that makes this shape isosceles / right-angled / a parallelogram?" Such questions need a careful list of cases. For an isosceles triangle with a known side AB, either AB is one of the equal sides (two cases) or it is the base. For a parallelogram with three known corners, any of the three can be opposite the new one.',
   skills: ['Special triangles', 'Special quadrilaterals'],
   hook: {
@@ -241,7 +241,7 @@ const s2t25 = {
     { id: 'b', level: 2, exam: true, type: 'blanks', prompt: 'The line <i>y</i> = −' + F(3, 4) + '<i>x</i> + <i>b</i> meets the <i>x</i>-axis at A(4, 0) and the <i>y</i>-axis at B. The line <i>y</i> = <i>kx</i> cuts △ABO into two equal areas. Find <i>k</i>.', template: '<i>k</i> = {0}', blanks: [{ answer: '3/4' }],
       hint: 'A line through O halves the triangle when it passes through the midpoint of AB.', solution: ['<i>b</i> = 3, B(0, 3). Midpoint of AB: (2, 1.5).', '<b><i>k</i> = ' + F(3, 4) + '</b>.'] },
   ],
-  adult: '<b>Syllabus link.</b> These existence questions use Sec 2 ideas (coordinates, Pythagoras, properties of parallelograms) but need systematic case analysis, so the page is tagged Sec 2 enrichment.<br><b>Common mistakes.</b> Missing a case; keeping a "solution" that lands on an existing point and makes no triangle.<br><b>How this page works.</b> The opening puzzle (pegs for stage bunting) is tried first, then explored by sliding the peg. First attempts are not scored.<br><b>21st Century Competencies.</b> Checking an answer, and planning a PE drill layout.',
+  adult: '<b>Syllabus link.</b> These existence questions use coordinates, Pythagoras and properties of parallelograms, which Sec 2 pupils know, but geometry problems with coordinates are a Sec 3–4 topic, so this page runs ahead.<br><b>Common mistakes.</b> Missing a case; keeping a "solution" that lands on an existing point and makes no triangle.<br><b>How this page works.</b> The opening puzzle (pegs for stage bunting) is tried first, then explored by sliding the peg. First attempts are not scored.<br><b>21st Century Competencies.</b> Checking an answer, and planning a PE drill layout.',
 };
 
 const s2t26 = {
@@ -340,13 +340,13 @@ const s2t26 = {
     { id: 'a', level: 2, exam: true, type: 'mcq', prompt: 'A profit is <i>W</i> = 160 − 0.3<i>x</i> with 50 ≤ <i>x</i> ≤ 200. What is the greatest profit?', options: ['$145', '$100', '$160', '$115'], answer: 0,
       hint: 'Negative gradient: smallest <i>x</i>.', solution: ['<i>x</i> = 50: 160 − 15 = <b>$145</b>.'] },
   ],
-  adult: '<b>Syllabus link.</b> Linear functions and their graphs in real-world contexts are in the Sec 2 syllabus. The optimisation steps (finding the range of <i>x</i>, then choosing an end point) stretch the routine work.<br><b>Common mistakes.</b> Forgetting the range of <i>x</i>; choosing the cheapest single route instead of comparing whole plans.<br><b>How this page works.</b> The opening puzzle (delivering food packs) is tried first, then explored by changing the plan. First attempts are not scored.<br><b>21st Century Competencies.</b> Comparing options as a consumer, and making a fair group decision.',
+  adult: '<b>Syllabus link.</b> Linear functions and their graphs are in the Sec 1 syllabus for G3 and the Sec 2 syllabus for G1 and G2. The optimisation steps (finding the range of <i>x</i>, then choosing an end point) stretch the routine work.<br><b>Common mistakes.</b> Forgetting the range of <i>x</i>; choosing the cheapest single route instead of comparing whole plans.<br><b>How this page works.</b> The opening puzzle (delivering food packs) is tried first, then explored by changing the plan. First attempts are not scored.<br><b>21st Century Competencies.</b> Comparing options as a consumer, and making a fair group decision.',
 };
 
 const s2M8 = {
   id: 's2M8',
   title: 'Method: Put Geometry on a Grid',
-  beyond: 'Sec 2 enrichment',
+  beyond: 'Sec 3 topic',
   intro: 'When a figure has right angles (squares, rectangles), place it on a coordinate grid. Midpoints are averages, lengths come from Pythagoras, and two lines are perpendicular when their gradients multiply to −1. No clever construction needed.',
   skills: ['Midpoints and lengths', 'Gradients and right angles'],
   practiceTitle: 'Targeted Practice',
@@ -395,7 +395,7 @@ const s2M8 = {
     { id: 'w2', level: 2, think: 'world', type: 'blanks', prompt: 'The school hall is a 30 m × 20 m rectangle. The stage is at the midpoint of one 20 m wall. How far is it in a straight line to a fire exit at a far corner, to 1 decimal place?', template: '{0} m', blanks: [{ answer: 31.6 }],
       hint: 'Put the stage at (0, 10); the far corners are (30, 0) and (30, 20).', solution: ['√(30<sup>2</sup> + 10<sup>2</sup>) = 10√10 ≈ <b>31.6 m</b>.'] },
   ],
-  adult: '<b>Syllabus link.</b> Coordinates, gradient and length of a line segment are Sec 2 topics; using them to solve geometry problems is enrichment.<br><b>Common mistakes.</b> Placing the origin awkwardly so every point has messy coordinates; forgetting that perpendicular gradients multiply to −1.<br><b>21st Century Competencies.</b> Comparing set-ups, and measuring a real space.',
+  adult: '<b>Syllabus link.</b> Finding gradient and length from coordinates, and using them to solve geometry problems, are Sec 3–4 topics, so this page runs ahead.<br><b>Common mistakes.</b> Placing the origin awkwardly so every point has messy coordinates; forgetting that perpendicular gradients multiply to −1.<br><b>21st Century Competencies.</b> Comparing set-ups, and measuring a real space.',
 };
 
 export default { s2t24, s2t25, s2t26, s2M8 };

@@ -134,7 +134,7 @@ const t20 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'A broken ruler only has marks at <b>0</b>, <b>1</b>, <b>3</b> and <b>7</b> cm. Measuring from one mark to another, how many <b>different</b> lengths can you measure?',
       template: '{0} lengths', blanks: [{ answer: 6 }], hint: 'List all pairs of marks and work out each length.', solution: ['0–1: 1, 0–3: 3, 0–7: 7, 1–3: 2, 1–7: 6, 3–7: 4.', 'All 6 lengths are different: <b>6</b> lengths.'] },
   ],
-  adult: '<b>Syllabus link:</b> line segments and straight lines appear in MOE P1 Geometry; counting all segments systematically is enrichment (the triangle numbers 1, 3, 6, 10, 15).<br><b>Common mistakes:</b> counting only neighbouring points; counting AB and BA as two segments.<br><b>Tip:</b> list segments in a neat table, one row for each starting point.',
+  adult: '<b>Syllabus link:</b> measuring and drawing line segments is in MOE P1 (Length); counting all segments systematically is enrichment (the triangle numbers 1, 3, 6, 10, 15).<br><b>Common mistakes:</b> counting only neighbouring points; counting AB and BA as two segments.<br><b>Tip:</b> list segments in a neat table, one row for each starting point.',
 };
 
 // ---------- t21 · Making numbers with cards ----------

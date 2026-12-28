@@ -156,7 +156,7 @@ const l3 = {
       hint: 'n × (n − 1) ÷ 2 = 45. Try some numbers.',
       solution: ['n × (n − 1) = 90 = 10 × 9.', 'The line has <b>10</b> stations.'] },
   ],
-  adult: '<b>About this page:</b> the train is make-believe, but real seat-booking systems (for trains, coaches and flights) really do track which parts of a journey each seat is booked for, so one seat can be sold several times on one trip.<br><b>Syllabus link:</b> systematic listing and counting; the pairs formula n(n − 1) ÷ 2 is enrichment (combinations, Secondary).<br><b>Common mistakes:</b> counting A→B and B→A as one kind on a two-way line; thinking a seat is taken for the whole journey.',
+  adult: '<b>About this page:</b> the train is make-believe, but real seat-booking systems (for trains, coaches and flights) really do track which parts of a journey each seat is booked for, so one seat can be sold several times on one trip.<br><b>Syllabus link:</b> systematic listing and counting; the pairs formula n(n − 1) ÷ 2 is enrichment (combinations, in H1 and H2 Mathematics).<br><b>Common mistakes:</b> counting A→B and B→A as one kind on a two-way line; thinking a seat is taken for the whole journey.',
 };
 
 export default { p5t25: t25, p5L3: l3 };

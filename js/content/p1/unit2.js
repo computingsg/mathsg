@@ -96,7 +96,7 @@ const t04 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'The red ribbon is <b>3</b> squares longer than the blue ribbon. The blue ribbon is <b>2</b> squares longer than the green ribbon. The green ribbon is <b>4</b> squares long. How long is the red ribbon?',
       template: '{0} squares', blanks: [{ answer: 9 }], hint: 'Start with green, then work out blue, then red.', solution: ['Blue = 4 + 2 = 6 squares.', 'Red = 6 + 3 = <b>9</b> squares.'] },
   ],
-  adult: '<b>Syllabus link:</b> MOE P1 Length (comparing and ordering lengths; measuring with non-standard units).<br><b>Common mistakes:</b> comparing without lining up the ends; thinking a bigger number of hand-spans always means a longer object, even when different people measure.<br><b>Tip:</b> line up toothbrushes, shoes and pencils against a wall, and measure the dining table with spoons, then with chopsticks.',
+  adult: '<b>Syllabus link:</b> MOE P1 Length (comparing and ordering lengths in cm). Measuring with squares, paper clips and hand-spans is a first step towards that.<br><b>Common mistakes:</b> comparing without lining up the ends; thinking a bigger number of hand-spans always means a longer object, even when different people measure.<br><b>Tip:</b> line up toothbrushes, shoes and pencils against a wall, and measure the dining table with spoons, then with chopsticks.',
 };
 
 // ---------- t05 · Heavier or lighter ----------
@@ -147,7 +147,7 @@ const t05 = {
     { id: 'i', level: 3, type: 'mcq', prompt: 'A cup and a spoon together weigh the same as a plate. A spoon weighs the same as <b>2</b> forks. Which is <b>heavier</b>: the plate or the cup?',
       options: ['the plate', 'the cup', 'They weigh the same'], answer: 0, hint: 'The plate balances the cup and something else.', solution: ['Plate = cup + spoon.', 'The spoon weighs something, so the <b>plate</b> is heavier than the cup.'] },
   ],
-  adult: '<b>Syllabus link:</b> MOE P1 Mass (comparing and ordering masses; using a balance with non-standard units). Swapping equal masses is an early taste of substitution in algebra.<br><b>Common mistakes:</b> thinking bigger things are always heavier; forgetting to change every item to the same kind when swapping.<br><b>Tip:</b> make a coat-hanger balance with two cups and compare toys, fruit and coins at home.',
+  adult: '<b>Syllabus link:</b> comparing and ordering masses is MOE P2 (Measurement), so this is an early look at P2 work, with a balance instead of kg and g. Swapping equal masses is an early taste of substitution in algebra.<br><b>Common mistakes:</b> thinking bigger things are always heavier; forgetting to change every item to the same kind when swapping.<br><b>Tip:</b> make a coat-hanger balance with two cups and compare toys, fruit and coins at home.',
 };
 
 // ---------- t06 · Faster or slower ----------
@@ -244,7 +244,7 @@ const S1 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'With the baby elephant <b>and</b> a keeper on the raft, it takes <b>21</b> sacks of <b>10 kg</b>. The baby elephant alone took <b>15</b> sacks. How heavy is the keeper?',
       template: '{0} kg', blanks: [{ answer: 60 }], hint: 'How many extra sacks did the keeper need?', solution: ['21 − 15 = 6 extra sacks.', '6 sacks × 10 kg = <b>60 kg</b>.'] },
   ],
-  adult: '<b>About this story:</b> an original Singapore retelling of the classic tale of Cao Chong weighing an elephant with a boat and stones. Swapping a big unknown for many equal known amounts is the idea behind substitution.<br><b>Syllabus link:</b> MOE P1 Mass (non-standard units) and counting in tens (Numbers to 100). Answers above 100 are a P2 preview.<br><b>Tip:</b> float a plastic tub in a basin, mark the water line with a toy inside, then match it with coins.',
+  adult: '<b>About this story:</b> an original Singapore retelling of the classic tale of Cao Chong weighing an elephant with a boat and stones. Swapping a big unknown for many equal known amounts is the idea behind substitution.<br><b>Syllabus link:</b> counting in tens is MOE P1 (Numbers to 100). Mass is MOE P2, so the weighing is an early look at P2 work. Answers above 100 are a P2 preview.<br><b>Tip:</b> float a plastic tub in a basin, mark the water line with a toy inside, then match it with coins.',
 };
 
 // ---------- S2 · Maths Story: Breakfast in Record Time ----------
@@ -293,7 +293,7 @@ const S2 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'Arjun must: put clothes in the washing machine (<b>1</b> min), wait for the wash (<b>10</b> min), hang the clothes (<b>3</b> min). He also wants to do homework (<b>8</b> min). What is the shortest time to finish everything?',
       template: '{0} min', blanks: [{ answer: 14 }], hint: 'Do the homework while the machine washes.', solution: ['1 min to load, then 10 min of washing: homework fits inside.', 'Then hang the clothes: 1 + 10 + 3 = <b>14</b> minutes.'] },
   ],
-  adult: '<b>About this story:</b> an original Singapore version of a classic "planning time" puzzle about making tea efficiently. It introduces the idea of doing tasks in parallel, which underlies scheduling.<br><b>Syllabus link:</b> MOE P1 Time and addition within 20; the planning idea is enrichment.<br><b>Common mistakes:</b> adding every job\'s time even when jobs overlap; overlapping jobs that must come in order.<br><b>Tip:</b> ask your child to plan the morning routine on a strip of paper with coloured bars.',
+  adult: '<b>About this story:</b> an original Singapore version of a classic "planning time" puzzle about making tea efficiently. It introduces the idea of doing tasks in parallel, which underlies scheduling.<br><b>Syllabus link:</b> MOE P1 addition within 20. Working out how long things take is MOE P3 (Time), and the planning idea is enrichment.<br><b>Common mistakes:</b> adding every job\'s time even when jobs overlap; overlapping jobs that must come in order.<br><b>Tip:</b> ask your child to plan the morning routine on a strip of paper with coloured bars.',
 };
 
 export default { p1t04: t04, p1t05: t05, p1t06: t06, p1S1: S1, p1S2: S2 };

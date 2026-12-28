@@ -274,7 +274,7 @@ const L2 = {
     { id: 'i', level: 3, type: 'blanks', prompt: 'A paper is folded in half <b>2</b> times. One corner, where all the folds meet, is cut off with a straight cut. When opened, how many sides does the hole in the middle have?',
       template: '{0} sides', blanks: [{ answer: 4 }], hint: 'The corner where both folds meet is the centre of the paper.', solution: ['The cut corner is at the centre. Each of the 4 layers there gives one straight edge.', 'So the hole is a diamond with <b>4</b> sides.'] },
   ],
-  adult: '<b>Syllabus link:</b> not a syllabus topic. It connects to P2 shapes, P3 line symmetry and P4 symmetric figures, and practises doubling.<br><b>Where the idea comes from:</b> "passing a large object through a small hole" is a classic paper puzzle; the key is that the hole\'s perimeter, not its width, limits what can pass.<br><b>Tip:</b> try every question with real paper, scissors and a hole punch.',
+  adult: '<b>Syllabus link:</b> not a syllabus topic. It connects to P1 shapes and P4 line symmetry, and practises doubling.<br><b>Where the idea comes from:</b> "passing a large object through a small hole" is a classic paper puzzle; the key is that the hole\'s perimeter, not its width, limits what can pass.<br><b>Tip:</b> try every question with real paper, scissors and a hole punch.',
 };
 
 export default { p2t09: t09, p2t10: t10, p2t11: t11, p2L2: L2 };

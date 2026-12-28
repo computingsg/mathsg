@@ -88,7 +88,7 @@ const t01 = {
       hint: 'Two equal totals add up to an even number. What do all five cards add up to?',
       solution: ['1 + 2 + 3 + 4 + 5 = 15.', 'Two equal totals would make an even number (like 7 + 7 or 8 + 8). 15 is odd, so it is <b>not possible</b>.'] },
   ],
-  adult: '<b>Syllabus link:</b> odd and even numbers are not named in the MOE P2 syllabus but build on counting in twos and the multiplication table of 2 (P2).<br><b>Common mistakes:</b> looking at the tens digit instead of the ones digit; thinking that adding two odd numbers gives an odd number.<br><b>Tip:</b> pair up real objects (socks, chopsticks, shoes) before moving to the ones-digit rule.',
+  adult: '<b>Syllabus link:</b> odd and even numbers are in MOE P2 (Numbers up to 1000). They build on counting in twos and the multiplication table of 2.<br><b>Common mistakes:</b> looking at the tens digit instead of the ones digit; thinking that adding two odd numbers gives an odd number.<br><b>Tip:</b> pair up real objects (socks, chopsticks, shoes) before moving to the ones-digit rule.',
 };
 
 export default { p2t01: t01 };

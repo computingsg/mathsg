@@ -327,7 +327,7 @@ const L1 = {
     { id: 'i', level: 3, type: 'blanks', prompt: 'At the pasar malam, a stall owner buys <b>3</b> fans at <b>$15</b> each. She sells <b>2</b> of them at <b>$20</b> each, and the last one at <b>$10</b>. How much does she earn?',
       template: '${0}', blanks: [{ answer: 5 }], hint: 'Money out: 3 × $15.', solution: ['Money out: 3 × $15 = $45.', 'Money in: 2 × $20 + $10 = $50.', '$50 − $45 = <b>$5</b>.'] },
   ],
-  adult: '<b>Syllabus link:</b> MOE <b>P2</b> Money: adding and subtracting money in dollars; P3 word problems on money.<br><b>Where the idea comes from:</b> this is a classic "buy and sell twice" puzzle that has confused adults for generations.<br><b>Common mistakes:</b> subtracting the first buying price from the last selling price; thinking the second purchase "cancels" the first profit.<br><b>Tip:</b> act it out with play money: give each trade a turn and count the coins at the end.',
+  adult: '<b>Syllabus link:</b> MOE P2 Addition and Subtraction, used with whole dollars. Adding and subtracting money in dollars and cents is MOE P3.<br><b>Where the idea comes from:</b> this is a classic "buy and sell twice" puzzle that has confused adults for generations.<br><b>Common mistakes:</b> subtracting the first buying price from the last selling price; thinking the second purchase "cancels" the first profit.<br><b>Tip:</b> act it out with play money: give each trade a turn and count the coins at the end.',
 };
 
 export default { p2t06: t06, p2t07: t07, p2t08: t08, p2S1: S1, p2L1: L1 };

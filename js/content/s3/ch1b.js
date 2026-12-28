@@ -10,7 +10,7 @@ const r2 = v => Math.round(v * 100) / 100;
 const s3t02 = {
   id: 's3t02',
   title: 'Sum and Product of Roots',
-  beyond: 'A-Math topic',
+  beyond: 'Beyond O-level',
   intro: 'If α and β are the roots of <i>ax</i>² + <i>bx</i> + <i>c</i> = 0, then α + β = −[[f:b/a]] and αβ = [[f:c/a]]. With these two facts you can work out things like α² + β² <b>without solving</b>, build an equation from its roots, and pin down unknown constants.',
   skills: ['Sum and product without solving', 'Equations from their roots', 'Conditions on the roots'],
   hook: {
@@ -150,7 +150,7 @@ const s3t02 = {
     { id: 'g', level: 3, exam: true, type: 'blanks', prompt: 'The roots of ' + X + '² − 2026' + X + ' − 2027 = 0 are ' + M + ' and <i>n</i>. Find (' + M + '² − 2025' + M + ' − 2028)(<i>n</i>² − 2025<i>n</i> − 2028).', template: '{0}', blanks: [{ answer: -4052, signed: true }],
       hint: M + '² = 2026' + M + ' + 2027, so the first bracket simplifies a lot.', solution: [M + '² − 2025' + M + ' − 2028 = (2026' + M + ' + 2027) − 2025' + M + ' − 2028 = ' + M + ' − 1. Likewise the second bracket is <i>n</i> − 1.', '(' + M + ' − 1)(<i>n</i> − 1) = ' + M + '<i>n</i> − (' + M + ' + <i>n</i>) + 1 = −2027 − 2026 + 1 = <b>−4052</b>.'] },
   ],
-  adult: '<b>Syllabus link.</b> Not in O-level Mathematics: the sum and product of the roots of a quadratic equation are part of <b>Additional Mathematics</b> (quadratic equations and inequalities, usually Sec 3). The opening puzzle needs only factorising, which O-level pupils know from Sec 2.<br><b>Common mistakes.</b> Sign slips in α + β = −<i>b</i>/<i>a</i>; using the sum and product when Δ &lt; 0; forgetting to reject answers that make Δ negative or lengths negative (questions 3.2 and the Type 3 example).<br><b>Tip.</b> Encourage the habit "replace α² by what the equation says" (questions 1.3, b and g): it is the same idea as substituting a whole expression in Sec 1. <b>21st Century Competencies.</b> Pupils compare a formula-and-surds method with a sum-and-product method and say which is quicker (adaptive thinking), pool three partial facts into one equation (collaboration), and write a proof about where the roots must lie (communication).',
+  adult: '<b>Syllabus link.</b> Not in O-level Mathematics: the sum and product of the roots of a quadratic equation are not in the current MOE Additional Mathematics syllabus either, so this page is enrichment. The opening puzzle needs only factorising, which O-level pupils know from Sec 2.<br><b>Common mistakes.</b> Sign slips in α + β = −<i>b</i>/<i>a</i>; using the sum and product when Δ &lt; 0; forgetting to reject answers that make Δ negative or lengths negative (questions 3.2 and the Type 3 example).<br><b>Tip.</b> Encourage the habit "replace α² by what the equation says" (questions 1.3, b and g): it is the same idea as substituting a whole expression in Sec 1. <b>21st Century Competencies.</b> Pupils compare a formula-and-surds method with a sum-and-product method and say which is quicker (adaptive thinking), pool three partial facts into one equation (collaboration), and write a proof about where the roots must lie (communication).',
 };
 
 export default { s3t02 };

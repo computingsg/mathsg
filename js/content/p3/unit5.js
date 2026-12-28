@@ -149,7 +149,7 @@ const t10 = {
       hint: '17 × 3 − (1 + 2 + … + 9) = ?',
       solution: ['Sides: 17 × 3 = 51. Numbers: 1 + 2 + … + 9 = 45.', 'Corners: 51 − 45 = <b>6</b>, so they are 1, 2 and 3.', 'One way: 1, 5, 9, 2 / 2, 4, 8, 3 / 3, 6, 7, 1.'] },
   ],
-  adult: '<b>Syllabus link:</b> addition within 1000 is <b>P3</b>; number shapes ("magic figures") train the heuristic of finding the key piece and reasoning about totals, which goes beyond the syllabus.<br><b>Common mistakes:</b> trying numbers at random; forgetting that a corner sits on two sides.<br><b>Tip:</b> use number cards on paper circles so your child can move them freely and check each line.',
+  adult: '<b>Syllabus link:</b> addition within 1000 is P2; number shapes ("magic figures") train the heuristic of finding the key piece and reasoning about totals, which goes beyond the syllabus.<br><b>Common mistakes:</b> trying numbers at random; forgetting that a corner sits on two sides.<br><b>Tip:</b> use number cards on paper circles so your child can move them freely and check each line.',
 };
 
 // ---------- t11 · Reasoning with a table ----------
@@ -341,7 +341,7 @@ const t13 = {
       template: '{0}th', blanks: [{ answer: 18 }],
       hint: 'Find the first Saturday, then add weeks.', solution: ['Wednesday 1st → Thursday 2nd → Friday 3rd → Saturday 4th.', 'Saturdays: 4, 11, 18. Her birthday is the <b>18th</b>.'] },
   ],
-  adult: '<b>Syllabus link:</b> reading calendars and days of the week is <b>P2–P3</b>; patterns in number tables link to the P3 syllabus on number patterns. Boxes of dates are a nice introduction to thinking with an unknown (algebra comes in P6).<br><b>Common mistakes:</b> counting the starting day as one of the days; mixing up +7 and +1.<br><b>Tip:</b> take an old calendar and play "I\'m thinking of four dates in a box that add up to…".',
+  adult: '<b>Syllabus link:</b> calendars are not a separate topic in the MOE syllabus; patterns in number tables link to P3 number patterns, and weeks use P3 division with remainder. Boxes of dates are a nice introduction to thinking with an unknown (algebra comes in P6).<br><b>Common mistakes:</b> counting the starting day as one of the days; mixing up +7 and +1.<br><b>Tip:</b> take an old calendar and play "I\'m thinking of four dates in a box that add up to…".',
 };
 
 // ---------- L2 · Maths in Life: the question you can't say no to ----------

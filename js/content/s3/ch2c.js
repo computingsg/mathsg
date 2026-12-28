@@ -9,7 +9,7 @@ const jump = h => x => -0.5 * (x - h) * (x - h) + 4 * (x - h);
 const s3t06 = {
   id: 's3t06',
   title: 'Moving and Reflecting Parabolas',
-  beyond: 'A-Math topic',
+  beyond: 'Beyond O-level',
   intro: 'Slide a parabola, flip it over an axis, or fold the part below the <i>x</i>-axis upwards. Each move changes the equation in a simple way, and the vertex tells you where everything has gone.',
   skills: ['Sliding a parabola', 'Reflecting in an axis', 'Folding up: |y|'],
   hook: {
@@ -141,7 +141,7 @@ const s3t06 = {
     { id: 'e', level: 3, exam: true, type: 'blanks', prompt: 'Solve |' + X + '² − 2' + X + ' − 3| = ' + X + ' + 1.', template: X + ' = {0}', blanks: [{ kind: 'set', answer: [-1, 2, 4] }],
       hint: X + '² − 2' + X + ' − 3 = (' + X + ' − 3)(' + X + ' + 1). Split into the parts where it is ≥ 0 and &lt; 0.', solution: [X + ' ≤ −1 or ' + X + ' ≥ 3: (' + X + ' − 3)(' + X + ' + 1) = ' + X + ' + 1 → (' + X + ' + 1)(' + X + ' − 4) = 0 → ' + X + ' = −1 or 4.', '−1 &lt; ' + X + ' &lt; 3: −(' + X + ' − 3)(' + X + ' + 1) = ' + X + ' + 1 → (' + X + ' + 1)(2 − ' + X + ') = 0 → ' + X + ' = 2.', '<b>' + X + ' = −1, 2 or 4</b>. (A sketch of the W and the line <i>y</i> = ' + X + ' + 1 shows three meeting points.)'] },
   ],
-  adult: '<b>Syllabus link.</b> O-level Mathematics (Sec 3–4) sketches <i>y</i> = ±(<i>x</i> − <i>p</i>)² + <i>q</i>; moving a graph and reflecting it in an axis go a little further, and graphs of |<i>f</i>(<i>x</i>)| are <b>Additional Mathematics</b> (modulus functions).<br><b>Common mistakes.</b> Writing (<i>x</i> + 3) for a move 3 to the right; changing the sign of every term when reflecting in the <i>y</i>-axis (only the odd powers change); folding the whole graph rather than only the part below the axis.<br><b>Tip.</b> Track the vertex: it tells you where the parabola has gone, and the coefficient of <i>x</i>² tells you its shape. <b>21st Century Competencies.</b> Pupils spot and explain a sign error (critical thinking) and test a classmate\'s general claim on an example before trusting it (critical thinking). The opening story shows Arjun crediting a classmate\'s idea in his game (integrity, respect).',
+  adult: '<b>Syllabus link.</b> O-level Mathematics (Sec 3–4) sketches <i>y</i> = ±(<i>x</i> − <i>p</i>)² + <i>q</i>; moving a graph and reflecting it in an axis go a little further, and graphs of |<i>f</i>(<i>x</i>)| are taught in H2 Mathematics, as is moving graphs in general.<br><b>Common mistakes.</b> Writing (<i>x</i> + 3) for a move 3 to the right; changing the sign of every term when reflecting in the <i>y</i>-axis (only the odd powers change); folding the whole graph rather than only the part below the axis.<br><b>Tip.</b> Track the vertex: it tells you where the parabola has gone, and the coefficient of <i>x</i>² tells you its shape. <b>21st Century Competencies.</b> Pupils spot and explain a sign error (critical thinking) and test a classmate\'s general claim on an example before trusting it (critical thinking). The opening story shows Arjun crediting a classmate\'s idea in his game (integrity, respect).',
 };
 
 export default { s3t06 };

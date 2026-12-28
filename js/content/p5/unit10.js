@@ -103,7 +103,7 @@ const t24 = {
       hint: 'Central touches all four others. Colour it first, then go W, N, NE, E.',
       solution: ['C: 4. W (touches C): 3. N (touches C and W): 2. NE (touches C and N): 2. E (touches C and NE): 2.', '4 × 3 × 2 × 2 × 2 = <b>96</b> ways.'] },
   ],
-  adult: '<b>Syllabus link:</b> the multiplication principle is enrichment for primary school (it appears formally in upper secondary). Map colouring builds careful, step-by-step reasoning.<br><b>Common mistakes:</b> multiplying when a region might match an earlier non-neighbour (you must split into cases); forgetting the last region in a ring touches the first.<br><b>Fun fact:</b> mathematicians proved that <b>4 colours are always enough</b> for any flat map (the Four Colour Theorem, 1976, one of the first proofs to need a computer).',
+  adult: '<b>Syllabus link:</b> the multiplication principle is enrichment for primary school (it appears formally at pre-university, in H1 and H2 Mathematics). Map colouring builds careful, step-by-step reasoning.<br><b>Common mistakes:</b> multiplying when a region might match an earlier non-neighbour (you must split into cases); forgetting the last region in a ring touches the first.<br><b>Fun fact:</b> mathematicians proved that <b>4 colours are always enough</b> for any flat map (the Four Colour Theorem, 1976, one of the first proofs to need a computer).',
 };
 
 export default { p5t24: t24 };

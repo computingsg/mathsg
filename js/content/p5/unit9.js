@@ -133,7 +133,7 @@ const t22 = {
       hint: 'Now each square adds THREE numbers: from the left, from below and from the bottom-left diagonal.',
       solution: ['Row 1: 1 1 1 1. Row 2: 1 3 5 7. Row 3: 1 5 13 25. Row 4: 1 7 25 <b>63</b>.', '(Each square = left + below + diagonal below-left.)'] },
   ],
-  adult: '<b>Syllabus link:</b> systematic counting appears across the MOE syllabus, but the <b>addition and multiplication principles</b> are enrichment (and part of Secondary/olympiad combinatorics).<br><b>Common mistakes:</b> drawing routes one by one and missing some; multiplying instead of adding at a corner; forgetting a blocked corner counts as 0.<br><b>Tip:</b> after your child fills in a grid, ask them to check the diagonal pattern 1, 2, 6, 20… (these are Pascal\'s triangle numbers).',
+  adult: '<b>Syllabus link:</b> systematic counting appears across the MOE syllabus, but the <b>addition and multiplication principles</b> are enrichment (taught formally at pre-university, in H1 and H2 Mathematics).<br><b>Common mistakes:</b> drawing routes one by one and missing some; multiplying instead of adding at a corner; forgetting a blocked corner counts as 0.<br><b>Tip:</b> after your child fills in a grid, ask them to check the diagonal pattern 1, 2, 6, 20… (these are Pascal\'s triangle numbers).',
 };
 
 /* ===================== Topic 23: Shortest Routes on Tricky Maps ===================== */
