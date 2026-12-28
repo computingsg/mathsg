@@ -12,7 +12,7 @@ for (const [file, ids] of Object.entries(FILES)) for (const id of ids) fileOf[id
 
 async function fetchFile(file) {
   const level = file.match(/^(s\d)\//)?.[1]; // the primary files have none
-  const extra = level === 's1' ? import('./s1/think.js') : level ? null : import('./competencies.js?v=20261228b');
+  const extra = level === 's1' ? import('./s1/think.js') : level ? null : import('./competencies.js?v=20261229a');
   const [{ default: topics }, more] = await Promise.all([import('./' + file), extra]);
   if (level === 's1') addThink(topics, more.THINK);
   if (level) sortPractice(topics); else more.addCompetencies(topics);

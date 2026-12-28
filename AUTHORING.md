@@ -201,7 +201,7 @@ Pages: `p1L5` (congkak), `p2L6` (festive packets), `p2L7` (five stones), `L4` (c
 - **Last question:** an ungraded `proof` task (survey, design, receipt or family recipe) with a `placeholder`, a model answer and a 3-point checklist.
 - **Balance:** draw on more than one community, name each tradition correctly, and do not claim that every example has the property being taught.
 - **Decimals that do not end:** store them as `-4 / 3`; the engine prints the fraction. Use `reveal: '2.70'` when the revealed answer should look different from the stored number.
-- **Commas:** `1,200` is accepted, but `2,5` is not read as 25.
+- **Big numbers and decimals:** a whole number is typed with digits only. `20000` is accepted; `20,000`, `20.000` and `20 000` are not, and the pupil is told how to type it without losing a try. A decimal can have a point or a comma (`0.5` or `0,5`), so `2,5` is 2.5, never 25. The rules and the note for pupils are in `js/numbers.js`.
 - **Canva downloads:** `curl` from `export-download.canva.com` works in the cloud workspace since 2026-12-22. Still check every picture for flags, words and the corner sparkle.
 - **Everyday questions:** when a P1 to P3 question gets a local setting, keep the numbers so the checks still apply, gloss a word pupils may not know, and update the hint, solution and picture label too.
 - **After changing `css/style.css` or `js/app.js`:** bump the `?v=` date in `index.html`, so returning visitors do not get a new page with old styles (files are cached for 4 hours). For the same reason, put a new shared helper in a **new file**: a new page that imports it from an old cached file would stop the whole site from loading.

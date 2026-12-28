@@ -463,3 +463,12 @@ input.blank.wide{width:12em}
 
 /* while a page downloads, and if it does not arrive */
 .loading{min-height:200px;display:grid;place-content:center;justify-items:center;text-align:center;font-weight:600}
+
+/* ---- how to type numbers (js/numbers.js) ---- */
+.num-note{margin-bottom:18px;padding:14px 20px}
+.num-note summary{cursor:pointer;font-weight:800}
+.num-note p{margin:10px 0}
+.num-note table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.num-note th,.num-note td{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-top:1px solid var(--line)}
+.num-note thead th,.num-note thead td{border-top:0}
+.num-note code{white-space:nowrap;margin-right:6px;display:inline-block}

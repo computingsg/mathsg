@@ -68,7 +68,7 @@ for (const [tid, t] of Object.entries(TOPICS)) for (const q of [...(t.types || [
   if (new Set(ids).size !== ids.length) { bad++; console.log('FAIL around: a page is listed twice'); }
   for (const i of FEATURED) if (!ids.includes(i)) { bad++; console.log('FAIL around: featured page not in a theme ' + i); } }
 // parser sanity
-const pc = [[{ answer: 25 }, '2,5', false], [{ answer: 1000 }, '10,00', false], [{ answer: 1200 }, '1,200', true], [{ answer: 1234567.5 }, '$1,234,567.5', true], [{ answer: 11304 }, '11 304 cm²', true], [{ answer: 11304 }, '11,304', true], [{ answer: -4 / 3 }, '-4/3', true], [{ answer: 0.625 }, '.625', true], [{ answer: 0.625 }, '5/8', true], [{ answer: 2.75 }, '2 3/4', true], [{ answer: 30 }, '30 cm', true], [{ answer: 30 }, '$30', true], [{ answer: 30 }, '3O', false], [{ answer: 7 }, '', false], [{ answer: -5 }, '-5', true], [{ answer: -5 }, '−5', true], [{ answer: -5 }, '5', false], [{ answer: -1.75 }, '-1 3/4', true], [{ answer: -0.75 }, '-3/4', true]];
+const pc = [[{ answer: 25 }, '2,5', false], [{ answer: 1000 }, '10,00', false], [{ answer: 1200 }, '1,200', false], [{ answer: 1234567.5 }, '$1,234,567.5', false], [{ answer: 11304 }, '11 304 cm²', false], [{ answer: 11304 }, '11,304', false], [{ answer: -4 / 3 }, '-4/3', true], [{ answer: 0.625 }, '.625', true], [{ answer: 0.625 }, '5/8', true], [{ answer: 2.75 }, '2 3/4', true], [{ answer: 30 }, '30 cm', true], [{ answer: 30 }, '$30', true], [{ answer: 30 }, '3O', false], [{ answer: 7 }, '', false], [{ answer: -5 }, '-5', true], [{ answer: -5 }, '−5', true], [{ answer: -5 }, '5', false], [{ answer: -1.75 }, '-1 3/4', true], [{ answer: -0.75 }, '-3/4', true]];
 pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answer: [3, 5] }, '3', false], [{ kind: 'set', answer: [-0.5, 4] }, 'x=-1/2, x=4', true],
   [{ kind: 'pair', answer: [2, -1] }, '(2, −1)', true], [{ kind: 'pair', answer: [2, -1] }, '(-1, 2)', false],
   [{ kind: 'ineq', answer: 'm<2' }, '2>m', true], [{ kind: 'ineq', answer: 'm<2' }, 'm<=2', false], [{ kind: 'ineq', answer: '-1<=x<3' }, '-1 ≤ x < 3', true],
@@ -77,7 +77,7 @@ pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answe
 pc.push([{ kind: 'exact', answer: '2√6' }, '2sqrt6', true], [{ kind: 'exact', answer: '2√6' }, '√24', true], [{ kind: 'exact', answer: '2√6' }, '4.9', false], [{ kind: 'exact', answer: '2√6' }, '2x', false],
   [{ kind: 'exact', answer: '2-√3' }, '2 − √3', true], [{ kind: 'exact', answer: '3π' }, '3pi', true], [{ kind: 'exact', answer: '3π' }, '3π cm²', true], [{ kind: 'exact', answer: '2√6' }, '2sqrt6 cm', true], [{ kind: 'exact', answer: '10' }, '2 5', false],
   [{ kind: 'exact', answer: '10' }, '2,5', false], [{ kind: 'exact', answer: '7/4+√3' }, '1 3/4 + √3', true], [{ kind: 'exact', answer: '5/2' }, '10/4', false], [{ kind: 'set', answer: ['1+√2', '1-√2'] }, '1-sqrt2 or 1+sqrt2', true],
-  [{ kind: 'set', answer: [2, 5] }, '2,5', true], [{ kind: 'set', answer: [2026, 2027] }, '2,026 or 2,027', true], [{ kind: 'set', answer: [2, 500] }, '2,500', true], [{ kind: 'set', answer: [2500] }, '2,500', true],
+  [{ kind: 'set', answer: [2, 5] }, '2,5', true], [{ kind: 'set', answer: [2026, 2027] }, '2,026 or 2,027', false], [{ kind: 'set', answer: [2, 500] }, '2,500', true], [{ kind: 'set', answer: [2500] }, '2,500', false],
   [{ kind: 'pair', answer: ['√3', 1] }, '(sqrt3, 1)', true], [{ kind: 'pair', answer: ['11/4', '11/4'] }, '(2 3/4, 2 3/4)', true], [{ kind: 'pair', answer: [2, -1] }, '2 -1', true],
   [{ kind: 'ineq', answer: 'k>-9/4' }, 'k > -2.25', true], [{ kind: 'ineq', answer: 'x<3/2' }, 'x < 1 1/2', true], [{ kind: 'ineq', answer: 'x<11/2' }, 'x < 1 1/2', false], [{ kind: 'ineq', answer: 'x>=3' }, 'x > = 3', true],
   [{ kind: 'expr', answer: '3x/2' }, '1 1/2x', true], [{ kind: 'expr', answer: 'x/2' }, '1 1/2x', false], [{ kind: 'expr', answer: '(x+2)(x+3)', factored: true }, '(x+3)(x+2)', true],
@@ -157,6 +157,16 @@ for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br
 {
   const { execFileSync } = await import('child_process');
   try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
+}
+// ----- typing numbers (js/numbers.js): digits only in a big number, a point or a comma in a decimal -----
+{
+  const { diagnoseBlank } = await import('./js/marking.js');
+  const no = [[20000, '20,000'], [20000, '20.000'], [20000, '20 000'], [20000, '20\u00a0000'], [20, '20.000'], [1250000, '1.250.000'], [1250000, '1,250,000'], [1125, '1,125'], [1125, '1.125'], [1250.5, '1,250.5'], [1250.5, '1.250,5'], [400, '1,200/3'], [-20000, '-20,000']];
+  const yes = [[20000, '20000'], [0.5, '0,5'], [0.5, '0.5'], [-0.5, '-0,5'], [0.625, '0,625'], [1.125, '1,125'], [1.125, '1.125'], [1250.5, '1250,5'], [1250.5, '1250.5'], [0.75, '3/4'], [1.75, '1 3/4']];
+  for (const [answer, v] of no) if (diagnoseBlank({ answer }, v) !== 'sep') { bad++; console.log('TYPING FAIL', answer, v, 'should ask for digits only'); }
+  for (const [answer, v] of yes) if (diagnoseBlank({ answer }, v) !== '') { bad++; console.log('TYPING FAIL', answer, v, 'should be accepted'); }
+  for (const [answer, v] of [[25, '2,5'], [625, '0,625'], [125, '12,5'], [7, '20,5']]) if (checkBlank({ answer }, v)) { bad++; console.log('TYPING FAIL', answer, v, 'should be wrong'); }
+  for (const [answer, v, ok] of [[[2, 5], '2,5', true], [[2, 500], '2,500', true], [[2026, 2027], '2026 or 2027', true], [[2026, 2027], '2,026 or 2,027', false], [[2026, 2027], '2.026 or 2.027', false]]) if (checkBlank({ kind: 'set', answer }, v) !== ok) { bad++; console.log('TYPING FAIL set', answer, v); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);

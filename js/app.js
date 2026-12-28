@@ -8,16 +8,18 @@ import { PARTS as S1_PARTS, UNITS as S1_UNITS } from './content/s1/catalog.js';
 import { PARTS as S2_PARTS, UNITS as S2_UNITS } from './content/s2/catalog.js';
 import { PARTS as S3_PARTS, UNITS as S3_UNITS } from './content/s3/catalog.js';
 import { TOPICS, loadTopic, isLoaded } from './content/load.js';
-import { FEATURED, THEMES } from './content/around.js?v=20261227a';
+import { FEATURED, THEMES } from './content/around.js?v=20261229a';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it whenever engine.js, store.js, marking.js, format.js or shophouse.js changes.
-import { renderQuestion, renderTemplate, checkBlank } from './engine.js?v=20261227a';
+import { renderQuestion, renderTemplate, checkBlank } from './engine.js?v=20261229a';
 import { boxContext } from './units.js';
-import { mountExplorer } from './explorer.js?v=20261227a';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224e';
-import { sectionNav, clearSectionNav } from './lesson.js?v=20261224e';
+import { SAY } from './marking.js?v=20261229a';
+import { mountExplorer } from './explorer.js?v=20261229a';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261229a';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261229a';
 import * as A from './art.js';
-import { HOUSE, repaint, shophouse } from './shophouse.js?v=20261227a';
+import { HOUSE, repaint, shophouse } from './shophouse.js?v=20261229a';
+import { mountNumberNote, grouped } from './numbers.js?v=20261229a';
 
 const main = document.getElementById('main');
 document.getElementById('brandLogo').innerHTML = A.leoFace('happy');
@@ -342,6 +344,7 @@ function renderTopic(id) {
     main.querySelector('#resetT').onclick = () => { if (confirm('Clear your answers for this topic?')) { resetTopic(t.id); renderTopic(id); } };
   };
   t.practice.forEach((q, k) => ql.append(renderQuestion(q, k + 1, t.id, update)));
+  mountNumberNote(main);
   update();
   sectionNav(main, [
     { label: 'Example', el: main.querySelector('#explore') },
@@ -447,6 +450,7 @@ function renderTypesPage(t, meta, label, prev, next) {
       ql.append(renderQuestion(q, j + 1, t.id, update));
     });
   }
+  mountNumberNote(main);
   update();
   sectionNav(main, [
     ...t.types.map((ty, k) => ({ label: ty.label || 'Type ' + (k + 1), name: `${ty.label || 'Type ' + (k + 1)}: ${ty.title}, worked example`, el: main.querySelector(`#type-${k + 1}`) })),
@@ -469,6 +473,7 @@ function mountTry(el, spec, reveal) {
   el.querySelector('[data-c]').onclick = () => {
     const vals = ins.map(i => i.value.trim());
     if (vals.every(v => !v)) { fb.innerHTML = 'Type something first, even a guess. A wrong guess still tells you which way to go.'; return; }
+    if (vals.some((v, i) => grouped(v, spec.blanks[i]))) { fb.innerHTML = SAY.sep[0]; return; }
     const ctx = boxContext(spec), oks = spec.blanks.map((b, i) => checkBlank(b, vals[i], ctx[i]));
     ins.forEach((i, j) => { i.classList.toggle('ok', oks[j]); i.classList.toggle('bad', !oks[j]); });
     tries++;
@@ -573,7 +578,7 @@ function renderAbout() {
   <h3>Syllabus fit</h3>
   <p>Many topics go <b>beyond</b> the MOE syllabus for the level on purpose, for example comparing speeds and counting games in P1, perimeter and area on grids in P2, decimals and areas in P3, recurring decimals in P4, the "whole part" and "decimal part" of a number in P5, or negative numbers and cylinders in P6, which are Secondary 1 and 2 ideas. In the secondary levels, a tag at the top of the page says when a topic is enrichment, belongs to a later year or to Additional Mathematics, or goes beyond O-level. They are enrichment ideas for curious pupils. Each topic has a short note showing how it links to school work.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>) and mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. You can leave the unit out. If your child types one, it must be the unit the question asks for, so <code>80 kg</code> is not accepted for a length in centimetres.</p>
+  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>) and mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Whole numbers are typed with digits only: <code>20000</code>, not <code>20,000</code>, <code>20.000</code> or <code>20 000</code>. A decimal can have a point or a comma (<code>0.5</code> or <code>0,5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. You can leave the unit out. If your child types one, it must be the unit the question asks for, so <code>80 kg</code> is not accepted for a length in centimetres.</p>
   <p>In Secondary 2 and 3 some answers must be <b>exact</b>: type square roots and π as <code>2√3</code>, <code>2sqrt3</code> or <code>3pi</code>, not as a rounded decimal. The line under the box shows how to type inequalities, pairs and expressions.</p>
   <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="https://github.com/computingsg/mathsg/issues" rel="noopener">GitHub project page</a>.</p>
   </div>`;

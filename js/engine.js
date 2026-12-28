@@ -1,6 +1,6 @@
 import { fmt } from './format.js';
-import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261224e';
-import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js?v=20261227a';
+import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261229a';
+import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js?v=20261229a';
 import { boxContext, showUnit } from './units.js';
 import { leoFace } from './art.js';
 
