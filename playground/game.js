@@ -1,5 +1,5 @@
 import {stats,observe,overview,watchLesson} from './progress.js?v=2';
-import {journal,picture,silence} from './journey.js?v=2';
+import {journal,picture,silence} from './journey.js?v=3';
 import {adults} from './adults.js?v=2';
 import {leoFace} from '../js/art.js';
 import {SUMMARY} from '../js/content/summary.js';

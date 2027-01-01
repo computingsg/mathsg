@@ -18,6 +18,15 @@ const amount=(n,noun)=>n+' '+noun+(n===1?'':'s');
 const gear=['Blue bow tie','Explorer cap','Flower badge','Golden crown'];
 let talking,timeout;
 const speech=window.speechSynthesis;
+// Prefer expressive female English voices on the device. Voice lists can arrive
+// after the first click, and browser voices have no standard gender field.
+const localVoices=()=>speech?.getVoices().filter(v=>/^en(?:[-_]|$)/i.test(v.lang)&&v.localService)||[];
+function voiceRank(v){
+ const s=v.name;
+ const female=/Aria|Jenny|Ava|\bAna\b|Zira|Samantha|Victoria|Karen|Tessa|Moira|Sonia|Susan|Hazel|Catherine|Serena|Stephanie|Allison|Fiona|Matilda|Libby|Maisie|Michelle|Natasha|Clara|Mia|Luna|Veena|Heera|Neerja|Priya|Joanna|\bfemale\b|Siri Voice [24]\b/i.test(s);
+ return (female?100:0)+(/Maisie|Ana\b|Jenny|Ava|Aria|Samantha/i.test(s)?10:0)+(/Natural|Neural|Premium|Enhanced/i.test(s)?30:0)+(/^en[-_]SG$/i.test(v.lang)?5:0)
+}
+const available=()=>localVoices().sort((a,b)=>voiceRank(b)-voiceRank(a));
 function markLine(i){
  document.querySelectorAll('.leoLine').forEach((el,j)=>el.classList.toggle('saying',j===i))
 }
@@ -31,7 +40,7 @@ export function silence(){
  $('sheet').classList.remove('talking');
  markLine(-1)
 }
-function speak(lines){
+function speak(lines,preferred){
  if(talking){silence();return}
  const run=talking={};
  const note=$('voiceNote'),btn=$('listen');
@@ -48,11 +57,17 @@ function speak(lines){
   if(talking!==run)return;
   if(i===lines.length){silence();return}
   if(!speech||!window.SpeechSynthesisUtterance)return captions(i);
-  const voice=run.voice=new SpeechSynthesisUtterance((i?'':'Hi! I’m Leo. ')+lines[i]);
-  const voices=speech.getVoices().filter(v=>/^en[-_]/i.test(v.lang)&&v.localService);
-  const pick=voices.find(v=>v.lang==='en-SG')||voices.find(v=>/David|Daniel|Mark|Alex/.test(v.name))||voices[0];
-  if(pick&&!retry)voice.voice=pick;
-  voice.lang=retry?'en-US':pick?.lang||'en-SG';voice.rate=.89;voice.pitch=1.12;
+  const text=lines[i].replace(/: /g,', ').replace(/(\d)–(?=\d)/g,'$1 to ');
+  const voice=run.voice=new SpeechSynthesisUtterance(text);
+  const voices=available();
+  const pick=retry?voices.find(v=>v.voiceURI!==run.last&&voiceRank(v)>=100):
+   voices.find(v=>v.voiceURI===preferred)||voices[0];
+  if(pick){voice.voice=pick;run.last=pick.voiceURI}
+  voice.lang=pick?.lang||'en-US';
+  // An upbeat opening, a slightly slower explanation and a buoyant invitation.
+  const expressive=pick&&/Natural|Neural|Enhanced|Premium/i.test(pick.name);
+  voice.pitch=(expressive?[1.15,1.08,1.14]:[1.33,1.20,1.28])[i];
+  voice.rate=[1.08,.98,1.04][i];
   const current=()=>talking===run&&run.voice===voice;
   function fail(){
    if(!current())return;
@@ -70,7 +85,8 @@ function speak(lines){
   timeout=setTimeout(fail,3600);
   try{speech.speak(voice)}catch{fail()}
  }
- read(0)
+ if(speech&&!speech.getVoices().length)timeout=setTimeout(()=>read(0),280);
+ else read(0)
 }
 speech?.getVoices();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()});
@@ -83,25 +99,27 @@ export function journal({get,modal,lesson,atlas,visit,places,save,log}){
   const next=m.next;
   const nextIsland=route.findIndex(id=>!lit(id));
   const target=pass?next:next?.due?next:nextIsland<0?next:null;
-  const count=pass?'You have '+m.stamps+' of '+m.total+' stamps.':lights?'You lit '+lights+' of 5 beacons.':'Let’s light your first beacon!';
-  const praise=!m.started?'Let’s grow your first tree!':!m.solves?'Your first tree is growing. Let’s try one together!':
-   m.flowers===m.total?'Every page has a flower!':m.best.number?'You solved '+amount(m.best.number,'question')+' in '+m.best.name+'.':'Keep exploring!';
-  const prompt=target?(target.due?'Let’s see what you remember. ':target.started?'Let’s keep going. ':'Let’s try ')+short(target.title):
-   nextIsland>=0?'Let’s visit '+places[nextIsland]+'.':'Choose a page to play again.';
+  const count=pass?
+   !m.stamps?'Ready for your first stamp?':m.stamps===m.total?'Wow! You collected all '+m.total+' stamps!':m.stamps===1?'Hooray! Your first stamp!':'Look at that! You’ve got '+m.stamps+' of '+m.total+' stamps!':
+   !lights?'Ready to light up the bay?':lights===5?'Wow! All five beacons are shining!':lights===1?'You lit your first beacon!':'You lit '+lights+' of 5 beacons!';
+  const praise=!m.started?'Try a question and watch a tree grow!':!m.solves?'Look! Your tree is growing. Let’s try one together!':
+   m.flowers===m.total?'Your whole garden is in bloom!':m.solves===1?'You solved your first question!':m.best.number?'You solved '+amount(m.best.number,'question')+' in '+m.best.name+'!':'Keep exploring!';
+  const prompt=target?(target.due?'Remember this one? ':target.started?'Let’s keep going with ':'Let’s try ')+short(target.title).replace(/[.!]$/,'')+(/[?]$/.test(target.title)?'':'!'):
+   nextIsland>=0?'Come on! Let’s visit '+places[nextIsland]+'!':'Pick a favourite to play again!';
   const destination=target?'Try this page':nextIsland>=0?'Take me there':'Choose a page';
-  const words=[count,praise,prompt];
+  const words=[(!m.started?'Hey, it’s Leo! ':'')+count,praise,prompt];
   const nav='<div class="journalNav"><button id="adventureTab" aria-pressed="'+!pass+'">My Adventure</button><button id="passTab" aria-pressed="'+pass+'">My Maths Passport</button></div>';
   const intro='<div class="leoCard"><div class="leoPic">'+leoFace('happy')+'<button id="listen" aria-pressed="false">'+picture('sound')+'Hear Leo</button></div><div><h3 class="leoLine">'+count+'</h3><div class="leoLine">'+esc(praise)+'</div><div class="leoLine">'+esc(prompt)+'</div><button class="act gold" id="nextPage">'+destination+' →</button></div></div><div role="status" id="voiceNote"></div><div id="speakStatus" role="status" aria-atomic="true"></div>';
   const rewards=[['tree',m.started,'Trees','Try a question'],['flower',m.flowers,'Flowers','Finish a page'],['gem',m.crystals,'Crystals','Get one right on your first try'],['cup',m.cups,'Cups','Get three right on your first try on one page']];
   const strip='<div class="prizes">'+rewards.map(([k,n,title,tip])=>'<div>'+picture(k)+'<b>'+n+'</b>'+title+'<small>'+tip+'</small></div>').join('')+'</div>';
   modal(pass?'My Maths Passport':'My Adventure',label+' · Lionlight Bay',nav+intro+'<div id="journey"></div>');
   const j=$('journey');
-  $('listen').onclick=()=>speak(words);
+  $('listen').onclick=()=>speak(words,log.leoVoice);
   $('passTab').onclick=()=>open('passport');$('adventureTab').onclick=()=>open();
   const go=i=>{$('sheet').close();visit(i)};
   const play=id=>lesson(id,-1,()=>open(mode,m.rows.find(r=>r.id===id)?.group));
   $('nextPage').onclick=()=>target?play(target.id):nextIsland>=0?go(nextIsland):atlas();
-  const audio='<label class="autoleo"><input type="checkbox" id="readAloud" '+((log.readAloud??young)?'checked':'')+'> Let Leo read when I open my progress</label>';
+  const audio='<label class="autoleo"><input type="checkbox" id="readAloud" '+((log.readAloud??young)?'checked':'')+'> Let Leo read when I open my progress</label><label class="autoleo" id="voicePicker" hidden>Leo’s voice <select id="leoVoice"></select></label>';
   if(pass){
    j.innerHTML='<section class="passportPaper"><div class="stampHeading">'+picture('stamp')+'<div><b>'+m.started+' pages tried · '+m.flowers+' finished</b><br>Get a stamp for solving one question on a page. Finish all its questions to grow a flower.</div></div><div id="groups"></div></section>'+audio;
    for(const group of m.groups){
@@ -127,8 +145,19 @@ export function journal({get,modal,lesson,atlas,visit,places,save,log}){
     b.onclick=()=>go(i);j.querySelector('.islandTrail').append(b)
    })
   }
-  $('readAloud').onchange=e=>{log.readAloud=e.target.checked;save();if(log.readAloud)speak(words);else silence()};
-  if(log.readAloud??young)speak(words)
+  const picker=$('leoVoice');
+  function listVoices(){
+   const list=available();
+   $('voicePicker').hidden=list.length<2;
+   picker.replaceChildren(new Option('Automatic',''));
+   for(const v of list)picker.add(new Option(v.name,v.voiceURI));
+   picker.value=list.some(v=>v.voiceURI===log.leoVoice)?log.leoVoice:''
+  }
+  listVoices();
+  if(speech)speech.onvoiceschanged=()=>{if(picker.isConnected)listVoices();else speech.onvoiceschanged=null};
+  picker.onchange=()=>{log.leoVoice=picker.value;save();silence();speak(words,log.leoVoice)};
+  $('readAloud').onchange=e=>{log.readAloud=e.target.checked;save();if(log.readAloud)speak(words,log.leoVoice);else silence()};
+  if(log.readAloud??young)speak(words,log.leoVoice)
  }
  return open
 }

@@ -129,7 +129,10 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:4px solid #f97
 #warn,#pinStatus{color:#992b23}#questions,#classroom,#retention,#results{margin:10px 0}
 #questions button,#settings button,#classroom select{margin:8px 0}
 #inside .scroll{border-radius:10px;margin-top:8px}#inside .scores{line-height:1.4}#inside .scores button{text-decoration:underline}
-@media(prefers-reduced-motion:no-preference){.talking .leoPic>svg{animation:nod .64s ease-in-out infinite alternate}@keyframes nod{to{transform:translateY(-4px) rotate(5deg)}}}
+@media(prefers-reduced-motion:no-preference){.talking .leoPic>svg{animation:nod 1.25s ease-in-out infinite}
+.talking .leoPic>svg path[fill="#e9696b"]{transform-box:fill-box;transform-origin:50% 0;animation:chat .41s ease-in-out infinite}
+@keyframes chat{0%,100%{transform:scaleY(.65)}30%{transform:scaleY(1.4)}60%{transform:scaleY(.9)}80%{transform:scaleY(1.15)}}
+@keyframes nod{0%,100%{transform:rotate(-4deg)}35%{transform:translateY(-6px) rotate(5deg)}70%{transform:rotate(2deg)}}}
 @media(max-width:1080px){#report{bottom:125px;left:15px}}
 @media(max-width:850px){#report{bottom:140px}#passport span,#report span{display:inline}#bar .tools{gap:6px}}
 @media(max-width:700px){
@@ -159,3 +162,6 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:4px solid #f97
 @media print{#settings,#configure,#swap,#exitAdult,#import,#try{display:none!important}}
 .leoLine.saying{background:#ffea8d;color:#173546;border-radius:6px;box-shadow:0 0 0 2px #ffea8d}
 #speakStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#voicePicker[hidden]{display:none}
+#voicePicker{flex-wrap:wrap;padding-top:0}
+#leoVoice{max-width:100%;min-width:0;border:1px solid #87c7b3;border-radius:12px;font:inherit;color:inherit;padding:8px;background:white}
