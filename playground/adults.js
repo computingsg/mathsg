@@ -1,3 +1,4 @@
+import {years} from './years.js?v=5';
 import {days,day,dueCheck,questions,reasons,checkNames} from './progress.js?v=2';
 
 const $=id=>document.getElementById(id);
@@ -34,10 +35,18 @@ function describeChecks(parent,rows,titles,when){
   return dueCheck(r,when)===d?'Due':'No check'
  })]))
 }
+const fields=['wins','runs','hints','retries'];
+function missionTable(parent,level,missions){
+ const note=document.createElement('p');
+ note.className='note';note.textContent='A run starts on the first move. Wins include replays. Retries count unsuccessful checks or moves. Mission activity and maths practice are tracked separately.';
+ table(parent,['Mission','Wins','Runs','Hints','Retries'],missions.map((m,i)=>[years[level].places[i],...fields.map(k=>m[k])]));
+ parent.append(note)
+}
 function detail(parent,report,titles){
  const rows=report.rows;
  parent.replaceChildren();
  const h=document.createElement('h3');h.textContent=report.code+' · '+report.level.toUpperCase()+' · '+fmt(report.date);parent.append(h);
+ if(report.missions)missionTable(parent,report.level,report.missions);
  if(!rows.length){parent.append('No practice recorded.');return}
  table(parent,['Page','First','Help','Shown','Trying'],rows.map(r=>[titles.get(r.id),r.first,r.later,r.shown,r.tried]));
  const tip=document.createElement('p');const priority=priorities(rows)[0];tip.textContent=titles.get(priority.id)+' — '+advice(priority);parent.append(tip);
@@ -60,7 +69,15 @@ function sanitise(r,levels){
   }
   return clean
  });
- return {code:r.code.trim(),level:r.level,date:r.date,beacons:r.beacons,rows}
+ let missions;
+ if(r.missions!==undefined){
+  if(!Array.isArray(r.missions)||r.missions.length!==5)throw Error();
+  missions=r.missions.map(m=>{
+   if(!fields.every(k=>Number.isSafeInteger(m[k])&&m[k]>=0)||m.wins>m.runs)throw Error();
+   return Object.fromEntries(fields.map(k=>[k,m[k]]))
+  })
+ }
+ return {code:r.code.trim(),level:r.level,date:r.date,beacons:r.beacons,rows,missions}
 }
 function classroom(levels,titles){
  const input=$('files'),host=$('classroom');
@@ -90,10 +107,10 @@ function classroom(levels,titles){
   else board.append('No open questions or assisted solves in these reports.');
   const head=document.createElement('h3');head.className='over';head.textContent='Compare snapshots · select a code for detail';board.append(head);
   const sub=document.createElement('div'),previous=new Map();
-  table(board,['Code','Date','First','Help','Open','Change','Lit'],all.map(r=>{
+  table(board,['Code','Date','First','Help','Open','Change','Missions','Lit'],all.map(r=>{
    const prior=previous.get(r.code),n=total(r,'first')+total(r,'later');previous.set(r.code,n);
    const change=prior===undefined?'—':(n>=prior?'+':'')+(n-prior);
-   return [button(r.code,()=>{detail(sub,r,titles);sub.scrollIntoView({block:'nearest'})}),fmt(r.date),total(r,'first'),total(r,'later'),total(r,'shown')+total(r,'tried'),change,r.beacons+'/5']
+   return [button(r.code,()=>{detail(sub,r,titles);sub.scrollIntoView({block:'nearest'})}),fmt(r.date),total(r,'first'),total(r,'later'),total(r,'shown')+total(r,'tried'),change,r.missions?r.missions.filter(m=>m.wins).length+'/5':'—',r.beacons+'/5']
   }));
   board.append(sub)
  }
@@ -129,6 +146,7 @@ export function adults({modal,levels,titles,level,label,log,records,save,lesson,
    return s
   });
   const beacons=route.filter(lit).length;
+  const missions=route.map(id=>Object.fromEntries(fields.map(k=>[k,log.gates?.[id]?.adventure?.[k]||0])));
   const priority=priorities(rows)[0];
   const classHtml='<h3 class="over">Class reports</h3><p>Open saved reports from one class together. Select different dates to follow a learner over time. Files stay in this view until you leave it.</p><div class="actions"><button class="act" id="import">Open reports</button><input hidden id="files" type="file" multiple accept=".json"></div><div id="classroom"></div>';
   modal(teacher?'Teacher dashboard':'Parent dashboard','Grown-ups · '+label,
@@ -139,9 +157,9 @@ export function adults({modal,levels,titles,level,label,log,records,save,lesson,
    '<div class="tip" id="tip"></div><div class="actions" id="try"></div>'+
    '<h3 class="over">Practice by page</h3><div id="results"></div><div id="questions"></div>'+
    '<h3 class="over">Remembering over time</h3><p>Each check uses the first marked response on that page after the interval. Only a new question solved at the first attempt counts as fresh evidence. One check cannot establish mastery.</p><div id="retention"></div>'+
-   '<h3 class="over">Island trail · '+beacons+' / 5 lit</h3><div id="trail"></div>'+
+   '<h3 class="over">Missions · '+missions.filter(m=>m.wins).length+' / 5 won</h3><div id="activityLog"></div><h3 class="over">Island trail · '+beacons+' / 5 lit</h3><div id="trail"></div>'+
    '<p class="note">One stamp for solving a question on a page, a flower for finishing all its marked questions and a cup for three first-try solves there. Self-checks are separate. Adventure rewards are for encouragement.</p>'+
-   '<h3 class="over">Share this browser’s report</h3><p>Use a unique nickname or class code. The file contains this level’s topic counts, dated checks and beacon total. Share it privately.</p>'+
+   '<h3 class="over">Share this browser’s report</h3><p>Use a unique nickname or class code. The file contains this level’s mission activity, topic counts, dated checks and beacon total. Share it privately.</p>'+
    '<div class="actions"><input id="alias" maxlength="24" placeholder="Learner code" aria-label="Learner code"><button class="act" id="export">Save report</button><button class="act alt" id="print">Print</button></div>');
   $('exitAdult').onclick=()=>$('sheet').close();
   $('swap').onclick=()=>report(teacher?'parent':'teacher');
@@ -171,7 +189,8 @@ export function adults({modal,levels,titles,level,label,log,records,save,lesson,
   const target=due[0]||priority;
   $('tip').textContent=target?(due.length?'Due for a memory check. Pick a fresh question from '+titles.get(target.id)+'.':titles.get(target.id)+' — '+advice(target)):'Choose an island or a topic to begin. Results appear after a marked response.';
   if(target)$('try').append(button('Practise together',()=>lesson(target.id),'act'));
-  table($('trail'),['Island','Puzzle','Tries','Solved','Beacon'],route.map((id,i)=>[places[i],log.gates?.[id]?.opened?'✓':'—',log.gates?.[id]?.attempts||0,score(id).done,lit(id)?'Lit':'Pending']));
+  missionTable($('activityLog'),level,missions);
+  table($('trail'),['Island','Practice solved','Beacon'],route.map((id,i)=>[places[i],score(id).done,lit(id)?'Lit':'Pending']));
   describeChecks($('retention'),rows,titles,Date.now());
   function drill(r){
    const parent=$('questions');parent.replaceChildren();
@@ -194,7 +213,7 @@ export function adults({modal,levels,titles,level,label,log,records,save,lesson,
   $('export').onclick=()=>{
    const code=$('alias').value.trim();if(!code){$('alias').focus();$('alias').placeholder='Enter a code first';return}
    log.alias=code;save();
-   const now=new Date(),obj={format:'Lionlight 2',code,date:now.toISOString(),level,beacons,rows};
+   const now=new Date(),obj={format:'Lionlight 2',code,date:now.toISOString(),level,beacons,rows,missions};
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}));a.download='MathSG-'+code.replace(/[^a-z0-9_-]/gi,'_')+'-'+level+'-'+now.toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
   };
   $('print').onclick=()=>window.print()

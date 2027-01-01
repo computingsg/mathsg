@@ -28,36 +28,36 @@ function voiceRank(v){
 }
 const available=()=>localVoices().sort((a,b)=>voiceRank(b)-voiceRank(a));
 function markLine(i){
- document.querySelectorAll('.leoLine').forEach((el,j)=>el.classList.toggle('saying',j===i))
+ ($('mission').hidden?$('sheet'):$('mission')).querySelectorAll('.leoLine').forEach((el,j)=>el.classList.toggle('saying',j===i))
 }
 export function silence(){
  clearTimeout(timeout);
  const previous=talking;
  talking=null;
  if(previous?.voice)speech?.cancel();
- const btn=$('listen');
+ const btn=previous?.button||$('listen');
  if(btn){btn.innerHTML=picture('sound')+'Hear Leo';btn.setAttribute('aria-pressed','false')}
  $('sheet').classList.remove('talking');
  markLine(-1)
 }
-function speak(lines,preferred){
+export function speak(lines,preferred,root=$('sheet')){
  if(talking){silence();return}
- const run=talking={};
- const note=$('voiceNote'),btn=$('listen');
+ const note=root.querySelector('#voiceNote,.missionNote'),btn=root.querySelector('#listen,.missionListen');
+ const run=talking={button:btn};
  btn.innerHTML='■ Stop';btn.setAttribute('aria-pressed','true');note.textContent='';
  function captions(i){
   if(talking!==run)return;
   if(i===lines.length){silence();return}
   markLine(i);
   note.textContent='Voice unavailable. Follow the yellow words.';
-  $('speakStatus').textContent=lines[i];
+  if(root===$('sheet'))$('speakStatus').textContent=lines[i];
   timeout=setTimeout(()=>captions(i+1),Math.max(3000,lines[i].length*105))
  }
  function read(i,retry=false){
   if(talking!==run)return;
   if(i===lines.length){silence();return}
   if(!speech||!window.SpeechSynthesisUtterance)return captions(i);
-  const text=lines[i].replace(/: /g,', ').replace(/(\d)–(?=\d)/g,'$1 to ');
+  const text=lines[i].replace(/1\/2 of/g,'one half of').replace(/1\/3 of/g,'one third of').replace(/3\/4 of/g,'three quarters of').replace(/2\/3 of/g,'two thirds of').replace(/3\/5 of/g,'three fifths of').replace(/: /g,', ').replace(/(\d)–(?=\d)/g,'$1 to ');
   const voice=run.voice=new SpeechSynthesisUtterance(text);
   const voices=available();
   const pick=retry?voices.find(v=>v.voiceURI!==run.last&&voiceRank(v)>=100):
@@ -97,12 +97,15 @@ export function journal({get,modal,lesson,atlas,visit,places,save,log}){
   const pass=mode==='passport',young=/^p[123]$/.test(level);
   const lights=route.filter(lit).length;
   const next=m.next;
-  const nextIsland=route.findIndex(id=>!lit(id));
-  const target=pass?next:next?.due?next:nextIsland<0?next:null;
+  const won=id=>!!log.gates?.[id]?.adventure?.won;
+  const wins=route.filter(won).length;
+  const nextIsland=route.findIndex(id=>!won(id));
+  const practice=route.findIndex(id=>!lit(id));
+  const target=pass?next:next?.due?next:nextIsland<0&&practice>=0?m.rows.find(r=>r.id===route[practice]):nextIsland<0?next:null;
   const count=pass?
    !m.stamps?'Ready for your first stamp?':m.stamps===m.total?'Wow! You collected all '+m.total+' stamps!':m.stamps===1?'Hooray! Your first stamp!':'Look at that! You’ve got '+m.stamps+' of '+m.total+' stamps!':
-   !lights?'Ready to light up the bay?':lights===5?'Wow! All five beacons are shining!':lights===1?'You lit your first beacon!':'You lit '+lights+' of 5 beacons!';
-  const praise=!m.started?'Try a question and watch a tree grow!':!m.solves?'Look! Your tree is growing. Let’s try one together!':
+   wins?'You won '+wins+' of 5 missions!':!lights?'Ready for your first mission?':lights===5?'Wow! All five beacons are shining!':lights===1?'You lit your first beacon!':'You lit '+lights+' of 5 beacons!';
+  const praise=!pass&&wins?(lights===5?'All five beacons are shining!':lights?'You lit '+lights+' of 5 beacons!':'Solve two practice questions to light a beacon!'):!m.started?'Try a question and watch a tree grow!':!m.solves?'Look! Your tree is growing. Let’s try one together!':
    m.flowers===m.total?'Your whole garden is in bloom!':m.solves===1?'You solved your first question!':m.best.number?'You solved '+amount(m.best.number,'question')+' in '+m.best.name+'!':'Keep exploring!';
   const prompt=target?(target.due?'Remember this one? ':target.started?'Let’s keep going with ':'Let’s try ')+short(target.title).replace(/[.!]$/,'')+(/[?]$/.test(target.title)?'':'!'):
    nextIsland>=0?'Come on! Let’s visit '+places[nextIsland]+'!':'Pick a favourite to play again!';
@@ -141,7 +144,7 @@ export function journal({get,modal,lesson,atlas,visit,places,save,log}){
    $('toPassport').onclick=()=>open('passport');
    m.islands.forEach((a,i)=>{
     let b=document.createElement('button');b.className='isle'+(lit(route[i])?' lit':'');
-    b.innerHTML='<b>'+places[i]+'</b><span>'+(lit(route[i])?'★ Lit':log.gates?.[route[i]]?.opened?'Play':'Visit →')+'</span><small>'+amount(a.trees,'tree')+' · '+amount(a.flowers,'flower')+'</small>';
+    b.innerHTML='<b>'+places[i]+'</b><span>'+((won(route[i])?'✓ Won':'Play →')+(lit(route[i])?' · ★ Lit':''))+'</span><small>'+amount(a.trees,'tree')+' · '+amount(a.flowers,'flower')+'</small>';
     b.onclick=()=>go(i);j.querySelector('.islandTrail').append(b)
    })
   }

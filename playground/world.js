@@ -1,3 +1,4 @@
+import {makeStage} from './stage.js?v=5';
 import {scenery} from './scenery.js?v=4';
 import * as T from './three.module.min.js';
 
@@ -69,6 +70,7 @@ export function createWorld(canvas,pins,visit,year){
  }
  c=mix(c,c*vec3(.24,.32,.57),night);
  gl_FragColor=vec4(c,1.);}`});
+ const stage=makeStage({T,renderer,group,ball,cyl,box,beam,ring,water});
  let sea=new T.Mesh(new T.PlaneGeometry(400,400),water);sea.rotation.x=-pi/2;scene.add(sea);
  function tree(p,x,z,k=1){const t=group(p,x,.7,z);t.scale.setScalar(k);
  cyl(t,wood,0,.57,0,.15,1.2,.095,7);
@@ -120,15 +122,17 @@ export function createWorld(canvas,pins,visit,year){
  for(let i=0;i<12;i++){let a=i*tau/12;let x=Math.cos(a)*2.12,y=Math.sin(a)*2.12;
  beam(w,0xffde91,[0,0,0],[x,y,0],.052);ball(w,[red,0x008bce,gold,pink][i%4],x,y,0,.27,.27,.42)}
  ball(w,red,0,0,0,.32,.32,.69);batch(w);palm(p,-2.6,.16,.91);palm(p,2.5,.4,1.1)}
- const roots=[],lights=[],markers=[],dials=[],grounds=[];
+ const roots=[],prizes=[],lights=[],markers=[],grounds=[];
  for(let i=0;i<6;i++){
  let root=group(scene),p=group(root);roots.push(root);grounds.push(group(root));
  if(i<5){
+ const prize=group(root,-1.82,.77,1.76);prizes.push(prize);
+ cyl(prize,navy,0,.14,0,.6,.28,.47);cyl(prize,gold,0,.35,0,.53,.14);
+ prize.visible=false;
  const lamp=group(root,1.8,.75,1.74);cyl(lamp,navy,0,.48,0,.12,.96);cyl(lamp,gold,0,.92,0,.29,.14);
  let gem=ball(lamp,navy,0,1.32,0,.36,.52,.36);lights.push(gem);
  markers.push(new T.Vector3(0,[4.5,5.8,6.1,6.35,5.9][i],-.55));
- const dial=group(root,0,.82,2.31);dials.push(dial);
- for(let j=0;j<10;j++){let x=(j%5-2)*.44,z=Math.floor(j/5)*.45;ball(dial,gold,x,.21,z,.205,.245,.205)}
+
  }else{
  cyl(p,white,-.85,1.84,-.69,.69,2.28,.46);
  for(let h of [1.23,2.22])cyl(p,red,-.85,h,-.69,.76-h*.10,.42,.72-h*.10);
@@ -230,6 +234,12 @@ export function createWorld(canvas,pins,visit,year){
  function changeYear(next){
   if(setting&&year.id===next.id)return;
   year=next;setting?.remove();
+  prizes.forEach(p=>{
+   p.userData.piece?.removeFromParent();
+   const piece=p.userData.piece=stage.souvenir(year.index);
+   piece.position.y=[1.63,.49,.66,.46,.5,.52,.72,.88,1.37][year.index];
+   p.add(piece)
+  });
   if(wheel){wheel.removeFromParent();wheel.traverse(m=>{if(m.isInstancedMesh)m.dispose()});wheel=null}
   for(const name of ['low','high']){
    const n=year[name];
@@ -286,18 +296,20 @@ export function createWorld(canvas,pins,visit,year){
  focus=i;angle=0;zoom=1;travel=[];
  const hub=roots[5].position.clone().add(new T.Vector3(0,.77,1));
  if(i<0){travel.push(hub)}
- else{let r=roots[i].position.clone().add(new T.Vector3(-1.35,.77,1.76));if(leo.position.distanceTo(hub)>4)travel.push(hub);travel.push(r)}
+ else{let r=roots[i].position.clone().add(new T.Vector3(-.58,.77,2.14));if(leo.position.distanceTo(hub)>4)travel.push(hub);travel.push(r)}
  if(immediate||reduced){leo.position.copy(travel.at(-1));travel=[]}
  }
- function state(lit,n,count,won){
+ function state(lit,won,cleared){
+ prizes.forEach((p,i)=>p.visible=cleared[i]);
  night=won;finished=won;
  lights.forEach((m,i)=>{m.material=lit[i]?(mats.glow??=new T.MeshBasicMaterial({color:0xffdf42})):mats[navy]});
- dials.forEach((d,i)=>d.children.forEach((m,j)=>m.visible=i===n&&j<count));
+
  }
  function draw(t){
  requestAnimationFrame(draw);if(document.hidden||document.querySelector('dialog[open]'))return;
  if(t-last<(reduced?80:25))return;
  let dt=Math.min(.07,(t-last)/1000);last=t;if(!reduced)time+=dt;
+ if(stage.draw(t,time,width,height))return;
  let mix=reduced?1:1-Math.exp(-dt*5);
  let near=focus>=0;
  target.set(0,0,aspect<.85?-2.7:-3.65);
@@ -312,6 +324,7 @@ export function createWorld(canvas,pins,visit,year){
  body.rotation.x=-.19;body.position.y=travel.length?.21*Math.abs(Math.sin(time*16)):.042*Math.sin(time*3);
  if(wheel)wheel.rotation.z=time*.13;
  setting.tick(time,aspect<.85);
+ prizes.forEach((p,i)=>{if(p.visible)p.userData.piece.rotation.y=.55*Math.sin(time*1.6+i)});
  lights.forEach((m,i)=>{m.position.y=1.33+.12*Math.sin(time*2+i);m.rotation.y=time});
  water.uniforms.time.value=time;water.uniforms.night.value+=((night?1:0)-water.uniforms.night.value)*mix;
  hemi.intensity=1.94-water.uniforms.night.value*.9;sun.intensity=2.05-water.uniforms.night.value*1.21;
@@ -339,5 +352,5 @@ export function createWorld(canvas,pins,visit,year){
  function magnify(f){zoom=T.MathUtils.clamp(zoom*f,.7,1.95)}
  canvas.onwheel=e=>{e.preventDefault();magnify(e.deltaY>0?.9:1.11)};
  addEventListener('resize',resize);resize();requestAnimationFrame(draw);
- return {go,state,grow,changeYear,magnify,turn:d=>angle+=d};
+ return {play:stage.set,go,state,grow,changeYear,magnify,turn:d=>angle+=d};
 }

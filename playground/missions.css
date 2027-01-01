@@ -1,0 +1,115 @@
+.playing>:not(#mission,#sea){display:none!important}
+.playing #sea{pointer-events:none}
+#mission{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));overflow:auto;box-sizing:border-box;background:radial-gradient(ellipse at center,transparent 46%,#00112724);touch-action:manipulation}
+#mission *{box-sizing:border-box}
+.missionTop,#task,#panel{width:min(730px,100%);flex:none}
+.missionTop{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:22px;background:var(--deep);color:white;padding:10px 14px;box-shadow:0 5px 0 #011b3b27;text-align:center}
+.missionTop button,.utility button,.cmd{border-radius:15px;min-height:43px;font-size:16px;padding:8px 15px;line-height:1.12;white-space:nowrap;background:white;color:var(--deep);box-shadow:0 3px 0 #12283a32}
+.missionTop #clue{background:var(--gold);min-width:68px}
+.missionTop #clue[aria-pressed=true]{outline:3px solid white}
+.missionTop small{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:1px}
+.missionTop h2{color:white;margin:0;font:800 25px/1.18 Jost,sans-serif;letter-spacing:-.3px}
+#task{background:#fffef6;border-radius:18px;padding:11px 20px;text-align:center;font-size:19px;font-weight:650;line-height:1.32;box-shadow:0 3px 0 #1529481f}
+#task b{color:var(--mint);font-weight:850}
+.field{width:100%;min-height:min(57vw,245px);flex:1;display:grid;place-items:center;container-type:size}
+#stage{position:relative;width:min(100cqw,160cqh,860px);aspect-ratio:1.6;container-type:inline-size;isolation:isolate}
+#stage .paths{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+.touch,.mark,.flatObj{position:absolute;translate:-50% -50%;display:grid;place-items:center;text-align:center;line-height:1;white-space:nowrap}
+#stage .touch{font-weight:850;border-radius:50%;min-width:33px;min-height:33px;z-index:2;font-size:4.8cqw}
+.touch:hover{filter:brightness(1.12);scale:1.05}
+.touch:focus-visible,.cmd:focus-visible{outline:4px solid var(--gold);box-shadow:0 0 0 6px var(--deep)}
+.mark{font-size:4cqw;font-weight:800;pointer-events:none;z-index:1}
+.pop{color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.5cqw;text-shadow:0 2px 4px #18253e}
+.pop b{font-size:6cqw;font-weight:900}
+.dotsPop{display:flex;gap:.38cqw;flex-wrap:wrap;justify-content:center;max-width:9.4cqw}
+.dotsPop i{width:1.4cqw;height:1.4cqw;border-radius:50%;background:white;box-shadow:0 1px 1px #041c43}
+.starlet,.input,.flow,.cost,.axis,.coord,.laser,.tick{background:var(--deep);color:white;padding:.9cqw 1.55cqw;border-radius:1.7cqw}
+.starlet{color:#57215e;background:#ffe065;font-size:3.8cqw}
+.quiet{color:#153638;font-size:3.5cqw}
+.hop{background:#fcfae1;color:#133d24;box-shadow:0 0 0 .62cqw #fbca41,0 0 2cqw white}
+#stage .hop{height:9cqw!important}
+.swim,.ride{border:.61cqw solid #ffe467;box-shadow:0 0 0 .34cqw #002947,inset 0 0 1.4cqw #fff}
+#stage .swim,#stage .plot,#stage .mirror,#stage .socket{border-radius:1.6cqw}
+.swim:hover,.plot:hover,.ride:hover{background:#fff4}
+#stage .seed{color:#ffdb46;text-shadow:0 2px 0 #824e00,0 0 4px #6e3800;font-size:7cqw}
+#stage .seed.planted{font-size:3cqw;color:white;align-content:start;justify-content:end}
+.ride{border-color:#ffffc1}
+.cost{font-size:3.7cqw;background:#fffaed;color:#5a2a31;box-shadow:0 2px 0 #683c2a4a}
+#stage .mirror{background:#144585;border:.55cqw solid #fff;box-shadow:0 .45cqw 0 #142753;color:#fff;font:800 9.2cqw/.92 monospace}
+.laser{background:#be1747}
+.input,.match,.flow{font-size:4cqw;border:.37cqw solid var(--gold)}
+.flow{border:0;background:#fff;color:var(--deep)}
+.match{background:var(--gold);color:var(--deep)}
+.caption,.socketEmpty,.tick{color:white;font-size:3.38cqw}
+.tick{background:#1c163e;padding:.5cqw}
+.coord{font-size:3.13cqw}
+#panel{background:#fffdf5;border-radius:21px;box-shadow:0 5px 0 #00193133;padding:12px 17px 8px;display:grid;gap:9px;text-align:center}
+#telemetry{color:var(--deep);font:800 21px/1.24 Jost,sans-serif;font-variant-numeric:tabular-nums}
+#moves,.utility{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+#moves:empty{display:none}
+.cmd{font-weight:800;min-width:44px;background:var(--deep);color:white}
+.cmd.main{background:var(--gold);color:var(--deep);padding-inline:24px}
+.cmd.arrow{font-size:25px;padding:6px 13px}
+.cmd:disabled{opacity:.4;cursor:default}
+#guidance{font-size:16px;line-height:1.28;font-weight:640;color:#29465e}
+#moves label{display:flex;flex-direction:column;align-items:center;flex:1 1 90px;position:relative;padding-right:7%;font-weight:800}
+#moves output{position:absolute;right:5px;top:1px}
+#moves input{accent-color:var(--mint);width:100%;min-height:27px;margin:0}
+.utility{border-top:1px solid #dbe2de;padding-top:3px;justify-content:space-between}
+.utility button{background:transparent;min-height:34px;color:var(--mint);box-shadow:none;font-size:15px;padding:5px}
+.cleared .utility{justify-content:center}
+.cleared .missionTop{justify-content:flex-start}
+.cleared #task{background:var(--gold)}
+.cleared #task b{color:var(--deep)}
+@media(prefers-reduced-motion:no-preference){
+ .cleared #task{animation:reward .5s ease-out}
+ @keyframes reward{0%{scale:.84}65%{scale:1.03}100%{scale:1}}
+}
+.flatObj{color:white;font-size:calc(8cqw * var(--size));width:13cqw;height:12cqw;border-radius:50%;background:var(--tint);pointer-events:none}
+.flatObj.tile{border-radius:1.4cqw}.flatObj.balloon{width:17cqw;height:19cqw}.flatObj.lily{width:20cqw;height:10cqw}.flatObj.basket{font-size:6cqw}
+#bay.near:not(.playing) #dock{flex-wrap:wrap}
+@media(max-width:600px){
+ #mission{padding:9px 7px max(9px,env(safe-area-inset-bottom));gap:7px}
+ .missionTop{padding:8px;border-radius:16px;gap:5px}
+ .missionTop small{font-size:10px;letter-spacing:.2px}
+ .missionTop h2{font-size:20px}
+ .missionTop button,#moves .cmd,.missionTop #clue{font-size:14px;padding:7px 10px;min-width:40px;min-height:42px}
+ #task{padding:11px;font-size:17px}
+ #panel{padding:12px 9px 5px;gap:9px}
+ #moves{gap:6px}#moves .cmd.arrow{font-size:21px}
+ #telemetry{font-size:18px}#guidance{font-size:15px}
+ .field{min-height:62vw}
+ #stage .touch{min-width:34px;min-height:34px}
+ #stage .mirror{font-size:9cqw}
+ #moves label{font-size:14px;padding-right:5%}
+ .utility button{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #mission{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);grid-template-rows:auto auto 1fr;gap:6px 14px;align-items:center;padding:8px}
+ .field{grid-column:1;grid-row:1/4;height:100%;min-height:200px}
+ #task,.missionTop,#panel{grid-column:2;padding:6px 9px}
+ .missionTop h2,#telemetry{font-size:17px}.missionTop small{font-size:10px}
+ #task,#guidance,.utility button{font-size:14px}#panel{align-self:start;gap:5px}
+ #moves .cmd,.missionTop button{min-height:33px;font-size:14px;padding:6px 9px}
+ #moves{gap:5px}
+}
+
+@media(max-width:600px) and (min-height:620px){
+ .field{overflow:hidden;grid-template-columns:100%}
+ #mission:is([data-mode=p2],[data-mode=p3],[data-mode=p4],[data-mode=p6],[data-mode=s1]) #stage{width:min(124cqw,160cqh)}
+ #mission[data-mode=p1] #stage{width:min(111cqw,160cqh)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .cleared .field::after{content:'✦  ★   ✦';position:absolute;top:50%;left:50%;color:#ffdc35;text-shadow:0 2px 2px #814829;white-space:pre;pointer-events:none;font-size:clamp(26px,5vw,60px);animation:stars 1s ease-out forwards}
+ @keyframes stars{from{transform:translate(-50%,-50%) scale(.3)}70%{opacity:1}to{transform:translate(-50%,-160%) scale(1.45);opacity:0}}
+ .starlet{animation:collect .32s ease-out}
+ @keyframes collect{from{margin-top:-34px;opacity:.2}}
+}
+
+.missionListen{display:flex;align-items:center;gap:3px}
+.missionListen svg{width:19px;height:19px}
+.missionNote{color:#803720;font-size:14px}
+.missionNote:empty{display:none}
+#mission .leoLine.saying{background:#ffea8d;color:#173546}
+.cleared .utility{gap:18px}
+@media(max-width:365px){.missionListen svg{display:none}.utility button{font-size:13px}}

@@ -1,7 +1,8 @@
-import {years,hex,challenges} from './years.js?v=4';
+import {games,play} from './missions.js?v=5';
+import {years,hex} from './years.js?v=5';
 import {stats,observe,overview,watchLesson} from './progress.js?v=2';
-import {journal,picture,silence} from './journey.js?v=4';
-import {adults} from './adults.js?v=2';
+import {journal,picture,silence} from './journey.js?v=5';
+import {adults} from './adults.js?v=5';
 import {leoFace} from '../js/art.js';
 import {SUMMARY} from '../js/content/summary.js';
 import {UNITS as p1} from '../js/content/p1/catalog.js';
@@ -43,7 +44,7 @@ const key='mathsg:lionlight:1',base='sgctmath:v1';
 let log=read(key),records=read(base),saved=true;
 function save(){try{localStorage.setItem(key,JSON.stringify(log))}catch{saved=false;toast('Storage unavailable. Keep this tab open to play.')}}
 const label=l=>l[0]==='p'?'Primary '+l[1]:'Secondary '+l[1];
-let level=Object.hasOwn(routes,log.level)?log.level:'p4',island=-1,value=0,world,notice,lessonId,lessonIsland=-1;
+let level=Object.hasOwn(routes,log.level)?log.level:'p4',island=-1,session,world,notice,lessonId,lessonIsland=-1;
 const sheet=$('sheet'),inside=$('inside');
 $('treasure').onclick=()=>{
  if(island<0)return;
@@ -94,52 +95,74 @@ function chooseYear(next,announce=false){
 chooseYear(level);
 $('level').onchange=e=>chooseYear(e.target.value,true);
 const pins=districts.map((d,i)=>{let b=document.createElement('button');b.onclick=()=>visit(i);$('pins').append(b);return b});
-const puzzle=i=>challenges[level][i];
-function visit(i){
- toast('');$('arrive').getAnimations?.().forEach(a=>a.cancel());island=i;value=i<0?0:gate(route()[i])?puzzle(i)[1]:0;
- world?.go(i);render();if(i>=0&&world&&!log.stars?.[route()[i]])toast('Drag to look for a hidden star!')
+const cleared=id=>!!log.gates?.[id]?.adventure?.won;
+function endGame(){
+ session?.stop();session=null;$('bay').classList.remove('playing')
+}
+function visit(i,explore=false){
+ endGame();toast('');$('arrive').getAnimations?.().forEach(a=>a.cancel());island=i;
+ world?.go(i);render();
+ if(i<0)return;
+ if(explore){if(world&&!log.stars?.[route()[i]])toast('Drag to look for a hidden star!');return}
+ const id=route()[i];
+ $('bay').classList.add('playing');
+ const note=(event,moves)=>{
+  const g=((log.gates??={})[id]??={attempts:0});
+  const a=g.adventure??={runs:0,retries:0,hints:0};
+  if(event==='start')a.runs++;
+  if(event==='retry')a.retries++;
+  if(event==='hint')a.hints++;
+  if(event==='won'){
+   a.won=Date.now();a.wins=(a.wins||0)+1;g.opened??=a.won;
+   a.best=Math.min(a.best||Infinity,moves)
+  }
+  save()
+ };
+ session=play({level,index:i,host:$('mission'),voice:log.leoVoice,lit:()=>lit(id),paint:(...args)=>{if(world){world.play(...args);return true}return false},
+  record:note,exit:look=>visit(look?i:-1,look),again:()=>visit(i),
+  finish:()=>{const next=route().findIndex(q=>!cleared(q));visit(i<4?i+1:next)},
+  practice:()=>{endGame();render();lesson(id,i)}
+ })
 }
 function render(){
  const ids=route(),lights=ids.map(lit),n=count(),next=lights.indexOf(false),won=n===5;
  const stars=ids.filter(id=>log.stars?.[id]).length;
- const m=summary();
- $('counter').innerHTML='<b>My Adventure</b><span>'+icon('star')+n+'/5 beacons'+(stars?' · '+stars+' hidden':'')+'</span><span>'+picture('stamp')+m.stamps+'/'+m.total+' stamps</span>';
+ const m=summary(),wins=ids.filter(cleared).length;
+ $('counter').innerHTML='<b>My Adventure</b><span>'+wins+'/5 missions</span><span>'+icon('star')+n+'/5 beacons'+(stars?' · '+stars+' hidden':'')+'</span><span>'+picture('stamp')+m.stamps+'/'+m.total+' stamps</span>';
  world?.grow(m);
  $('bay').classList.toggle('near',island>=0);
  const seeking=island>=0&&!log.stars?.[ids[island]];
  $('treasure').dataset.ready=seeking?'yes':'';
  $('treasure').hidden=true;
  const preview=$('preview');preview.hidden=!!world||island<0;
- if(!preview.hidden)preview.innerHTML=districts[island]+'<b>'+('●'.repeat(value)||'○')+'</b>';
+ if(!preview.hidden)preview.textContent=districts[island];
  if(seeking&&!world&&$('bay').classList.contains('flat')){$('treasure').hidden=false;$('treasure').style.cssText='left:50%;top:29%'}
  
- pins.forEach((p,i)=>{p.className='pin'+(lights[i]?' lit':i===next?' next':'');p.innerHTML='<b>'+(lights[i]?icon('check'):i+1)+'</b>'+districts[i];p.hidden=island>=0});
- world?.state(lights,island,value,won);
+ const fresh=ids.findIndex(q=>!cleared(q));
+ pins.forEach((p,i)=>{
+  const clear=cleared(ids[i]);
+  p.className='pin'+(lights[i]?' lit':i===fresh?' next':'');
+  p.innerHTML='<b>'+(lights[i]?icon('star'):clear?icon('check'):i+1)+'</b>'+districts[i];
+  p.hidden=island>=0
+ });
+ world?.state(lights,won,ids.map(cleared));
  const dock=$('dock');
  if(island<0){
- const y=years[level],nextLevel=Object.keys(years)[y.index+1];
- dock.innerHTML='<div id="friend">'+leoFace('happy')+'</div><div class="copy"><small>'+label(level)+' · '+(won?'Festival night':'MathSG Playground')+'</small><strong>'+y.name+'</strong>'+(won?'All five beacons are shining!':n?'Next stop · '+districts[next]:y.quest)+'</div>'+action('start',(won?'Explore':n?'Continue':'Start quest')+' '+icon('arrow'),'gold')+(won&&nextLevel?action('travelTo','Visit '+nextLevel.toUpperCase(),'alt'):'');
- $('start').onclick=()=>won?atlas():visit(next);
- if($('travelTo'))$('travelTo').onclick=()=>chooseYear(nextLevel,true);
- return
+  const y=years[level],nextLevel=Object.keys(years)[y.index+1];
+  const line=fresh<0?(won?'All five beacons are shining!':'Five missions won! Practise to light the beacons.'):wins?'Next mission · '+districts[fresh]:games[level][1];
+  dock.innerHTML='<div id="friend">'+leoFace('happy')+'</div><div class="copy"><small>'+label(level)+' · '+(won?'Festival night':games[level][0])+'</small><strong>'+y.name+'</strong>'+line+'</div>'+action('start',(fresh<0?(won?'Replay':'Practise'):wins?'Continue':'Start quest')+' '+icon('arrow'),'gold')+((won||fresh<0)&&nextLevel?action('travelTo','Visit '+nextLevel.toUpperCase(),'alt'):'');
+  $('start').onclick=()=>fresh>=0?visit(fresh):won?visit(0):(visit(next,true),lesson(ids[next],next));
+  if($('travelTo'))$('travelTo').onclick=()=>chooseYear(nextLevel,true);
+  return
  }
- const id=ids[island],problem=puzzle(island),opened=gate(id),done=lights[island],s=score(id);
- const line=opened?(done?'Beacon lit! '+s.done+' solved on this page.':titles.get(id).replace(/^(Maths in Life|Investigation): /,'')):problem[0];
- dock.innerHTML=action('back',icon('book'),'alt step')+'<div class="copy"><small>'+level.toUpperCase()+' · '+districts[island]+' · '+(opened?'MathSG · '+Math.min(s.done,goal(id))+'/'+goal(id):'Set the lights')+'</small><strong>'+line+'</strong></div><div class="actions">'+(opened?((done?action('more','Practise','alt'):'')+action('run',done?(won?'Festival':'Next island'):'Play '+icon('arrow'),'gold')):'<div class="meter">'+action('dec','−','alt step')+'<output id="num" aria-live="polite">'+value+'</output>'+action('inc','+','alt step')+'</div>'+action('check','Check','gold'))+'</div>';
- $('back').ariaLabel='Back to bay';$('back').onclick=()=>visit(-1);
- if(!opened){
- function adjust(d){value=Math.max(0,Math.min(10,value+d));$('num').textContent=value;if(!preview.hidden)preview.querySelector('b').textContent='●'.repeat(value)||'○';world?.state(lights,island,value,won)}
- $('dec').ariaLabel='Remove a light';$('inc').ariaLabel='Add a light';$('dec').onclick=()=>adjust(-1);$('inc').onclick=()=>adjust(1);
- $('check').onclick=()=>{log.gates??={};let g=log.gates[id]??={attempts:0};g.attempts++;
- if(value===problem[1]){g.opened=Date.now();render();toast(lit(id)?'Beacon lit!':'Lights ready! Solve two practice questions.')}
- else toast(value<problem[1]?'You need more lights. Try again.':'Too many lights. Take some away.');
- save()};
- }else{
- $('run').onclick=()=>done?visit(won?-1:next):lesson(id,island);
- if(done)$('more').onclick=()=>lesson(id,island)
- }
+ const id=ids[island],done=lights[island],s=score(id);
+ dock.innerHTML=action('back','‹ Map','alt')+'<div class="copy"><small>'+level.toUpperCase()+' · '+districts[island]+'</small><strong>'+games[level][0]+'</strong>'+(done?'Beacon lit!':gate(id)?Math.min(goal(id),s.done)+' / '+goal(id)+' practice questions solved':'Win the mission to unlock the beacon.')+'</div><div class="actions">'+action('reenter',cleared(id)?'Replay':'Play','gold')+action('run','Practise','alt')+'</div>';
+ $('back').onclick=()=>visit(-1);
+ $('reenter').onclick=()=>visit(island);
+ $('run').onclick=()=>lesson(id,island)
 }
 function modal(title,tag,html,reader=false){
+ if(session){endGame();render()}
  silence();watcher?.disconnect();watcher=null;
  if(!reader)lessonId=null;
  sheet.classList.toggle('isJournal',title==='My Maths Passport'||title==='My Adventure');
@@ -232,16 +255,18 @@ function report(){
  adults({modal,levels,titles,level,label:label(level)+' · '+years[level].name,log,records,save,lesson,route:route(),lit,places:districts,score,read})
 }
 $('info').onclick=()=>modal('Explore '+years[level].name,label(level)+' · MathSG Playground',
- '<p>Leo’s lighthouse is waiting for five signals. Each school level has its own world and five missions. Change levels at the top of the map whenever you like. Your progress stays with each level. Tap an island to begin. You can visit in any order.</p><ol><li>Use + and − to show your answer with golden lights, then check.</li><li>Open the MathSG lesson. Explore the example or jump to practice. Solve two different marked questions to light the beacon. Earlier solves count too.</li><li>Collect the beacon and return to the map. All five unlock festival night.</li></ol><p>Find the five hidden stars by rotating each island to look behind its landmark. Tap the star to collect it. Stars are optional and separate from your lesson results.</p><p>Drag to rotate, use + and − to zoom, or press the arrow keys to turn. Press Escape to return. Use the atlas for any topic in your level.</p><p class="note">Progress saves in this browser only. Use a separate browser profile for each learner. Tap My Adventure to see how your islands grow. Open My Maths Passport for a page to try next. Parents and teachers can save or compare reports in Grown-ups.</p><a href="../">Visit SG Maths Thinkers</a>');
+ '<p>Leo’s lighthouse is waiting for five signals. Each school level has its own world and five missions. Change levels at the top of the map whenever you like. Your progress stays with each level. Tap an island to begin. You can visit in any order.</p><ol><li>Play '+games[level][0]+'. '+games[level][1]+' Tap Hint if you get stuck. A win puts a souvenir on the island. After a win, continue to the next mission or open practice. You can replay any mission.</li><li>Open the MathSG lesson. Explore the example or jump to practice. Solve two different marked questions to light the beacon. Earlier solves count too.</li><li>Collect the beacon and return to the map. All five unlock festival night.</li></ol><p>Choose Explore island during play. Find the five hidden stars by rotating each island to look behind its landmark. Tap the star to collect it. Stars are optional and separate from your lesson results.</p><p>Drag to rotate, use + and − to zoom, or press the arrow keys to turn. Press Escape to return. Use the atlas for any topic in your level.</p><p class="note">Progress saves in this browser only. Use a separate browser profile for each learner. Tap My Adventure to see how your islands grow. Open My Maths Passport for a page to try next. Parents and teachers can save or compare reports in Grown-ups.</p><a href="../">Visit SG Maths Thinkers</a>');
 $('report').onclick=report;$('book').onclick=()=>{query='';atlas()};
 $('brand').onclick=$('home').onclick=()=>visit(-1);
 $('plus').onclick=()=>world?.magnify(1.2);$('minus').onclick=()=>world?.magnify(.83);
 document.addEventListener('keydown',e=>{
- if(sheet.open||e.target.matches('select,input'))return;
+ if(sheet.open)return;
+ if(session){if(e.key==='Escape')visit(-1);return}
+ if(e.target.matches('select,input'))return;
  if(e.key==='Escape')visit(-1);
  if(e.key==='ArrowLeft'||e.key==='ArrowRight')world?.turn(e.key==='ArrowLeft'?-.19:.19)
 });
 render();save();
-import('./world.js?v=4').then(({createWorld})=>{
- world=createWorld($('sea'),pins,visit,years[level]);if(island>=0)world.go(island);render()
+import('./world.js?v=5').then(({createWorld})=>{
+ world=createWorld($('sea'),pins,visit,years[level]);if(island>=0)world.go(island);render();session?.refresh()
 }).catch(err=>{console.warn(err);$('bay').classList.add('flat');toast('Using the island list. All quests are available.');render()});
