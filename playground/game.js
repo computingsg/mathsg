@@ -1,5 +1,6 @@
+import {years,hex,challenges} from './years.js?v=4';
 import {stats,observe,overview,watchLesson} from './progress.js?v=2';
-import {journal,picture,silence} from './journey.js?v=3';
+import {journal,picture,silence} from './journey.js?v=4';
 import {adults} from './adults.js?v=2';
 import {leoFace} from '../js/art.js';
 import {SUMMARY} from '../js/content/summary.js';
@@ -26,7 +27,7 @@ const routes={
 const levels={p1,p2,p3,p4,p5,p6,s1,s2,s3};
 const pages=Object.values(levels).flatMap(units=>units.flatMap(u=>u.topics));
 const titles=new Map(pages.map(t=>[t.id,t.title]));
-const districts=['Hawker Quay','Lantern Lane','Sky Gardens','Heartland Hill','Flyer Pier'];
+const districts=[];
 const $=id=>document.getElementById(id);
 const icons={
  book:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16M15 5v16',
@@ -65,19 +66,38 @@ $('passport').innerHTML=picture('stamp')+'<span>My passport</span>';
 $('home').innerHTML=icon('home');
 $('level').innerHTML=Object.keys(routes).map(l=>'<option value="'+l+'">'+l.toUpperCase()+'</option>').join('');
 $('level').value=level;
-$('level').onchange=e=>{level=log.level=e.target.value;save();visit(-1);toast(label(level)+' · Your new island trail')};
-const pins=districts.map((d,i)=>{let b=document.createElement('button');b.onclick=()=>visit(i);$('pins').append(b);return b});
-function puzzle(i){
- const band=level[0]==='s'?2:+level[1]>2?1:0;
- return [
- [['The stalls need 8 lamps. They have 3. Add the rest.',5],['Hang 3 red lamps and 4 gold ones. How many in all?',7],['Each of the 3 big trees needs one light. How many lights?',3],['Six lamps are on. Two go out. How many are still on?',4],['Continue the pattern. 2, 4, 6, …',8]],
- [['Three stalls need 4 lamps each. Six are up. Add the rest.',6],['Set one lamp every 2 m along a 12 m lane, including both ends.',7],['One quarter of 32 flowers need lights. How many?',8],['Three blocks share 27 lamps equally. How many per block?',9],['A third of 12 cabins are lit. How many are lit?',4]],
- [['Each lamp costs $3. With a $4 fee, the bill is $25. How many lamps?',7],['A square of lights has 3 on each side. Count each corner only once.',8],['Set the positive value of x if x² + 2x = 35.',5],['A cable rises 6 m over 8 m horizontally. Set its length in metres.',10],['How many 60° turns make one revolution?',6]]
- ][band][i]
+function chooseYear(next,announce=false){
+ level=log.level=next;$('level').value=next;
+ const y=years[next];
+ districts.splice(0,districts.length,...y.places);
+ document.body.dataset.year=next;
+ for(const [key,n] of Object.entries({deep:y.ink,mint:y.accent,gold:y.gold,low:y.low,high:y.high,glint:y.glint}))
+  document.body.style.setProperty('--'+key,hex(n));
+ $('region').textContent=y.name;
+ $('tagline').textContent=label(next)+' · MathSG';
+ $('brand').ariaLabel=label(next)+' · '+y.name+' home';
+ $('sea').ariaLabel=y.name+' · 3D map. Drag to turn, scroll to zoom, or use the island buttons.';
+ document.title=y.name+' · '+label(next)+' · MathSG Playground';
+ world?.changeYear(y);
+ if(announce){
+  save();visit(-1);
+  $('message').textContent='';
+  const greeting=$('arrive');
+  greeting.textContent=label(next)+' · '+y.name;
+  if(greeting.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   greeting.getAnimations().forEach(a=>a.cancel());
+   greeting.animate([{opacity:0,transform:'translateY(15px) scale(.94)'},{opacity:1,transform:'none',offset:.18},{opacity:1,offset:.69},{opacity:0,transform:'translateY(-18px)'}],{duration:1750});
+   $('sea').animate([{opacity:.35},{opacity:1}],{duration:470})
+  }else toast(greeting.textContent)
+ }
 }
+chooseYear(level);
+$('level').onchange=e=>chooseYear(e.target.value,true);
+const pins=districts.map((d,i)=>{let b=document.createElement('button');b.onclick=()=>visit(i);$('pins').append(b);return b});
+const puzzle=i=>challenges[level][i];
 function visit(i){
- toast('');island=i;value=i<0?0:gate(route()[i])?puzzle(i)[1]:0;
- world?.go(i);render();if(i>=0&&world&&!log.stars?.[route()[i]])toast('Bonus · Drag to find the star behind the landmark!')
+ toast('');$('arrive').getAnimations?.().forEach(a=>a.cancel());island=i;value=i<0?0:gate(route()[i])?puzzle(i)[1]:0;
+ world?.go(i);render();if(i>=0&&world&&!log.stars?.[route()[i]])toast('Drag to look for a hidden star!')
 }
 function render(){
  const ids=route(),lights=ids.map(lit),n=count(),next=lights.indexOf(false),won=n===5;
@@ -97,12 +117,15 @@ function render(){
  world?.state(lights,island,value,won);
  const dock=$('dock');
  if(island<0){
- dock.innerHTML='<div id="friend">'+leoFace('happy')+'</div><div class="copy"><small>'+label(level)+' · '+(won?'Festival night':'Leo’s island trail')+'</small><strong>'+(won?'You lit the whole bay!':n?'Keep the lights coming!':'Light up the bay!')+'</strong>'+(won?'Try another level or explore more topics.':n?'Next stop · '+districts[next]:'Help Leo wake all five beacons.')+'</div>'+action('start',(won?'Explore':n?'Continue':'Start quest')+' '+icon('arrow'),'gold');
- $('start').onclick=()=>won?atlas():visit(next);return
+ const y=years[level],nextLevel=Object.keys(years)[y.index+1];
+ dock.innerHTML='<div id="friend">'+leoFace('happy')+'</div><div class="copy"><small>'+label(level)+' · '+(won?'Festival night':'MathSG Playground')+'</small><strong>'+y.name+'</strong>'+(won?'All five beacons are shining!':n?'Next stop · '+districts[next]:y.quest)+'</div>'+action('start',(won?'Explore':n?'Continue':'Start quest')+' '+icon('arrow'),'gold')+(won&&nextLevel?action('travelTo','Visit '+nextLevel.toUpperCase(),'alt'):'');
+ $('start').onclick=()=>won?atlas():visit(next);
+ if($('travelTo'))$('travelTo').onclick=()=>chooseYear(nextLevel,true);
+ return
  }
  const id=ids[island],problem=puzzle(island),opened=gate(id),done=lights[island],s=score(id);
  const line=opened?(done?'Beacon lit! '+s.done+' solved on this page.':titles.get(id).replace(/^(Maths in Life|Investigation): /,'')):problem[0];
- dock.innerHTML=action('back',icon('book'),'alt step')+'<div class="copy"><small>'+districts[island]+' · '+(opened?'MathSG · '+Math.min(s.done,goal(id))+'/'+goal(id):'Set the lights')+'</small><strong>'+line+'</strong></div><div class="actions">'+(opened?((done?action('more','Practise','alt'):'')+action('run',done?(won?'Festival':'Next island'):'Play '+icon('arrow'),'gold')):'<div class="meter">'+action('dec','−','alt step')+'<output id="num" aria-live="polite">'+value+'</output>'+action('inc','+','alt step')+'</div>'+action('check','Check','gold'))+'</div>';
+ dock.innerHTML=action('back',icon('book'),'alt step')+'<div class="copy"><small>'+level.toUpperCase()+' · '+districts[island]+' · '+(opened?'MathSG · '+Math.min(s.done,goal(id))+'/'+goal(id):'Set the lights')+'</small><strong>'+line+'</strong></div><div class="actions">'+(opened?((done?action('more','Practise','alt'):'')+action('run',done?(won?'Festival':'Next island'):'Play '+icon('arrow'),'gold')):'<div class="meter">'+action('dec','−','alt step')+'<output id="num" aria-live="polite">'+value+'</output>'+action('inc','+','alt step')+'</div>'+action('check','Check','gold'))+'</div>';
  $('back').ariaLabel='Back to bay';$('back').onclick=()=>visit(-1);
  if(!opened){
  function adjust(d){value=Math.max(0,Math.min(10,value+d));$('num').textContent=value;if(!preview.hidden)preview.querySelector('b').textContent='●'.repeat(value)||'○';world?.state(lights,island,value,won)}
@@ -201,15 +224,15 @@ function atlas(){
  }
  search.oninput=show;show()
 }
-const openJournal=journal({get:()=>({level,units:levels[level],route:route(),records,lit,label:label(level)}),modal,lesson,atlas:()=>{query='';atlas()},visit,places:districts,save,log});
+const openJournal=journal({get:()=>({level,units:levels[level],route:route(),records,lit,label:label(level),region:years[level].name}),modal,lesson,atlas:()=>{query='';atlas()},visit,places:districts,save,log});
 $('counter').onclick=()=>{sync();openJournal()};
 $('passport').onclick=()=>{sync();openJournal('passport')};
 function report(){
  sync();
- adults({modal,levels,titles,level,label:label(level),log,records,save,lesson,route:route(),lit,places:districts,score,read})
+ adults({modal,levels,titles,level,label:label(level)+' · '+years[level].name,log,records,save,lesson,route:route(),lit,places:districts,score,read})
 }
-$('info').onclick=()=>modal('Explore Lionlight Bay','MathSG Playground',
- '<p>Leo’s lighthouse is waiting for five signals. Choose your school level and tap an island. You can visit in any order.</p><ol><li>Use + and − to set the number of golden lights, then check.</li><li>Open the MathSG lesson. Explore the example or jump to practice. Solve two different marked questions to light the beacon. Earlier solves count too.</li><li>Collect the beacon and return to the map. All five unlock festival night.</li></ol><p>Find the five hidden stars by rotating each island to look behind its landmark. Tap the star to collect it. Stars are optional and separate from your lesson results.</p><p>Drag to rotate, use + and − to zoom, or press the arrow keys to turn. Press Escape to return. Use the atlas for any topic in your level.</p><p class="note">Progress saves in this browser only. Use a separate browser profile for each learner. Tap My Adventure to see how your islands grow. Open My Maths Passport for a page to try next. Parents and teachers can save or compare reports in Grown-ups.</p><a href="../">Visit SG Maths Thinkers</a>');
+$('info').onclick=()=>modal('Explore '+years[level].name,label(level)+' · MathSG Playground',
+ '<p>Leo’s lighthouse is waiting for five signals. Each school level has its own world and five missions. Change levels at the top of the map whenever you like. Your progress stays with each level. Tap an island to begin. You can visit in any order.</p><ol><li>Use + and − to show your answer with golden lights, then check.</li><li>Open the MathSG lesson. Explore the example or jump to practice. Solve two different marked questions to light the beacon. Earlier solves count too.</li><li>Collect the beacon and return to the map. All five unlock festival night.</li></ol><p>Find the five hidden stars by rotating each island to look behind its landmark. Tap the star to collect it. Stars are optional and separate from your lesson results.</p><p>Drag to rotate, use + and − to zoom, or press the arrow keys to turn. Press Escape to return. Use the atlas for any topic in your level.</p><p class="note">Progress saves in this browser only. Use a separate browser profile for each learner. Tap My Adventure to see how your islands grow. Open My Maths Passport for a page to try next. Parents and teachers can save or compare reports in Grown-ups.</p><a href="../">Visit SG Maths Thinkers</a>');
 $('report').onclick=report;$('book').onclick=()=>{query='';atlas()};
 $('brand').onclick=$('home').onclick=()=>visit(-1);
 $('plus').onclick=()=>world?.magnify(1.2);$('minus').onclick=()=>world?.magnify(.83);
@@ -219,6 +242,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft'||e.key==='ArrowRight')world?.turn(e.key==='ArrowLeft'?-.19:.19)
 });
 render();save();
-import('./world.js?v=2').then(({createWorld})=>{
- world=createWorld($('sea'),pins,visit);if(island>=0)world.go(island);render()
+import('./world.js?v=4').then(({createWorld})=>{
+ world=createWorld($('sea'),pins,visit,years[level]);if(island>=0)world.go(island);render()
 }).catch(err=>{console.warn(err);$('bay').classList.add('flat');toast('Using the island list. All quests are available.');render()});

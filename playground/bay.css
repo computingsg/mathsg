@@ -165,3 +165,33 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:4px solid #f97
 #voicePicker[hidden]{display:none}
 #voicePicker{flex-wrap:wrap;padding-top:0}
 #leoVoice{max-width:100%;min-width:0;border:1px solid #87c7b3;border-radius:12px;font:inherit;color:inherit;padding:8px;background:white}
+
+body{background:linear-gradient(140deg,var(--low),var(--high))}
+#arrive{position:absolute;pointer-events:none;opacity:0;top:42%;left:50%;translate:-50% -50%;font:800 clamp(18px,3vw,34px)/1.22 Jost,sans-serif;color:white;text-align:center;background:var(--deep);border:3px solid var(--gold);border-radius:25px;padding:13px 24px;box-shadow:0 10px 38px #10204550;width:max-content;max-width:90%}
+#counter b,#sheet.isJournal #eyebrow{color:var(--gold)}
+#sheet.isJournal #cap{background:var(--deep)}
+#sheet.isJournal{background:color-mix(in srgb,var(--high) 12%,white)}
+#sheet.isJournal .leoCard{background:color-mix(in srgb,var(--high) 25%,white);border-color:color-mix(in srgb,var(--mint) 46%,white)}
+#passport{background:color-mix(in srgb,var(--gold) 80%,white)}
+#dock{border-bottom:4px solid var(--gold)}
+#brand{font-size:23px}
+#brand #region{display:block}
+#bar label.pill{background:var(--deep);color:white;border:2px solid var(--gold)}
+#level option{background:white;color:#142840}
+body[data-year^=s] :is(#dock,#brand,.pin,.pill,#counter,#lens,.act){border-radius:10px}
+body[data-year^=s] #dock strong{letter-spacing:.5px}
+body[data-year^=s] .pin b{border-radius:5px}
+body[data-year=p1] .pin{border:3px solid white}
+body[data-year=p1] #dock strong{color:var(--mint)}
+@media(max-width:970px){#brand{font-size:19px}}
+@media(max-width:730px){#brand{font-size:16px}#brand #tagline{letter-spacing:.3px}}
+@media(max-width:530px){#brand>span:last-child{display:none}#brand{padding:4px}}
+@media(max-width:365px){#logo{display:block}}
+@media(max-height:540px){#brand{font-size:16px}}
+
+@media(max-width:620px){
+ #dock small{font-size:10px;letter-spacing:.65px}
+ #dock:has(#travelTo) .copy{flex-basis:100%}
+ #dock:has(#travelTo) .act{flex:1}
+}
+@media(max-height:540px){#dock:has(#travelTo) .copy{flex-basis:auto}}

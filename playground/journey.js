@@ -92,7 +92,7 @@ speech?.getVoices();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()});
 export function journal({get,modal,lesson,atlas,visit,places,save,log}){
  function open(mode='adventure',active=''){
-  const {level,units,route,records,lit,label}=get();
+  const {level,units,route,records,lit,label,region}=get();
   const m=overview(units,route,records,log);
   const pass=mode==='passport',young=/^p[123]$/.test(level);
   const lights=route.filter(lit).length;
@@ -112,7 +112,7 @@ export function journal({get,modal,lesson,atlas,visit,places,save,log}){
   const intro='<div class="leoCard"><div class="leoPic">'+leoFace('happy')+'<button id="listen" aria-pressed="false">'+picture('sound')+'Hear Leo</button></div><div><h3 class="leoLine">'+count+'</h3><div class="leoLine">'+esc(praise)+'</div><div class="leoLine">'+esc(prompt)+'</div><button class="act gold" id="nextPage">'+destination+' →</button></div></div><div role="status" id="voiceNote"></div><div id="speakStatus" role="status" aria-atomic="true"></div>';
   const rewards=[['tree',m.started,'Trees','Try a question'],['flower',m.flowers,'Flowers','Finish a page'],['gem',m.crystals,'Crystals','Get one right on your first try'],['cup',m.cups,'Cups','Get three right on your first try on one page']];
   const strip='<div class="prizes">'+rewards.map(([k,n,title,tip])=>'<div>'+picture(k)+'<b>'+n+'</b>'+title+'<small>'+tip+'</small></div>').join('')+'</div>';
-  modal(pass?'My Maths Passport':'My Adventure',label+' · Lionlight Bay',nav+intro+'<div id="journey"></div>');
+  modal(pass?'My Maths Passport':'My Adventure',label+' · '+region,nav+intro+'<div id="journey"></div>');
   const j=$('journey');
   $('listen').onclick=()=>speak(words,log.leoVoice);
   $('passTab').onclick=()=>open('passport');$('adventureTab').onclick=()=>open();

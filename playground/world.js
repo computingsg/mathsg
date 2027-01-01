@@ -1,6 +1,7 @@
+import {scenery} from './scenery.js?v=4';
 import * as T from './three.module.min.js';
 
-export function createWorld(canvas,pins,visit){
+export function createWorld(canvas,pins,visit,year){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(1.6,devicePixelRatio));
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-20,20,15,-15,.1,200);
@@ -25,15 +26,47 @@ export function createWorld(canvas,pins,visit){
  p.traverse(m=>{if(!m.isMesh)return;let key=m.geometry.uuid;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(m)});
  p.clear();for(const ms of groups.values()){let inst=new T.InstancedMesh(ms[0].geometry,mats.batch??=new T.MeshStandardMaterial({flatShading:true}),ms.length);
  ms.forEach((m,i)=>{inst.setMatrixAt(i,inv.clone().multiply(m.matrixWorld));inst.setColorAt(i,m.material.color)});p.add(inst)}}
- const water=new T.ShaderMaterial({uniforms:{time:{value:0},night:{value:0}},vertexShader:`
+ const water=new T.ShaderMaterial({uniforms:{time:{value:0},night:{value:0},low:{value:new T.Vector3()},high:{value:new T.Vector3()},kind:{value:0}},vertexShader:`
  varying vec2 loc;
  void main(){vec4 w=modelMatrix*vec4(position,1.);loc=w.xz;gl_Position=projectionMatrix*viewMatrix*w;}`,
- fragmentShader:`varying vec2 loc;uniform float time,night;
+ fragmentShader:`varying vec2 loc;uniform float time,night,kind;
+ uniform vec3 low,high;
+ float noise(vec2 g){return fract(sin(dot(g,vec2(41.19,73.23)))*49231.54);}
  void main(){vec2 p=loc;float t=time*.65;
  float v=.55+.35*sin(p.y*.14+p.x*.07+2.)+.10*cos(p.x*.7+sin(p.y*.5));
- vec3 c=mix(vec3(.023,.39,.68),vec3(.12,.81,.8),v);
+ vec3 c=mix(low,high,v);
  float a=sin(3.*p.y+.8*sin(.9*p.x+t)+t)+.4*sin(p.x*1.9-p.y*5.+t);
- c+=.04*a+.25*smoothstep(1.30,1.4,a);
+ if(kind<.5){
+  vec2 q=p*.41; q.y+=sin(q.x*1.36+t*.8)*.18;
+  float d=length(fract(q)-.5);
+  c+=.1*(1.-smoothstep(.02,.12,d))+.08*(1.-smoothstep(.012,.028,abs(d-.34)));
+ }else if(kind<1.5){
+  c+=.035*a+.25*smoothstep(1.31,1.4,a);
+  c+=.06*sin(p.x*1.5+p.y*.72+sin(p.x+t));
+ }else if(kind<2.5){
+  c+=.12*pow(.5+.5*cos(p.x*1.65+p.y*.6+sin(t+p.y*.8)),3.);
+  vec2 q=p*.47+vec2(sin(t+p.y*.7)*.13,t*.38);
+  vec2 g=floor(q);
+  float r=length(fract(q)-.5+.56*(vec2(noise(g),noise(g+71.))-.5));
+  c+=.36*step(.3,noise(g))*(1.-smoothstep(.009,.021,abs(r-.034-.081*noise(g+42.))));
+ }else if(kind<3.5)c+=.04*a+.25*smoothstep(1.30,1.4,a);
+ else if(kind<4.5){
+  float d=sin(.87*p.y+.24*p.x+2.*cos(.42*p.x+t*.16));
+  c+=.055*d+.058*smoothstep(.93,.99,d)+.034*sin(12.*d);
+ }else if(kind<5.5){
+  float d=p.x*.44+p.y*.58+1.6*cos(p.x*.33+t*.44);
+  c+=vec3(.18,.36,.24)*pow(.5+.5*cos(d),6.)*(.69+.31*sin(p.y*6.));
+  vec2 snow=p*1.87-vec2(t*.21,t*1.25);c+=.7*step(.91,noise(floor(snow)))*(1.-smoothstep(.02,.111,length(fract(snow)-.5)));
+ }else if(kind<6.5){
+  c+=.12*sin(p.y*.61+sin(t*.27+p.x*.43))+.04*cos(p.y*2.3+p.x*.3);
+ }else if(kind<7.5){
+  vec2 edge=abs(fract(p*.51)-.5);
+  c+=vec3(.03,.52,.67)*(.34+.41*pow(.5+.5*sin(t*2.+p.x*.47+p.y*.35),6.))*smoothstep(.478,.50,max(edge.x,edge.y));
+ }else{
+  vec2 q=p*1.67;float s=noise(floor(q));
+  c=mix(low,high,v*.62+.15*sin(.62*p.x+p.y*.35+t*.08));
+  c+=step(.84,s)*(.64+.36*sin(t*3.+s*59.))*(1.-smoothstep(.02,.09,length(fract(q)-.5)));
+ }
  c=mix(c,c*vec3(.24,.32,.57),night);
  gl_FragColor=vec4(c,1.);}`});
  let sea=new T.Mesh(new T.PlaneGeometry(400,400),water);sea.rotation.x=-pi/2;scene.add(sea);
@@ -44,14 +77,14 @@ export function createWorld(canvas,pins,visit){
  cyl(t,wood,0,1.15,0,.14,2.3,.09,7).rotation.z=-.11;
  for(let j=0;j<8;j++){let b=group(t,.13,2.3,0);b.rotation.y=j*.79;ball(b,j%2?0x70c633:0x169351,.56,j%2?.13:0,0,.79,.14,.3).rotation.z=j%2?.2:-.19}
  ball(t,gold,.27,2.1,.05,.16)}
- function land(p,r){cyl(p,0x47dcd2,0,.014,0,r+.74,.02,r+.74,32);
- ring(p,0xaafdf3,0,.044,0,r+.4,.055).rotation.x=pi/2;
- cyl(p,0xd59a61,0,.24,0,r+.1,.47,r,32);cyl(p,0xffda87,0,.46,0,r,.25,r-.05,32);
- cyl(p,0x80c941,0,.58,0,r-.28,.26,r-.43,32);cyl(p,0xb4e356,0,.712,0,r-.61,.035,r-.7,32);
+ function land(p,r){const {glint,rock,rim,turf,grass,path,index:k}=year;const edges=[32,18,24,32,8,6,24,8,10][k];cyl(p,k===3?0x47dcd2:year.low,0,.014,0,r+.74,.02,r+.74,edges);
+ ring(p,glint,0,.044,0,r+.4,.055).rotation.x=pi/2;
+ cyl(p,rock,0,.24,0,r+.1,.47,r,edges);cyl(p,rim,0,.46,0,r,.25,r-.05,edges);
+ cyl(p,turf,0,.58,0,r-.28,.26,r-.43,edges);cyl(p,grass,0,.712,0,r-.61,.035,r-.7,edges);
  for(let i=0;i<35;i++){let a=rand()*tau,l=r-.42;let x=Math.sin(a)*l,z=Math.cos(a)*l;
- if(i%3===0)ball(p,0xaf947e,x*1.15,.24,z*1.15,.15+rand()*.3,.26,.33);
- if(i%3===1){ball(p,0x28a657,x,.77,z,.35,.28,.34);ball(p,i%2?pink:gold,x,.99,z,.12)}}
- cyl(p,0xffde98,0,.744,.72,r*.54,.025,r*.54,24)}
+ if(i%3===0)ball(p,rock,x*1.15,.24,z*1.15,.15+rand()*.3,.26,.33);
+ if(i%3===1){ball(p,k>=7?navy:k===5?white:k===4?rock:0x28a657,x,.77,z,.35,.28,.34);ball(p,i%2?year.gold:year.glint,x,.99,z,.12)}}
+ cyl(p,path,0,.744,.72,r*.54,.025,r*.54,24)}
  function market(p){
  for(let i=-1;i<=1;i++){let h=2.4+(i===0?.52:0),x=i*1.55,c=[0xff8851,0xffc832,0x17baa1][i+1],a=i===0?jade:red;
  box(p,c,x,.7+h/2,-.55,1.55,h,1.8);box(p,white,x,h+.72,-.55,1.63,.15,1.95);
@@ -87,10 +120,10 @@ export function createWorld(canvas,pins,visit){
  for(let i=0;i<12;i++){let a=i*tau/12;let x=Math.cos(a)*2.12,y=Math.sin(a)*2.12;
  beam(w,0xffde91,[0,0,0],[x,y,0],.052);ball(w,[red,0x008bce,gold,pink][i%4],x,y,0,.27,.27,.42)}
  ball(w,red,0,0,0,.32,.32,.69);batch(w);palm(p,-2.6,.16,.91);palm(p,2.5,.4,1.1)}
- const roots=[],lights=[],markers=[],dials=[];
+ const roots=[],lights=[],markers=[],dials=[],grounds=[];
  for(let i=0;i<6;i++){
- let root=group(scene),p=group(root);roots.push(root);land(p,i===5?3.12:3.65);
- if(i<5){[market,temple,gardens,estate,flyer][i](p,root);
+ let root=group(scene),p=group(root);roots.push(root);grounds.push(group(root));
+ if(i<5){
  const lamp=group(root,1.8,.75,1.74);cyl(lamp,navy,0,.48,0,.12,.96);cyl(lamp,gold,0,.92,0,.29,.14);
  let gem=ball(lamp,navy,0,1.32,0,.36,.52,.36);lights.push(gem);
  markers.push(new T.Vector3(0,[4.5,5.8,6.1,6.35,5.9][i],-.55));
@@ -101,8 +134,8 @@ export function createWorld(canvas,pins,visit){
  for(let h of [1.23,2.22])cyl(p,red,-.85,h,-.69,.76-h*.10,.42,.72-h*.10);
  cyl(p,navy,-.85,3,-.69,.79,.19);cyl(p,gold,-.85,3.43,-.69,.48,.71);
  cyl(p,red,-.85,3.99,-.69,.8,.57,.06);ball(p,gold,-.85,4.32,-.69,.14);
- palm(p,1.31,-.92,1.16);tree(p,1.96,.16,.6)}
- batch(p)}
+ }
+ if(p.children.length)batch(p)}
  const bridges=roots.slice(0,5).map(()=>{let b=group(scene);
  for(let i=0;i<24;i++){let z=i/24;box(b,i%2?0xc78549:0xd7985a,0,.66,z,1.17,.14,.039);
  if(i%3===0)for(let x of [-.58,.58]){box(b,wood,x,.6,z,.13,1.22,.014);box(b,white,x,1.21,z,.14,.12,.015)}}
@@ -178,6 +211,7 @@ export function createWorld(canvas,pins,visit){
  }
  batch(crown);
  function grow(m){
+  setting.grow(m.islands);
   [bow,hat,badge,crown].forEach((g,i)=>g.visible=m.gear[i]&&(i!==1||!m.gear[3]));
   gardensByIsland.forEach(({plots,gems,cup,buildings},i)=>{
    const a=m.islands[i];
@@ -189,12 +223,40 @@ export function createWorld(canvas,pins,visit){
    });
    gems.forEach((g,j)=>{g.visible=a.crystals>j;g.scale.y=Math.min(1.52,.84+a.crystals*.025)});
    cup.visible=a.cups>0;cup.scale.setScalar(Math.min(1.29,.83+.1*a.cups));
-   buildings.forEach((b,j)=>{b.visible=a.solves>=[5,12,22][j];b.scale.y=Math.min(1.65,.68+a.solves*.019)})
+   buildings.forEach((b,j)=>{b.visible=year.index===3&&a.solves>=[5,12,22][j];b.scale.y=Math.min(1.65,.68+a.solves*.019)})
   })
  }
- const boats=[];for(let i=0;i<7;i++){let b=group(scene);boats.push(b);let p=group(b);
- cyl(p,red,0,.26,0,.51,.35,.82,8).scale.z=.55;box(p,wood,0,1,0,.056,1.6,.056);
- for(let j=0;j<9;j++)box(p,j<7?white:gold,-.32+j*.03,.56+j*.13,0,.64-.06*j,.14,.052);batch(p)}
+ let setting;
+ function changeYear(next){
+  if(setting&&year.id===next.id)return;
+  year=next;setting?.remove();
+  if(wheel){wheel.removeFromParent();wheel.traverse(m=>{if(m.isInstancedMesh)m.dispose()});wheel=null}
+  for(const name of ['low','high']){
+   const n=year[name];
+   water.uniforms[name].value.set(n>>16,n>>8&255,n&255).divideScalar(255)
+  }
+  water.uniforms.kind.value=year.index;
+  seed=153+year.index*41;
+  grounds.forEach((p,i)=>{
+   p.children.forEach(m=>m.dispose?.());p.clear();
+   land(p,i===5?3.12:3.65);batch(p)
+  });
+  bridges.forEach(b=>b.children.forEach(inst=>{
+   inst.userData.original??=inst.instanceColor.clone();
+   inst.instanceColor.copy(inst.userData.original);
+   if(year.index>=5||year.index<3)
+    for(let j=0;j<inst.count;j++)inst.setColorAt(j,new T.Color(j%3===0?year.glint:year.rim));
+   inst.instanceColor.needsUpdate=true
+  }));
+  setting=scenery({group,ball,cyl,box,beam,ring,batch,tree,palm,roots,scene,rand,market,temple,gardens,estate,flyer},year);
+  markers.forEach((m,i)=>m.y=[
+   [5.1,5.83,5.89,6,5.41],[5.56,5.46,5.53,5.63,5.41],[5.32,5.71,5.68,4,5.8],
+   [4.56,5.81,6.31,6.33,5.97],[5.9,5.74,5.75,4.96,5.47],[4.6,5.61,6.1,5.82,5.44],
+   [5.97,5.81,5.36,5.62,5.6],[5.64,5.74,5.32,5.88,5.4],[6,5.18,5.67,5.23,5.36]
+  ][year.index][i]);
+  water.uniforms.night.value=0
+ }
+ changeYear(year);
  const sparks=group(scene);for(let i=0;i<95;i++)ball(sparks,i%2?gold:0xfff2a5,rand()*30-15,rand()*8,rand()*22-11,.05+rand()*.045);batch(sparks);
  let focus=-1,angle=0,zoom=1,width,height,aspect,range=30,view=32,tilt=.59,at=new T.Vector3(),target=at.clone(),night=false,finished=false;
  let travel=[],last=0,time=0,drag=null;
@@ -248,8 +310,8 @@ export function createWorld(canvas,pins,visit){
  if(d.length()<dt*14){leo.position.copy(travel.shift())}else leo.position.addScaledVector(d.normalize(),dt*14)}
  else leo.rotation.y=angle+.15*Math.sin(time*1.5);
  body.rotation.x=-.19;body.position.y=travel.length?.21*Math.abs(Math.sin(time*16)):.042*Math.sin(time*3);
- wheel.rotation.z=time*.13;
- boats.forEach((b,i)=>{let a=i*.9+time*.059;b.position.set(18.1*Math.sin(a),.09+.062*Math.sin(time*2+i),(aspect<.85?21:15.3)*Math.cos(a)-2);b.rotation.y=a+.3});
+ if(wheel)wheel.rotation.z=time*.13;
+ setting.tick(time,aspect<.85);
  lights.forEach((m,i)=>{m.position.y=1.33+.12*Math.sin(time*2+i);m.rotation.y=time});
  water.uniforms.time.value=time;water.uniforms.night.value+=((night?1:0)-water.uniforms.night.value)*mix;
  hemi.intensity=1.94-water.uniforms.night.value*.9;sun.intensity=2.05-water.uniforms.night.value*1.21;
@@ -272,10 +334,10 @@ export function createWorld(canvas,pins,visit){
  canvas.onpointercancel=()=>drag=null;
  canvas.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6&&focus<0){
  let ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(2*e.clientX/width-1,1-2*e.clientY/height),cam);
- let hit=ray.intersectObjects(roots.slice(0,5),true)[0];if(hit){let o=hit.object;while(o.parent!==scene)o=o.parent;visit(roots.indexOf(o))}}
+ let hit=ray.intersectObjects(roots.slice(0,5),true).find(h=>{for(let n=h.object;n;n=n.parent)if(!n.visible)return false;return true});if(hit){let o=hit.object;while(o.parent!==scene)o=o.parent;visit(roots.indexOf(o))}}
  drag=null};
  function magnify(f){zoom=T.MathUtils.clamp(zoom*f,.7,1.95)}
  canvas.onwheel=e=>{e.preventDefault();magnify(e.deltaY>0?.9:1.11)};
  addEventListener('resize',resize);resize();requestAnimationFrame(draw);
- return {go,state,grow,magnify,turn:d=>angle+=d};
+ return {go,state,grow,changeYear,magnify,turn:d=>angle+=d};
 }
