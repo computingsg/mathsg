@@ -1,3 +1,6 @@
+import {stats,observe,overview,watchLesson} from './progress.js?v=2';
+import {journal,picture,silence} from './journey.js?v=2';
+import {adults} from './adults.js?v=2';
 import {leoFace} from '../js/art.js';
 import {SUMMARY} from '../js/content/summary.js';
 import {UNITS as p1} from '../js/content/p1/catalog.js';
@@ -48,19 +51,17 @@ $('treasure').onclick=()=>{
 };
 const route=()=>routes[level].split(' ');
 const gate=(id)=>log.gates?.[id]?.opened;
-const score=(id,data=records)=>{
- const ids=SUMMARY[id][0].split(' ').filter(Boolean);
- const out={id,total:ids.length,first:0,later:0,tried:0,shown:0,done:0};
- for(const q of ids){let s=data[id]?.[q]?.status;if(['first','later','tried','shown'].includes(s))out[s]++}
- out.done=out.first+out.later;return out
-};
+const score=(id,data=records)=>stats(id,data);
+const summary=()=>overview(levels[level],route(),records,log);
+let watcher,backTo,entered;
 const goal=id=>Math.min(2,score(id).total);
 const lit=id=>!!gate(id)&&score(id).done>=goal(id);
 const count=()=>route().filter(lit).length;
 function toast(msg){clearTimeout(notice);$('message').textContent=msg;notice=setTimeout(()=>$('message').textContent='',3600)}
 $('logo').innerHTML=leoFace('teach');
 $('book').innerHTML=icon('book')+'<span>Topic atlas</span>';
-$('report').innerHTML=icon('chart')+'<span>Progress</span>';
+$('report').innerHTML=picture('people')+'<span>Grown-ups</span>';
+$('passport').innerHTML=picture('stamp')+'<span>My passport</span>';
 $('home').innerHTML=icon('home');
 $('level').innerHTML=Object.keys(routes).map(l=>'<option value="'+l+'">'+l.toUpperCase()+'</option>').join('');
 $('level').value=level;
@@ -81,7 +82,10 @@ function visit(i){
 function render(){
  const ids=route(),lights=ids.map(lit),n=count(),next=lights.indexOf(false),won=n===5;
  const stars=ids.filter(id=>log.stars?.[id]).length;
- $('counter').innerHTML=icon('star')+n+' / 5 beacons'+(stars?' · '+stars+'★':'');
+ const m=summary();
+ $('counter').innerHTML='<b>My Adventure</b><span>'+icon('star')+n+'/5 beacons'+(stars?' · '+stars+' hidden':'')+'</span><span>'+picture('stamp')+m.stamps+'/'+m.total+' stamps</span>';
+ world?.grow(m);
+ $('bay').classList.toggle('near',island>=0);
  const seeking=island>=0&&!log.stars?.[ids[island]];
  $('treasure').dataset.ready=seeking?'yes':'';
  $('treasure').hidden=true;
@@ -113,11 +117,24 @@ function render(){
  }
 }
 function modal(title,tag,html,reader=false){
+ silence();watcher?.disconnect();watcher=null;
+ if(!reader)lessonId=null;
+ sheet.classList.toggle('isJournal',title==='My Maths Passport'||title==='My Adventure');
  sheet.classList.toggle('reading',reader);$('heading').textContent=title;$('eyebrow').textContent=tag;inside.innerHTML=html;
  if(!sheet.open)sheet.showModal();sheet.scrollTop=0;$('close').focus({preventScroll:true})
 }
 $('close').onclick=()=>sheet.close();
-sheet.onclose=()=>{lessonId=null;inside.replaceChildren();render()};
+sheet.onclose=()=>{
+ if(sheet.open)return;
+ silence();watcher?.disconnect();watcher=null;lessonId=null;inside.replaceChildren();render();
+ if(entered){
+  const m=summary();
+  if(m.flowers>entered.flowers)toast('You grew a flower! Open My Adventure to see it.');
+  else if(m.stamps>entered.stamps)toast('You earned a new passport stamp!');
+  else if(m.started>entered.started)toast('A new tree is growing in your bay!');
+  entered=null
+ }
+};
 sheet.addEventListener('click',e=>{if(e.target===sheet&&e.target.getBoundingClientRect().left>e.clientX)sheet.close()});
 function sync(){
  let data=read(base);
@@ -131,18 +148,25 @@ addEventListener('focus',()=>{sync();if(!sheet.open&&island<0)render()});
 function lessonHeader(){
  const s=score(lessonId),quest=lessonIsland>=0,ready=quest&&lit(lessonId);
  $('eyebrow').textContent=(quest?districts[lessonIsland]+' · ':'')+(ready?'Beacon lit!':quest?'Solve '+goal(lessonId)+' · '+Math.min(s.done,goal(lessonId))+' done':s.done+' / '+s.total+' solved');
- $('return').innerHTML=ready?'Collect '+icon('star'):quest?'Back to island':'Back to atlas';
+ $('return').innerHTML=ready?'Collect '+icon('star'):quest?'Back to island':backTo?'My progress':'Back to atlas';
  $('return').classList.toggle('gold',ready)
 }
-function lesson(id,i=-1){
+function lesson(id,i=-1,back=null){
+ entered??=summary();backTo=back;
  lessonId=id;lessonIsland=i;
  modal(titles.get(id),'MathSG','<div class="actions">'+action('jump','Go to practice')+action('read','Learn','alt')+action('return','Return','alt')+'</div><iframe title="MathSG activity" id="activity"></iframe>',true);
  const frame=$('activity');
+ const prior=new Set(Object.keys(records[id]||{}));
  frame.onload=()=>{
  try{const doc=frame.contentDocument;
+ watcher?.disconnect();
+ watcher=watchLesson(doc,id,(q,result,reason)=>{
+  if(id!==lessonId||!frame.isConnected)return;
+  observe(log,id,q,result,reason,!prior.has(q));prior.add(q);save();sync()
+ });
  let style=doc.createElement('style');style.textContent='.topbar,.foot,.skip,.crumbs,#resetT{display:none!important}main{padding-top:10px!important}';doc.head.append(style);
  doc.addEventListener('keydown',e=>{if(e.key==='Escape')sheet.close()});
- doc.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash.startsWith('#/')){e.preventDefault();if(titles.has(a.hash.slice(4)))lesson(a.hash.slice(4));else returnFromLesson()}},true);
+ doc.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash.startsWith('#/')){e.preventDefault();if(titles.has(a.hash.slice(4)))lesson(a.hash.slice(4),-1,backTo);else returnFromLesson()}},true);
  }catch{toast('Open the full lesson from the topic atlas.')}
  };
  frame.src='../#/t/'+id;
@@ -157,7 +181,7 @@ function lesson(id,i=-1){
 }
 function returnFromLesson(){
  sync();const i=lessonIsland,cleared=i>=0&&lit(lessonId);lessonId=null;
- if(i<0){atlas();return}
+ if(i<0){if(backTo)backTo();else atlas();return}
  sheet.close();if(cleared){visit(-1);toast(count()===5?'Festival night! All five beacons are glowing.':districts[i]+' is shining!')}
 }
 let query='';
@@ -177,70 +201,15 @@ function atlas(){
  }
  search.oninput=show;show()
 }
+const openJournal=journal({get:()=>({level,units:levels[level],route:route(),records,lit,label:label(level)}),modal,lesson,atlas:()=>{query='';atlas()},visit,places:districts,save,log});
+$('counter').onclick=()=>{sync();openJournal()};
+$('passport').onclick=()=>{sync();openJournal('passport')};
 function report(){
  sync();
- const ids=levels[level].flatMap(u=>u.topics.map(t=>t.id));
- const rows=ids.map(id=>score(id)).filter(s=>s.done+s.tried+s.shown);
- const total=field=>rows.reduce((v,r)=>v+r[field],0);
- const first=total('first'),later=total('later'),open=total('shown'),tried=total('tried');
- const priority=[...rows].sort((a,b)=>b.shown+b.tried-a.shown-a.tried||b.later-a.later)[0];
- const review=priority&&(priority.shown+priority.tried+priority.later)>0;
- const stats=[[first,'First try'],[later,'After help or retry'],[open,'Solution only'],[tried,'Still trying']];
- modal('Learning progress','Parents & teachers · '+label(level),
- '<p class="note">This browser · '+label(level)+' · '+count()+' of 5 beacons lit. Includes work from the main MathSG site. Shared browsers combine learners.</p>'+
- '<div class="stats">'+stats.map(([v,n])=>'<div><b>'+v+'</b>'+n+'</div>').join('')+'</div>'+
- '<div class="tip" id="tip"></div><h3 class="over">Island trail</h3><div id="trail"></div>'+
- '<h3 class="over">Activity by topic</h3><div id="results"></div>'+
- '<p class="note">Counts are distinct marked questions. First try means correct without help on the first attempt. Self-checked proofs and island puzzles are separate. A lit beacon records two solves and the light puzzle. It does not certify mastery.</p>'+
- '<h3 class="over">Share a snapshot</h3><p class="note">Use a class code or nickname, without a real name. Share the downloaded file privately with a teacher. Nothing is uploaded automatically.</p>'+
- '<div class="actions"><input id="alias" maxlength="24" placeholder="Learner code" aria-label="Learner code">'+action('export','Save report')+action('print','Print','alt')+'</div>'+
- '<h3 class="over">Teacher view</h3><p class="note">Choose one or more saved reports to compare learners or dates. Imported results stay in this view until you close it.</p><div class="actions">'+action('import','Open reports','alt')+'<input hidden id="files" type="file" multiple accept=".json"></div><div id="classroom"></div>');
- $('tip').textContent=!rows.length?'Start an island quest or choose a topic. Results appear here after the first attempt.':review?'Revisit “'+titles.get(priority.id)+'”. Ask the learner to explain one step, then try a similar question without help.':'Ask the learner to explain a solution from “'+titles.get(priority.id)+'” and try a new example tomorrow.';
- const trail=route().map((id,i)=>[districts[i],gate(id)?'✓':'—',log.gates?.[id]?.attempts||0,score(id).done,lit(id)?'Lit':'Pending']);
- function table(parent,headers,entries){
- const wrap=document.createElement('div');wrap.className='scroll';const t=document.createElement('table');t.className='scores';
- let h=t.createTHead().insertRow();for(const v of headers){let th=document.createElement('th');th.textContent=v;h.append(th)}
- let b=t.createTBody();for(const row of entries){let tr=b.insertRow();for(const v of row){let td=tr.insertCell();if(v instanceof Node)td.append(v);else td.textContent=v}}
- wrap.append(t);parent.append(wrap)
- }
- table($('trail'),['Island','Puzzle','Tries','Solved','Beacon'],trail);
- function detail(parent,data,clickable){
- table(parent,['Topic','First','Retry / help','Shown only','Trying'],data.map(r=>{
- let a=titles.get(r.id);if(clickable){let b=document.createElement('button');b.textContent=a;b.onclick=()=>lesson(r.id);a=b;
- const stamp=log.dates?.[r.id];if(stamp){let d=document.createElement('div');d.className='note';d.textContent='Last played here · '+new Date(stamp).toLocaleDateString('en-SG');b.append(d)}}
- return [a,r.first,r.later,r.shown,r.tried]}))
- }
- if(rows.length)detail($('results'),rows,true);else $('results').textContent='No attempts yet for this level.';
- $('alias').value=log.alias||'';
- $('export').onclick=()=>{
- const code=$('alias').value.trim();if(!code){$('alias').focus();$('alias').placeholder='Enter a code first';return}
- log.alias=code;save();
- const now=new Date(),obj={format:'Lionlight 1',code,date:now.toISOString(),level,beacons:count(),rows};
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}));a.download='MathSG-'+code.replace(/[^a-z0-9_-]/gi,'_')+'-'+level+'-'+now.toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
- };
- $('print').onclick=()=>window.print();
- $('import').onclick=()=>$('files').click();
- $('files').onchange=async e=>{
- const host=$('classroom');host.replaceChildren();let data=[],bad=0;
- for(let file of e.target.files){try{
- if(file.size>100000)throw Error();
- const r=JSON.parse(await file.text());
- if(r.format!=='Lionlight 1'||typeof r.code!=='string'||r.code.length>24||!Object.hasOwn(levels,r.level)||!Number.isFinite(Date.parse(r.date))||!Number.isInteger(r.beacons)||r.beacons<0||r.beacons>5||!Array.isArray(r.rows))throw Error();
- let valid=new Set(levels[r.level].flatMap(u=>u.topics.map(t=>t.id)));
- for(const s of r.rows){if(!valid.delete(s.id)||![s.first,s.later,s.shown,s.tried].every(n=>Number.isInteger(n)&&n>=0)||s.first+s.later+s.shown+s.tried>score(s.id).total)throw Error()}
- data.push(r)
- }catch{bad++}}
- host.textContent=data.length+' snapshots loaded. '+(bad?bad+' invalid files skipped.':'Select a code for detail.');
- const sub=document.createElement('div');
- table(host,['Code','Level','Date','First','Help / retry','Unsolved','Lit'],data.sort((a,b)=>a.code.localeCompare(b.code)||Date.parse(a.date)-Date.parse(b.date)).map(r=>{
- let b=document.createElement('button');b.textContent=r.code;
- b.onclick=()=>{sub.textContent=r.code+' · '+new Date(r.date).toLocaleString('en-SG');detail(sub,r.rows,false)};
- let sum=k=>r.rows.reduce((v,s)=>v+s[k],0);return [b,r.level.toUpperCase(),new Date(r.date).toLocaleDateString('en-SG'),sum('first'),sum('later'),sum('shown')+sum('tried'),r.beacons+'/5']
- }));host.append(sub)
- }
+ adults({modal,levels,titles,level,label:label(level),log,records,save,lesson,route:route(),lit,places:districts,score,read})
 }
 $('info').onclick=()=>modal('Explore Lionlight Bay','MathSG Playground',
- '<p>Leo’s lighthouse is waiting for five signals. Choose your school level and tap an island. You can visit in any order.</p><ol><li>Use + and − to set the number of golden lights, then check.</li><li>Open the MathSG lesson. Explore the example or jump to practice. Solve two different marked questions to light the beacon. Earlier solves count too.</li><li>Collect the beacon and return to the map. All five unlock festival night.</li></ol><p>Find the five hidden stars by rotating each island to look behind its landmark. Tap the star to collect it. Stars are optional and separate from your lesson results.</p><p>Drag to rotate, use + and − to zoom, or press the arrow keys to turn. Press Escape to return. Use the atlas for any topic in your level.</p><p class="note">Progress saves in this browser only. Use a separate browser profile for each learner. Select Progress to save or compare reports.</p><a href="../">Visit SG Maths Thinkers</a>');
+ '<p>Leo’s lighthouse is waiting for five signals. Choose your school level and tap an island. You can visit in any order.</p><ol><li>Use + and − to set the number of golden lights, then check.</li><li>Open the MathSG lesson. Explore the example or jump to practice. Solve two different marked questions to light the beacon. Earlier solves count too.</li><li>Collect the beacon and return to the map. All five unlock festival night.</li></ol><p>Find the five hidden stars by rotating each island to look behind its landmark. Tap the star to collect it. Stars are optional and separate from your lesson results.</p><p>Drag to rotate, use + and − to zoom, or press the arrow keys to turn. Press Escape to return. Use the atlas for any topic in your level.</p><p class="note">Progress saves in this browser only. Use a separate browser profile for each learner. Tap My Adventure to see how your islands grow. Open My Maths Passport for a page to try next. Parents and teachers can save or compare reports in Grown-ups.</p><a href="../">Visit SG Maths Thinkers</a>');
 $('report').onclick=report;$('book').onclick=()=>{query='';atlas()};
 $('brand').onclick=$('home').onclick=()=>visit(-1);
 $('plus').onclick=()=>world?.magnify(1.2);$('minus').onclick=()=>world?.magnify(.83);
@@ -250,7 +219,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft'||e.key==='ArrowRight')world?.turn(e.key==='ArrowLeft'?-.19:.19)
 });
 render();save();
-import('./world.js').then(({createWorld})=>{
+import('./world.js?v=2').then(({createWorld})=>{
  world=createWorld($('sea'),pins,visit);if(island>=0)world.go(island);render()
 }).catch(err=>{console.warn(err);$('bay').classList.add('flat');toast('Using the island list. All quests are available.');render()});
-

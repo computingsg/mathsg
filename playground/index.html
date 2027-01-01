@@ -10,7 +10,7 @@
 <title>Lionlight Bay · MathSG Playground</title>
 <link rel="icon" href="../img/favicon.svg">
 <link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="bay.css">
+<link rel="stylesheet" href="bay.css?v=2">
 </head>
 <body>
 <div id="bay" aria-label="Lionlight Bay adventure">
@@ -23,16 +23,17 @@
 <div class="tools">
 <label class="pill"><select id="level" aria-label="Choose school level"></select></label>
 <button id="book" class="pill" aria-label="Topic atlas"></button>
-<button id="report" class="pill" aria-label="Progress for parents and teachers"></button>
+<button id="passport" class="pill" aria-label="My Maths Passport"></button>
 <button id="info" class="pill" aria-label="How to play">?</button>
 </div>
 </header>
-<div id="counter"></div>
+<button id="counter" aria-label="My Adventure"></button>
+<button id="report" class="pill" aria-label="Grown-ups"></button>
 <div id="lens"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Reset map"></button></div>
 <div id="message" role="status"></div>
 <div id="dock"></div>
 </div>
 <dialog id="sheet" aria-labelledby="heading"><div id="cap"><div><small id="eyebrow"></small><h2 id="heading"></h2></div><button id="close" aria-label="Close">×</button></div><div id="inside"></div></dialog>
 <noscript>Turn on JavaScript to explore the bay.</noscript>
-<script type="module" src="game.js"></script>
+<script type="module" src="game.js?v=2"></script>
 </body></html>

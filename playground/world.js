@@ -115,6 +115,83 @@ export function createWorld(canvas,pins,visit){
  for(let x of [-1,1]){ball(body,white,.39*x,1.72,.23,.15);ball(body,pink,.39*x,1.72,.34,.08);
  ball(body,navy,.21*x,1.32,.611,.052,.079,.05);ball(body,pink,.29*x,1.17,.55,.079,.05,.04)}
  ball(body,wood,0,1.19,.65,.08,.057,.055);box(body,red,0,.78,0,.76,.13,.64);batch(body);
+ // Small waterfront gardens, one plot per page. Plants belong to the
+ // selected level. Island mission pages always grow on their own island.
+ const gardensByIsland=roots.slice(0,5).map((root,i)=>{
+  const plots=[],gems=[],buildings=[];
+  for(let j=0;j<12;j++){
+   const a=[-1.03,1.04,-.76,.8,-.51,.51,-1.34,1.36,-1.73,1.73,-2.05,2.05][j];
+   const plot=group(root,3.14*Math.sin(a),.73,3.14*Math.cos(a));
+   const stem=group(plot);
+   cyl(stem,0x674125,0,.34,0,.07,.65,.055,6);
+   ball(stem,0x197758,0,.67,0,.31,.46,.32);
+   ball(stem,0x51c56b,-.04,.84,.03,.28,.34,.28);
+   ball(stem,0xc2ea4b,-.06,1,.04,.19,.18,.17);
+   batch(stem);
+   const bloom=group(plot,0,.97,.21);
+   for(let k=0;k<6;k++){
+    const a=k*tau/6;ball(bloom,j%2?0xff3f84:0xff7940,Math.sin(a)*.19,Math.cos(a)*.19,0,.143,.15,.12)
+   }
+   ball(bloom,0xffdb3d,0,0,.09,.14);batch(bloom);bloom.rotation.x=-.55;
+   plots.push({plot,stem,bloom})
+  }
+  // A crystal reef beyond the beach and a tall cup beside the beacon.
+  for(let j=0;j<8;j++){
+   const a=(j%2?1:-1)*(.45+.2*Math.floor(j/2));
+   const gem=group(root,3.84*Math.sin(a),.14,3.84*Math.cos(a));
+   const jewel=group(gem);
+   cyl(jewel,0x137cbd,0,.18,0,.24,.32,.19,6);
+   obj(jewel,geom.diamond??=new T.OctahedronGeometry(.38),j%2?0x3ed3ff:0x45f9fa,0,.79,0,.78,1.37,.78);
+   ball(jewel,white,-.11,.89,.16,.064);batch(jewel);gems.push(gem)
+  }
+  const cup=group(root,2.53,.78,1.18);
+  box(cup,navy,0,.12,0,.61,.24,.6);cyl(cup,gold,0,.44,0,.16,.51,.09);
+  cyl(cup,gold,0,.94,0,.17,.61,.45,12);
+  for(const dx of [-.38,.38])ring(cup,gold,dx,.99,0,.19,.056);
+  ring(cup,0xffeb72,0,1.26,0,.45,.052).rotation.x=pi/2;batch(cup);
+  for(let j=0;j<3;j++){
+   const side=j===0?-1:j===1?1:0;
+   const b=group(root,side*1.74,.69,side?-2.24:-2.83);
+   const hue=[0x067a92,0xc44c69,0x3951ab,0x14816b,0xe47940][(i+j)%5];
+   box(b,hue,0,1.55,0,1.14,3.1,.92);
+   for(let f=0;f<5;f++)for(let side of [-1,1]){
+    box(b,0xffe571,side*.23,.48+f*.56,.47,.29,.31,.05);
+    box(b,white,side*.58,.48+f*.56,0,.05,.31,.55)
+   }
+   box(b,white,0,3.14,0,1.24,.16,1.04);
+   box(b,jade,0,3.39,0,.77,.33,.68);
+   cyl(b,navy,0,3.9,0,.034,.9);box(b,gold,.24,4.16,0,.44,.3,.055);
+   batch(b);buildings.push(b)
+  }
+  return {plots,gems,cup,buildings}
+ });
+ const bow=group(body,0,.78,.44),hat=group(body,0,1.97,.06),badge=group(body,.3,.5,.27),crown=group(body,0,2.04,.03);
+ for(const x of [-.15,.15])ball(bow,0x2073ed,x,0,0,.16,.116,.09);
+ ball(bow,0x67faff,0,0,.05,.085);batch(bow);
+ ball(hat,0x13888c,0,.04,0,.54,.31,.51);ball(hat,0x00b89d,0,-.04,.25,.61,.07,.65);batch(hat);
+ for(let i=0;i<5;i++)ball(badge,pink,.1*Math.sin(i*tau/5),.1*Math.cos(i*tau/5),0,.08);
+ ball(badge,gold,0,0,.05,.08);batch(badge);
+ cyl(crown,gold,0,0,0,.36,.19,.42,12);
+ for(let j=0;j<7;j++){
+  let t=group(crown,.35*Math.sin(tau*j/7),.2,.35*Math.cos(tau*j/7));
+  cyl(t,gold,0,0,0,.19,.32,.015,6);ball(t,0xff5357,0,.17,0,.052)
+ }
+ batch(crown);
+ function grow(m){
+  [bow,hat,badge,crown].forEach((g,i)=>g.visible=m.gear[i]&&(i!==1||!m.gear[3]));
+  gardensByIsland.forEach(({plots,gems,cup,buildings},i)=>{
+   const a=m.islands[i];
+   plots.forEach(({plot,stem,bloom},j)=>{
+    plot.visible=j<a.trees;
+    bloom.visible=j<a.flowers;
+    const size=j<a.flowers?1:Math.min(.92,.59+a.solves*.025);
+    stem.scale.setScalar(size);
+   });
+   gems.forEach((g,j)=>{g.visible=a.crystals>j;g.scale.y=Math.min(1.52,.84+a.crystals*.025)});
+   cup.visible=a.cups>0;cup.scale.setScalar(Math.min(1.29,.83+.1*a.cups));
+   buildings.forEach((b,j)=>{b.visible=a.solves>=[5,12,22][j];b.scale.y=Math.min(1.65,.68+a.solves*.019)})
+  })
+ }
  const boats=[];for(let i=0;i<7;i++){let b=group(scene);boats.push(b);let p=group(b);
  cyl(p,red,0,.26,0,.51,.35,.82,8).scale.z=.55;box(p,wood,0,1,0,.056,1.6,.056);
  for(let j=0;j<9;j++)box(p,j<7?white:gold,-.32+j*.03,.56+j*.13,0,.64-.06*j,.14,.052);batch(p)}
@@ -200,5 +277,5 @@ export function createWorld(canvas,pins,visit){
  function magnify(f){zoom=T.MathUtils.clamp(zoom*f,.7,1.95)}
  canvas.onwheel=e=>{e.preventDefault();magnify(e.deltaY>0?.9:1.11)};
  addEventListener('resize',resize);resize();requestAnimationFrame(draw);
- return {go,state,magnify,turn:d=>angle+=d};
+ return {go,state,grow,magnify,turn:d=>angle+=d};
 }
