@@ -71,6 +71,9 @@ def parts(page, html):
 def guard(page, html):
     text = parts(page, html)
     rules = {k: list(v) for k, v in POLICY.items()}
+    # Lionlight Bay embeds the site's own lesson pages in its activity panel.
+    if page == ROOT / 'playground' / 'index.html':
+        rules['frame-src'] = ["'self'"]
     for marker, extra in WHEN.items():
         if marker in text:
             for k, v in extra.items():
@@ -135,3 +138,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
